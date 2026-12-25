@@ -93,7 +93,7 @@ export const profileQuery = graphql`
       sort: { frontmatter: { date: DESC } }
       filter: {
         frontmatter: { category: { eq: $category } }
-        fields: { slug: { ne: $slug } }
+        fields: { slug: { ne: $slug }, kind: { eq: "post" } }
       }
       limit: 3
     ) {
@@ -114,7 +114,7 @@ export const profileQuery = graphql`
     }
     latestPosts: allMarkdownRemark(
       sort: { frontmatter: { date: DESC } }
-      filter: { fields: { slug: { ne: $slug } } }
+      filter: { fields: { slug: { ne: $slug }, kind: { eq: "post" } } }
       limit: 3
     ) {
       edges {

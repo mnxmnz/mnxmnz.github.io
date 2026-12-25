@@ -128,6 +128,7 @@ module.exports = {
             query: `
               {
                 allMarkdownRemark(
+                  filter: { fields: { kind: { eq: "post" } } }
                   sort: { frontmatter: { date: DESC } }
                 ) {
                   edges {

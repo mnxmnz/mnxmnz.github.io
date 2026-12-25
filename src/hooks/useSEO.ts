@@ -13,7 +13,7 @@ function useSEO() {
           author
         }
       }
-      file(name: { eq: "cover" }) {
+      file(relativePath: { eq: "cover/cover.png" }) {
         publicURL
       }
     }

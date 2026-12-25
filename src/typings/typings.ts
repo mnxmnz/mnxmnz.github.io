@@ -1,3 +1,4 @@
+import type { IGatsbyImageData } from 'gatsby-plugin-image';
 import type { ReactNode } from 'react';
 
 export type DescriptionProps = {
@@ -102,6 +103,81 @@ export type IndexProps = {
 export type LinkProps = {
   to: string;
   title: string;
+};
+
+export type BookProps = {
+  fields: {
+    slug: string;
+    book: string;
+  };
+  frontmatter: {
+    title: string;
+    category: string;
+    cover: {
+      childImageSharp: {
+        gatsbyImageData: IGatsbyImageData;
+      };
+    };
+  };
+};
+
+export type BooksPageProps = {
+  books: {
+    nodes: BookProps[];
+  };
+  chapters: {
+    group: {
+      fieldValue: string;
+      totalCount: number;
+    }[];
+  };
+};
+
+export type BookTemplateProps = {
+  data: {
+    book: {
+      frontmatter: {
+        title: string;
+        category: string;
+      };
+    };
+    chapters: {
+      nodes: {
+        fields: {
+          slug: string;
+        };
+        frontmatter: {
+          title: string;
+        };
+      }[];
+    };
+  };
+};
+
+export type ChapterTemplateProps = {
+  data: {
+    chapter: {
+      html: string;
+      excerpt: string;
+      timeToRead: number;
+      frontmatter: {
+        title: string;
+      };
+    };
+    book: {
+      fields: {
+        slug: string;
+      };
+      frontmatter: {
+        title: string;
+      };
+    };
+  };
+  pageContext: {
+    slug: string;
+    prev?: LinkProps;
+    next?: LinkProps;
+  };
 };
 
 export type MetaProps = {
