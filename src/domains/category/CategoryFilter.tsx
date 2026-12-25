@@ -12,7 +12,7 @@ function CategoryFilter({ allPath, categories, current }: CategoryFilterProps) {
   return (
     <FilterWrap aria-label="카테고리">
       <FilterItem to={allPath} aria-current={current ? undefined : 'page'}>
-        <span>All</span>
+        <span data-label="All">All</span>
       </FilterItem>
       {categories.map(({ name, to }) => (
         <FilterItem
@@ -20,7 +20,7 @@ function CategoryFilter({ allPath, categories, current }: CategoryFilterProps) {
           to={to}
           aria-current={name === current ? 'page' : undefined}
         >
-          <span>{name}</span>
+          <span data-label={name}>{name}</span>
         </FilterItem>
       ))}
     </FilterWrap>
