@@ -34,6 +34,7 @@ export const Head: HeadFC<ChapterTemplateProps['data']> = ({
   <SEO
     title={`${chapter.frontmatter.title} - ${book.frontmatter.title}`}
     description={chapter.excerpt}
+    image={book.frontmatter.thumbnail?.publicURL}
     pathname={location.pathname}
     article
     category="Books"
@@ -58,6 +59,9 @@ export const chapterQuery = graphql`
       }
       frontmatter {
         title
+        thumbnail {
+          publicURL
+        }
       }
     }
   }
