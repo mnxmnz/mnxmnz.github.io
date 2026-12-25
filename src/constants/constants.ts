@@ -1,11 +1,7 @@
 export const NAV_LINK_ITEMS = [
   {
-    title: 'Home',
+    title: 'Posts',
     url: '/',
-  },
-  {
-    title: 'Category',
-    url: '/category',
   },
   {
     title: 'About',
@@ -13,6 +9,10 @@ export const NAV_LINK_ITEMS = [
   },
 ];
 
-export const COPYRIGHT = `© 2021-${new Date().getFullYear()} 김민지 All Rights Reserved.`;
+export const COPYRIGHT = `© 2021-${new Date().getFullYear()} 김민지`;
 
 export const RSS_URL = '/rss.xml';
+
+export const BOOKS_URL = 'https://mnxmnz-books.vercel.app';
+
+export const FEEDBACK_URL = 'https://forms.gle/TVvPQHE5yJrZhtzF9';

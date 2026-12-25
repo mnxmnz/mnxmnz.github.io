@@ -6,11 +6,17 @@ import { LayoutWrap, Main } from './Layout.style';
 
 import GlobalStyle from '@/styles/GlobalStyle';
 
-function Layout({ children }: { children: React.ReactNode }) {
+function Layout({
+  children,
+  section,
+}: {
+  children: React.ReactNode;
+  section?: string;
+}) {
   return (
     <LayoutWrap>
       <GlobalStyle />
-      <Header />
+      <Header section={section} />
       <Main>{children}</Main>
       <Footer />
     </LayoutWrap>
