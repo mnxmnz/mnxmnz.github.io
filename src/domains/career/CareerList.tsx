@@ -11,13 +11,15 @@ import { Label } from '@/components/Label/Label.style';
 import { career } from '@/constants/career';
 
 function formatDate(dateStr: string) {
-  const [year, month] = dateStr.split('-');
+  const [year, month] = dateStr.split('-', 2);
 
   return `${year}.${month}`;
 }
 
 function CareerList() {
-  const sortedCareer = [...career].sort((a, b) => {
+  const sortedCareer = [...career];
+
+  sortedCareer.sort((a, b) => {
     if (a.endDate === null && b.endDate !== null) {
       return -1;
     }
@@ -26,7 +28,7 @@ function CareerList() {
       return 1;
     }
 
-    return new Date(b.startDate).getTime() - new Date(a.startDate).getTime();
+    return Date.parse(b.startDate) - Date.parse(a.startDate);
   });
 
   return (
@@ -40,7 +42,7 @@ function CareerList() {
           </div>
           <CareerPeriod>
             {formatDate(item.startDate)} ~{' '}
-            {item.endDate ? formatDate(item.endDate) : '현재'}
+            {item.endDate === null ? '현재' : formatDate(item.endDate)}
           </CareerPeriod>
         </CareerItem>
       ))}

@@ -4,9 +4,9 @@ import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 
 import { NavWrap } from './PrevNextNav.style';
 
-import { LinkProps } from '@/typings/typings';
+import type { PrevNextProps } from '@/typings/typings';
 
-function PrevNextNav({ prev, next }: { prev?: LinkProps; next?: LinkProps }) {
+function PrevNextNav({ prev, next }: Readonly<PrevNextProps>) {
   return (
     <NavWrap aria-label="이전 글, 다음 글">
       {prev && (

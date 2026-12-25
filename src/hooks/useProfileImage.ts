@@ -1,5 +1,5 @@
 import { graphql, useStaticQuery } from 'gatsby';
-import { IGatsbyImageData } from 'gatsby-plugin-image';
+import type { IGatsbyImageData } from 'gatsby-plugin-image';
 
 type ProfileProps = {
   profile: {

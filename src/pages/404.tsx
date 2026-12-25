@@ -1,4 +1,4 @@
-import { HeadFC } from 'gatsby';
+import type { HeadFC } from 'gatsby';
 import React from 'react';
 
 import SEO from '@/components/Layout/SEO';

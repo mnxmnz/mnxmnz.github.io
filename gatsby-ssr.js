@@ -4,14 +4,17 @@ import React from 'react';
 import Layout from './src/components/Layout/Layout';
 import { theme } from './src/styles/theme';
 
+/** @type {import('gatsby').GatsbySSR['wrapRootElement']} */
 export const wrapRootElement = ({ element }) => (
   <ThemeProvider theme={theme}>{element}</ThemeProvider>
 );
 
+/** @type {import('gatsby').GatsbySSR<Record<string, unknown>, { section?: string }>['wrapPageElement']} */
 export const wrapPageElement = ({ element, props }) => (
   <Layout section={props.pageContext.section}>{element}</Layout>
 );
 
+/** @type {import('gatsby').GatsbySSR['onRenderBody']} */
 export const onRenderBody = ({
   setHtmlAttributes,
   setHeadComponents,
@@ -66,7 +69,8 @@ export const onRenderBody = ({
     <script
       key="theme-init"
       dangerouslySetInnerHTML={{
-        __html: `(function(){try{var s=localStorage.getItem('theme');var t=s||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
+        __html:
+          "(function(){try{var s=localStorage.getItem('theme');var t=s||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();",
       }}
     />,
   ]);

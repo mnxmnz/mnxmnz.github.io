@@ -1,13 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { StContent } from './Content.style';
 import CopyCodeButton from './CopyCodeButton';
 
-export const POST_CONTENT_ID = 'post-content';
+type MarkdownProps = {
+  html: string;
+  contentRef: React.RefObject<HTMLDivElement>;
+};
 
-function Markdown({ html }: { html: string }) {
-  const contentRef = useRef<HTMLDivElement>(null);
+function Markdown({ html, contentRef }: Readonly<MarkdownProps>) {
   const [codeBlocks, setCodeBlocks] = useState<HTMLElement[]>([]);
 
   useEffect(() => {
@@ -15,20 +17,14 @@ function Markdown({ html }: { html: string }) {
       return;
     }
 
-    setCodeBlocks(
-      Array.from(
-        contentRef.current.querySelectorAll<HTMLElement>('.gatsby-highlight'),
-      ),
-    );
-  }, [html]);
+    setCodeBlocks([
+      ...contentRef.current.querySelectorAll<HTMLElement>('.gatsby-highlight'),
+    ]);
+  }, [contentRef, html]);
 
   return (
     <>
-      <StContent
-        ref={contentRef}
-        id={POST_CONTENT_ID}
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+      <StContent ref={contentRef} dangerouslySetInnerHTML={{ __html: html }} />
       {codeBlocks.map((block, index) =>
         createPortal(<CopyCodeButton block={block} />, block, `code-${index}`),
       )}

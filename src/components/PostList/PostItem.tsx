@@ -4,7 +4,7 @@ import { CardSummary, CardTitle, PostItemWrap } from './PostItem.style';
 
 import { Eyebrow, Meta } from '@/components/Meta/Meta.style';
 import PostInfo from '@/components/Meta/PostInfo';
-import { PostItemProps } from '@/typings/typings';
+import type { PostItemProps } from '@/typings/typings';
 
 function PostItem({
   title,

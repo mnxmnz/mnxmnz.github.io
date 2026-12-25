@@ -5,7 +5,7 @@ import { BookItem } from './BookList.style';
 
 import { Eyebrow, Meta } from '@/components/Meta/Meta.style';
 import { CardTitle } from '@/components/PostList/PostItem.style';
-import { BookProps } from '@/typings/typings';
+import type { BookProps } from '@/typings/typings';
 
 type BookListProps = {
   books: BookProps[];
@@ -13,7 +13,7 @@ type BookListProps = {
   showCategory: boolean;
 };
 
-function BookList({ books, counts, showCategory }: BookListProps) {
+function BookList({ books, counts, showCategory }: Readonly<BookListProps>) {
   return (
     <div>
       {books.map(({ fields, frontmatter: { title, category, cover } }) => (

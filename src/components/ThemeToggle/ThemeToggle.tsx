@@ -3,47 +3,46 @@ import { FiMoon, FiSun } from 'react-icons/fi';
 
 import { ToggleButton } from './ThemeToggle.style';
 
+function toggleTheme() {
+  const { dataset } = document.documentElement;
+  const next = dataset['theme'] === 'dark' ? 'light' : 'dark';
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
+
+  dataset['theme'] = next;
+
+  if (next === systemTheme) {
+    localStorage.removeItem('theme');
+    return;
+  }
+
+  localStorage.setItem('theme', next);
+}
+
 function ThemeToggle() {
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     const handleChange = (event: MediaQueryListEvent) => {
-      if (!localStorage.getItem('theme')) {
-        document.documentElement.setAttribute(
-          'data-theme',
-          event.matches ? 'dark' : 'light',
-        );
+      if (localStorage.getItem('theme') === null) {
+        document.documentElement.dataset['theme'] = event.matches
+          ? 'dark'
+          : 'light';
       }
     };
 
     mediaQuery.addEventListener('change', handleChange);
 
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+    };
   }, []);
-
-  const handleToggle = () => {
-    const current =
-      document.documentElement.getAttribute('data-theme') || 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
-    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-      .matches
-      ? 'dark'
-      : 'light';
-
-    document.documentElement.setAttribute('data-theme', next);
-
-    if (next === systemTheme) {
-      localStorage.removeItem('theme');
-      return;
-    }
-
-    localStorage.setItem('theme', next);
-  };
 
   return (
     <ToggleButton
       type="button"
-      onClick={handleToggle}
+      onClick={toggleTheme}
       aria-label="다크 모드 전환"
     >
       <FiMoon className="theme-icon-light" />

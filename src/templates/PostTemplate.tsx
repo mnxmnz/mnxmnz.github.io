@@ -1,5 +1,6 @@
-import { HeadFC, graphql } from 'gatsby';
-import React from 'react';
+import type { HeadFC } from 'gatsby';
+import { graphql } from 'gatsby';
+import React, { useRef } from 'react';
 
 import SEO from '@/components/Layout/SEO';
 import PrevNextNav from '@/components/PrevNextNav/PrevNextNav';
@@ -7,24 +8,15 @@ import Markdown from '@/domains/post/Content';
 import DescriptionData from '@/domains/post/Description';
 import LatestPosts from '@/domains/post/LatestPosts';
 import Toc from '@/domains/post/Toc';
-import { PostTemplateProps } from '@/typings/typings';
+import type { PostTemplateProps } from '@/typings/typings';
 
 function PostTemplate({
-  data: {
-    posts: { edges },
-    relatedPosts,
-    latestPosts,
-  },
+  data: { post, relatedPosts, latestPosts },
   pageContext: { prev, next },
-}: PostTemplateProps) {
-  const {
-    node: {
-      fields: { slug },
-      html,
-      timeToRead,
-      frontmatter: { title, date, category },
-    },
-  } = edges[0];
+}: Readonly<PostTemplateProps>) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const { fields, frontmatter, html, timeToRead } = post;
+  const { title, date, category } = frontmatter;
 
   const hasRelatedPosts = relatedPosts.edges.length > 0;
   const posts = hasRelatedPosts ? relatedPosts.edges : latestPosts.edges;
@@ -37,8 +29,8 @@ function PostTemplate({
         category={category}
         time={timeToRead}
       />
-      <Toc key={slug} />
-      <Markdown html={html} />
+      <Toc key={fields.slug} contentRef={contentRef} />
+      <Markdown html={html} contentRef={contentRef} />
       <PrevNextNav prev={prev} next={next} />
       <LatestPosts
         posts={posts}
@@ -49,7 +41,7 @@ function PostTemplate({
 }
 
 export const Head: HeadFC<PostTemplateProps['data']> = ({ data, location }) => {
-  const { frontmatter } = data.posts.edges[0].node;
+  const { frontmatter } = data.post;
 
   return (
     <SEO
@@ -66,26 +58,19 @@ export const Head: HeadFC<PostTemplateProps['data']> = ({ data, location }) => {
 
 export const profileQuery = graphql`
   query Post($slug: String, $category: String) {
-    posts: allMarkdownRemark(
-      sort: { frontmatter: { date: DESC } }
-      filter: { fields: { slug: { eq: $slug } } }
-    ) {
-      edges {
-        node {
-          fields {
-            slug
-          }
-          html
-          timeToRead
-          frontmatter {
-            title
-            summary
-            date(formatString: "YYYY-MM-DD")
-            category
-            thumbnail {
-              publicURL
-            }
-          }
+    post: markdownRemark(fields: { slug: { eq: $slug } }) {
+      fields {
+        slug
+      }
+      html
+      timeToRead
+      frontmatter {
+        title
+        summary
+        date(formatString: "YYYY-MM-DD")
+        category
+        thumbnail {
+          publicURL
         }
       }
     }

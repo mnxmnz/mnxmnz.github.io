@@ -7,7 +7,7 @@ const BOX =
 
 export const StContent = styled.div`
   margin-bottom: ${props => props.theme.space[64]};
-  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   font-size: ${props => props.theme.fontSize.body};
   line-height: ${props => props.theme.lineHeight.body};
 
@@ -78,14 +78,6 @@ export const StContent = styled.div`
     list-style-type: disc;
   }
 
-  ul ul {
-    list-style-type: circle;
-  }
-
-  ul ul ul {
-    list-style-type: square;
-  }
-
   ol {
     list-style-type: decimal;
   }
@@ -95,6 +87,14 @@ export const StContent = styled.div`
   li ul,
   li ol {
     margin-bottom: ${props => props.theme.space[4]};
+  }
+
+  ul ul {
+    list-style-type: circle;
+  }
+
+  ul ul ul {
+    list-style-type: square;
   }
 
   blockquote {
