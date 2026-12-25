@@ -63,7 +63,6 @@ export const theme = {
   },
   touchTarget: '4.4rem',
   transition: '0.2s ease',
-  collapseTransition: '0.3s ease-out',
 };
 
 export const media = {
