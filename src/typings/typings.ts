@@ -139,7 +139,7 @@ export type BookTemplateProps = {
       frontmatter: {
         title: string;
         category: string;
-      };
+      } & Partial<ThumbnailProps>;
     };
     chapters: {
       nodes: {
@@ -170,7 +170,7 @@ export type ChapterTemplateProps = {
       };
       frontmatter: {
         title: string;
-      };
+      } & Partial<ThumbnailProps>;
     };
   };
   pageContext: {

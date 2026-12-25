@@ -2,8 +2,7 @@ module.exports = {
   siteMetadata: {
     siteUrl: 'https://mnxmnz.github.io',
     title: '김민지 블로그',
-    description:
-      '안녕하세요 개발자 김민지입니다. 개발 관련 지식을 기록하고 공유하고 있습니다',
+    description: '개발자 김민지의 블로그입니다. 배우고 경험한 것을 기록합니다.',
     author: '김민지',
   },
   plugins: [
@@ -56,11 +55,7 @@ module.exports = {
             }));
         },
         serialize: ({ path, lastmod }) => {
-          const entry = {
-            url: path,
-            changefreq: 'daily',
-            priority: path === '/' ? 1.0 : 0.7,
-          };
+          const entry = { url: path };
 
           if (lastmod) {
             entry.lastmod = lastmod;
@@ -74,12 +69,11 @@ module.exports = {
       resolve: 'gatsby-plugin-robots-txt',
       options: {
         host: 'https://mnxmnz.github.io',
-        sitemap: 'https://mnxmnz.github.io/sitemap.xml',
+        sitemap: 'https://mnxmnz.github.io/sitemap-index.xml',
         policy: [
           {
             userAgent: '*',
             allow: '/',
-            disallow: ['/404', '/page/*'],
           },
         ],
       },
@@ -102,7 +96,16 @@ module.exports = {
     {
       resolve: 'gatsby-plugin-manifest',
       options: {
+        name: '김민지 블로그',
+        short_name: 'mnz',
+        lang: 'ko',
+        start_url: '/',
+        display: 'browser',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
+        theme_color_in_head: false,
         icon: 'src/assets/images/icon.png',
+        legacy: false,
       },
     },
     {
@@ -151,6 +154,11 @@ module.exports = {
               const { siteUrl } = site.siteMetadata;
               return allMarkdownRemark.edges.map(({ node }) => {
                 const url = siteUrl + node.fields.slug;
+                // RSS 리더에서도 이미지와 링크가 열리도록 전체 주소로 바꾼다.
+                const html = node.html.replace(
+                  /((?:src|href|srcset)="|,\s+(?=\/static\/))\/(?!\/)/g,
+                  `$1${siteUrl}/`,
+                );
                 return {
                   title: node.frontmatter.title,
                   description:
@@ -158,7 +166,7 @@ module.exports = {
                   url,
                   guid: url,
                   pubDate: new Date(node.frontmatter.date).toUTCString(),
-                  custom_elements: [{ 'content:encoded': node.html }],
+                  custom_elements: [{ 'content:encoded': html }],
                 };
               });
             },

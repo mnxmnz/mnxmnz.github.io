@@ -9,7 +9,7 @@ function NotFoundPage() {
 }
 
 export const Head: HeadFC = ({ location }) => (
-  <SEO title="404" pathname={location.pathname} />
+  <SEO title="찾을 수 없는 페이지" pathname={location.pathname} />
 );
 
 export default NotFoundPage;

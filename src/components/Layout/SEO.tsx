@@ -27,7 +27,9 @@ function SEO({
   const toAbsolute = (path: string) =>
     path.startsWith('http') ? path : `${siteUrl}${path}`;
 
-  const url = `${siteUrl}${pathname || '/'}`;
+  const pagePath = pathname || '/';
+  const url = `${siteUrl}${pagePath}`;
+  const shareTitle = article && title ? title : seoTitle;
   const imageUrl = toAbsolute(image || defaultImage);
 
   const schema = article
@@ -41,7 +43,7 @@ function SEO({
         image: imageUrl,
         datePublished: date,
         dateModified: date,
-        author: { '@type': 'Person', name: author, url: siteUrl },
+        author: { '@type': 'Person', name: author, url: `${siteUrl}/about/` },
         publisher: {
           '@type': 'Organization',
           name: siteTitle,
@@ -64,13 +66,9 @@ function SEO({
     <>
       <title>{seoTitle}</title>
       <meta name="description" content={seoDescription} />
-      <meta
-        name="keywords"
-        content="HTML, CSS, JavaScript, TypeScript, React, FrontEnd"
-      />
       <meta name="author" content={author} />
 
-      <meta property="og:title" content={seoTitle} />
+      <meta property="og:title" content={shareTitle} />
       <meta property="og:description" content={seoDescription} />
       <meta property="og:image" content={imageUrl} />
       <meta property="og:url" content={url} />
@@ -87,14 +85,16 @@ function SEO({
       )}
 
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={seoTitle} />
+      <meta name="twitter:title" content={shareTitle} />
       <meta name="twitter:description" content={seoDescription} />
       <meta name="twitter:image" content={imageUrl} />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {(article || pagePath === '/') && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      )}
       {children}
     </>
   );

@@ -53,6 +53,7 @@ export const Head: HeadFC = ({ location }) => (
   <SEO
     title="Books"
     description="개발 서적을 읽고 정리한 글 목록입니다."
+    image="/cover/books.png"
     pathname={location.pathname}
   />
 );
