@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { MouseEvent } from 'react';
+import type { MouseEvent, RefObject } from 'react';
 
-export type TocItem = {
+type TocItem = {
   id: string;
   text: string;
   level: number;
@@ -16,13 +16,12 @@ function slugify(text: string) {
   return text
     .trim()
     .toLowerCase()
-    .replace(/[^a-z0-9가-힣\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replaceAll(/[^\s\-0-9a-z가-힣]/gu, '')
+    .replaceAll(/[\s-]+/gu, '-')
+    .replaceAll(/^-|-$/gu, '');
 }
 
-function useTableOfContents(containerId: string) {
+function useTableOfContents(contentRef: RefObject<HTMLElement>) {
   const [items, setItems] = useState<TocItem[]>([]);
   const [activeId, setActiveId] = useState('');
   const [isHidden, setIsHidden] = useState(false);
@@ -33,20 +32,18 @@ function useTableOfContents(containerId: string) {
   const lockTimerRef = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
-    const container = document.getElementById(containerId);
-
-    if (!container) {
+    if (!contentRef.current) {
       return;
     }
 
-    const headings = Array.from(
-      container.querySelectorAll<HTMLElement>(HEADING_SELECTOR),
-    );
+    const headings = [
+      ...contentRef.current.querySelectorAll<HTMLElement>(HEADING_SELECTOR),
+    ];
 
     const usedIds = new Set<string>();
 
     const tocItems = headings.map((heading, index) => {
-      const text = heading.textContent?.trim() ?? '';
+      const text = heading.textContent.trim();
       const base = heading.id || slugify(text) || `section-${index}`;
 
       let id = base;
@@ -65,14 +62,14 @@ function useTableOfContents(containerId: string) {
 
     headingsRef.current = headings;
     setItems(tocItems);
-  }, [containerId]);
+  }, [contentRef]);
 
   useEffect(() => {
     if (items.length === 0) {
       return undefined;
     }
 
-    const container = document.getElementById(containerId);
+    const container = contentRef.current;
 
     let headingOffsets: number[] = [];
     let contentEnd = Infinity;
@@ -101,23 +98,16 @@ function useTableOfContents(containerId: string) {
       }
 
       if (scrollY + window.innerHeight >= pageBottom - 4) {
-        setActiveId(items[items.length - 1].id);
+        setActiveId(items.at(-1)?.id ?? '');
 
         return;
       }
 
       const activeLine = scrollY + ACTIVE_OFFSET;
-      let current = items[0].id;
+      const next = headingOffsets.findIndex(offset => offset > activeLine);
+      const current = next === -1 ? items.at(-1) : items[Math.max(next - 1, 0)];
 
-      for (let index = 0; index < headingOffsets.length; index += 1) {
-        if (headingOffsets[index] > activeLine) {
-          break;
-        }
-
-        current = items[index].id;
-      }
-
-      setActiveId(current);
+      setActiveId(current?.id ?? '');
     };
 
     const remeasure = () => {
@@ -126,12 +116,12 @@ function useTableOfContents(containerId: string) {
     };
 
     measure();
-    update();
 
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', remeasure);
-    document.addEventListener('toggle', remeasure, true);
+    document.addEventListener('toggle', remeasure, { capture: true });
 
+    // 관찰을 시작하면 한 번 바로 불려서 처음 상태도 여기서 정해진다.
     const observer = new ResizeObserver(remeasure);
 
     if (container) {
@@ -150,7 +140,7 @@ function useTableOfContents(containerId: string) {
 
       observer.disconnect();
     };
-  }, [containerId, items]);
+  }, [contentRef, items]);
 
   useEffect(() => {
     const nav = navRef.current;
@@ -194,7 +184,9 @@ function useTableOfContents(containerId: string) {
       setActiveId(id);
     }, 0);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+    };
   }, [items]);
 
   const handleClick = useCallback(
@@ -212,12 +204,12 @@ function useTableOfContents(containerId: string) {
       lockRef.current = true;
       clearTimeout(lockTimerRef.current);
 
-      const prefersReducedMotion = window.matchMedia(
+      const isMotionReduced = window.matchMedia(
         '(prefers-reduced-motion: reduce)',
       ).matches;
 
       target.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        behavior: isMotionReduced ? 'auto' : 'smooth',
       });
 
       window.history.replaceState(null, '', `#${id}`);

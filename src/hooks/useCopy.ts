@@ -10,7 +10,12 @@ function useCopy() {
   const [status, setStatus] = useState<CopyStatus>('idle');
   const timerRef = useRef<ReturnType<typeof setTimeout>>();
 
-  useEffect(() => () => clearTimeout(timerRef.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(timerRef.current);
+    },
+    [],
+  );
 
   const copy = async (text: string) => {
     let next: CopyStatus = 'copied';
@@ -23,7 +28,9 @@ function useCopy() {
 
     setStatus(next);
     clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setStatus('idle'), RESET_MS);
+    timerRef.current = setTimeout(() => {
+      setStatus('idle');
+    }, RESET_MS);
   };
 
   return { status, copy };

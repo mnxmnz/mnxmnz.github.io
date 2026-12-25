@@ -1,14 +1,17 @@
 import React from 'react';
 import { FiChevronDown, FiList } from 'react-icons/fi';
 
-import { POST_CONTENT_ID } from './Content';
 import { MobileToc, TocLink, TocList, TocNav } from './Toc.style';
 
 import useTableOfContents from '@/hooks/useTableOfContents';
 
-function Toc() {
+type TocProps = {
+  contentRef: React.RefObject<HTMLElement>;
+};
+
+function Toc({ contentRef }: Readonly<TocProps>) {
   const { items, activeId, isHidden, navRef, handleClick } =
-    useTableOfContents(POST_CONTENT_ID);
+    useTableOfContents(contentRef);
 
   if (items.length < 2) {
     return null;
@@ -25,7 +28,9 @@ function Toc() {
             depth={item.level - minLevel}
             active={item.id === activeId}
             aria-current={item.id === activeId ? 'location' : undefined}
-            onClick={event => handleClick(event, item.id)}
+            onClick={event => {
+              handleClick(event, item.id);
+            }}
           >
             {item.text}
           </TocLink>

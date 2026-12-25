@@ -1,18 +1,18 @@
 import React from 'react';
 
 import useSEO from '@/hooks/useSEO';
-import { MetaProps } from '@/typings/typings';
+import type { MetaProps } from '@/typings/typings';
 
 function SEO({
   title,
   description,
   image,
-  pathname,
+  pathname = '/',
   article = false,
   date,
   category,
   children,
-}: MetaProps) {
+}: Readonly<MetaProps>) {
   const {
     title: siteTitle,
     description: siteDescription,
@@ -21,16 +21,15 @@ function SEO({
     defaultImage,
   } = useSEO();
 
-  const seoTitle = title ? `${title} - ${siteTitle}` : siteTitle;
-  const seoDescription = description || siteDescription;
+  const seoTitle = title === undefined ? siteTitle : `${title} - ${siteTitle}`;
+  const seoDescription = description ?? siteDescription;
 
   const toAbsolute = (path: string) =>
     path.startsWith('http') ? path : `${siteUrl}${path}`;
 
-  const pagePath = pathname || '/';
-  const url = `${siteUrl}${pagePath}`;
-  const shareTitle = article && title ? title : seoTitle;
-  const imageUrl = toAbsolute(image || defaultImage);
+  const url = `${siteUrl}${pathname}`;
+  const shareTitle = article ? (title ?? seoTitle) : seoTitle;
+  const imageUrl = toAbsolute(image ?? defaultImage);
 
   const schema = article
     ? {
@@ -49,7 +48,7 @@ function SEO({
           name: siteTitle,
           logo: { '@type': 'ImageObject', url: toAbsolute(defaultImage) },
         },
-        ...(category && { articleSection: category }),
+        ...(category !== undefined && { articleSection: category }),
         inLanguage: 'ko-KR',
       }
     : {
@@ -76,11 +75,11 @@ function SEO({
       <meta property="og:site_name" content={siteTitle} />
       <meta property="og:locale" content="ko_KR" />
 
-      {article && date && (
+      {article && date !== undefined && (
         <meta property="article:published_time" content={date} />
       )}
       {article && <meta property="article:author" content={author} />}
-      {article && category && (
+      {article && category !== undefined && (
         <meta property="article:section" content={category} />
       )}
 
@@ -89,7 +88,7 @@ function SEO({
       <meta name="twitter:description" content={seoDescription} />
       <meta name="twitter:image" content={imageUrl} />
 
-      {(article || pagePath === '/') && (
+      {(article || pathname === '/') && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

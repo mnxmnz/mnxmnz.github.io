@@ -1,3 +1,13 @@
+'use strict';
+
+/**
+ * @typedef {{ fields: { slug: string }, frontmatter: { date: string } }} DatedNode
+ * @typedef {{ allSitePage: { nodes: { path: string }[] }, allMarkdownRemark: { nodes: DatedNode[] } }} SitemapQuery
+ * @typedef {{ html: string, fields: { slug: string }, frontmatter: { title: string, summary: string | null, date: string } }} FeedNode
+ * @typedef {{ site: { siteMetadata: { siteUrl: string } }, allMarkdownRemark: { edges: { node: FeedNode }[] } }} FeedQuery
+ */
+
+/** @type {import('gatsby').GatsbyConfig} */
 module.exports = {
   siteMetadata: {
     siteUrl: 'https://mnxmnz.github.io',
@@ -35,34 +45,27 @@ module.exports = {
             }
           }
         `,
+        /** @param {SitemapQuery} query */
         resolvePages: ({
           allSitePage: { nodes: allPages },
           allMarkdownRemark: { nodes: posts },
         }) => {
-          const lastmodBySlug = posts.reduce((acc, node) => {
-            if (node.fields?.slug) {
-              acc[node.fields.slug] = node.frontmatter.date;
-            }
-
-            return acc;
-          }, {});
+          const lastmodBySlug = new Map(
+            posts.map(node => [node.fields.slug, node.frontmatter.date]),
+          );
 
           return allPages
             .filter(page => !page.path.includes('/404'))
             .map(page => ({
               ...page,
-              lastmod: lastmodBySlug[page.path],
+              lastmod: lastmodBySlug.get(page.path),
             }));
         },
-        serialize: ({ path, lastmod }) => {
-          const entry = { url: path };
-
-          if (lastmod) {
-            entry.lastmod = lastmod;
-          }
-
-          return entry;
-        },
+        /** @param {{ path: string, lastmod?: string }} page */
+        serialize: ({ path, lastmod }) => ({
+          url: path,
+          ...(lastmod !== undefined && { lastmod }),
+        }),
       },
     },
     {
@@ -150,22 +153,25 @@ module.exports = {
                 }
               }
             `,
+            /** @param {{ query: FeedQuery }} result */
             serialize: ({ query: { site, allMarkdownRemark } }) => {
               const { siteUrl } = site.siteMetadata;
               return allMarkdownRemark.edges.map(({ node }) => {
                 const url = siteUrl + node.fields.slug;
                 // RSS 리더에서도 이미지와 링크가 열리도록 전체 주소로 바꾼다.
-                const html = node.html.replace(
-                  /((?:src|href|srcset)="|,\s+(?=\/static\/))\/(?!\/)/g,
-                  `$1${siteUrl}/`,
+                const html = node.html.replaceAll(
+                  /(?:(?:href|src|srcset)="|,\s+(?=\/static\/))\/(?!\/)/gu,
+                  match => `${match.slice(0, -1)}${siteUrl}/`,
                 );
+                const date = new Date(node.frontmatter.date);
+
                 return {
                   title: node.frontmatter.title,
                   description:
-                    node.frontmatter.summary || node.frontmatter.title,
+                    node.frontmatter.summary ?? node.frontmatter.title,
                   url,
                   guid: url,
-                  pubDate: new Date(node.frontmatter.date).toUTCString(),
+                  pubDate: date.toUTCString(),
                   custom_elements: [{ 'content:encoded': html }],
                 };
               });

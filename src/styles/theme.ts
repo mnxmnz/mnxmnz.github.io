@@ -67,6 +67,6 @@ export const theme = {
 };
 
 export const media = {
-  mobile: `@media (max-width: 600px)`,
-  desktop: `@media (min-width: 1220px)`,
+  mobile: '@media (max-width: 600px)',
+  desktop: '@media (min-width: 1220px)',
 };

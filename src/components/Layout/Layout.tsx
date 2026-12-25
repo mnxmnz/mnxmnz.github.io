@@ -9,10 +9,10 @@ import GlobalStyle from '@/styles/GlobalStyle';
 function Layout({
   children,
   section,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-  section?: string;
-}) {
+  section?: string | undefined;
+}>) {
   return (
     <LayoutWrap>
       <GlobalStyle />

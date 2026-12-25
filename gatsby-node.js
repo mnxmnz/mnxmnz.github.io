@@ -1,12 +1,26 @@
-const path = require('path');
+'use strict';
+
+const path = require('node:path');
 
 const { createFilePath } = require('gatsby-source-filesystem');
 
-exports.onCreateWebpackConfig = ({ getConfig, actions }) => {
-  const output = getConfig().output || {};
+/**
+ * @typedef {{ fields: { slug: string, book: string }, frontmatter: { title: string } }} PageNode
+ * @typedef {{
+ *   posts: { nodes: (PageNode & { frontmatter: { category: string } })[] },
+ *   category: { group: { fieldValue: string }[] },
+ *   books: { nodes: Pick<PageNode, 'fields'>[] },
+ *   chapters: { nodes: PageNode[] },
+ * }} PagesQuery
+ */
 
+/** @param {PageNode | undefined} node */
+const toLink = node =>
+  node && { to: node.fields.slug, title: node.frontmatter.title };
+
+/** @type {import('gatsby').GatsbyNode['onCreateWebpackConfig']} */
+exports.onCreateWebpackConfig = ({ actions }) => {
   actions.setWebpackConfig({
-    output,
     resolve: {
       alias: {
         '@/components': path.resolve(__dirname, 'src/components'),
@@ -21,31 +35,36 @@ exports.onCreateWebpackConfig = ({ getConfig, actions }) => {
   });
 };
 
+/** @type {import('gatsby').GatsbyNode['onCreateNode']} */
 exports.onCreateNode = ({ node, getNode, actions }) => {
   const { createNodeField } = actions;
 
-  if (node.internal.type === 'MarkdownRemark') {
-    const slug = createFilePath({ node, getNode });
-
-    createNodeField({ node, name: 'slug', value: slug });
-
-    // contents/books/<책>/index.md 는 책, 같은 폴더의 나머지는 챕터, 그 밖은 블로그 글이다.
-    const [section, book, chapter] = slug.split('/').filter(Boolean);
-
-    if (section === 'books') {
-      createNodeField({
-        node,
-        name: 'kind',
-        value: chapter ? 'chapter' : 'book',
-      });
-      createNodeField({ node, name: 'book', value: book });
-    } else {
-      createNodeField({ node, name: 'kind', value: 'post' });
-    }
+  if (node.internal.type !== 'MarkdownRemark') {
+    return;
   }
+
+  const slug = createFilePath({ node, getNode });
+
+  createNodeField({ node, name: 'slug', value: slug });
+
+  // contents/books/<책>/index.md 는 책, 같은 폴더의 나머지는 챕터, 그 밖은 블로그 글이다.
+  const [section, book, chapter] = slug.split('/').filter(Boolean);
+
+  if (section !== 'books') {
+    createNodeField({ node, name: 'kind', value: 'post' });
+    return;
+  }
+
+  createNodeField({
+    node,
+    name: 'kind',
+    value: chapter === undefined ? 'book' : 'chapter',
+  });
+  createNodeField({ node, name: 'book', value: book });
 };
 
-exports.createPages = ({ actions, graphql }) => {
+/** @type {import('gatsby').GatsbyNode['createPages']} */
+exports.createPages = async ({ actions, graphql, reporter }) => {
   const { createPage } = actions;
 
   const postTemplate = path.resolve('src/templates/PostTemplate.tsx');
@@ -53,21 +72,20 @@ exports.createPages = ({ actions, graphql }) => {
   const bookTemplate = path.resolve('src/templates/BookTemplate.tsx');
   const chapterTemplate = path.resolve('src/templates/ChapterTemplate.tsx');
 
-  return graphql(`
+  /** @type {{ data?: PagesQuery, errors?: Error[] }} */
+  const result = await graphql(`
     {
       posts: allMarkdownRemark(
         filter: { fields: { kind: { eq: "post" } } }
         sort: { frontmatter: { date: DESC } }
       ) {
-        edges {
-          node {
-            fields {
-              slug
-            }
-            frontmatter {
-              title
-              category
-            }
+        nodes {
+          fields {
+            slug
+          }
+          frontmatter {
+            title
+            category
           }
         }
       }
@@ -101,72 +119,73 @@ exports.createPages = ({ actions, graphql }) => {
         }
       }
     }
-  `).then(result => {
-    if (result.errors) {
-      return Promise.reject(result.errors);
-    }
+  `);
 
-    const toLink = node =>
-      node && { to: node.fields.slug, title: node.frontmatter.title };
+  if (!result.data || result.errors) {
+    reporter.panicOnBuild(
+      '페이지를 만들 글 목록을 불러오지 못했다.',
+      result.errors,
+    );
+    return;
+  }
 
-    // 최신 글이 앞에 오므로 이전 글은 뒤, 다음 글은 앞에 있다.
-    const posts = result.data.posts.edges.map(({ node }) => node);
+  const { posts, category, books, chapters } = result.data;
 
-    posts.forEach((post, index) => {
-      const { slug } = post.fields;
-      const prev = toLink(posts[index + 1]);
-      const next = toLink(posts[index - 1]);
+  // 최신 글이 앞에 오므로 이전 글은 뒤, 다음 글은 앞에 있다.
+  for (const [index, post] of posts.nodes.entries()) {
+    const { slug } = post.fields;
 
+    createPage({
+      path: slug,
+      component: postTemplate,
+      context: {
+        slug,
+        category: post.frontmatter.category,
+        section: '/',
+        prev: toLink(posts.nodes[index + 1]),
+        next: toLink(posts.nodes[index - 1]),
+      },
+    });
+  }
+
+  for (const { fieldValue } of category.group) {
+    const slug = fieldValue
+      .toLowerCase()
+      .replaceAll(/[ /]/gu, '-')
+      .replaceAll('.', '');
+
+    createPage({
+      path: `${slug}/`,
+      component: categoryTemplate,
+      context: { category: fieldValue, section: '/' },
+    });
+  }
+
+  for (const { fields } of books.nodes) {
+    const { slug, book } = fields;
+
+    createPage({
+      path: slug,
+      component: bookTemplate,
+      context: { book, section: '/books' },
+    });
+
+    const bookChapters = chapters.nodes.filter(
+      chapter => chapter.fields.book === book,
+    );
+
+    for (const [index, chapter] of bookChapters.entries()) {
       createPage({
-        path: slug,
-        component: postTemplate,
+        path: chapter.fields.slug,
+        component: chapterTemplate,
         context: {
-          slug,
-          category: post.frontmatter.category,
-          section: '/',
-          prev,
-          next,
+          slug: chapter.fields.slug,
+          book,
+          section: '/books',
+          prev: toLink(bookChapters[index - 1]),
+          next: toLink(bookChapters[index + 1]),
         },
       });
-    });
-
-    const categories = result.data.category.group;
-
-    categories.forEach(category => {
-      createPage({
-        path: `${category.fieldValue
-          .toLowerCase()
-          .replace(/[ /]/gi, '-')
-          .replace(/\./g, '')}/`,
-        component: categoryTemplate,
-        context: { category: category.fieldValue, section: '/' },
-      });
-    });
-
-    result.data.books.nodes.forEach(({ fields: { slug, book } }) => {
-      createPage({
-        path: slug,
-        component: bookTemplate,
-        context: { book, section: '/books' },
-      });
-
-      const chapters = result.data.chapters.nodes.filter(
-        chapter => chapter.fields.book === book,
-      );
-
-      chapters.forEach((chapter, index) => {
-        createPage({
-          path: chapter.fields.slug,
-          component: chapterTemplate,
-          context: {
-            slug: chapter.fields.slug,
-            book,
-            section: '/books',
-            prev: toLink(chapters[index - 1]),
-            next: toLink(chapters[index + 1]),
-          },
-        });
-      });
-    });
-  });
+    }
+  }
 };

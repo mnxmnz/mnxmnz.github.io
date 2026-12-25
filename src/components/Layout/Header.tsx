@@ -6,7 +6,7 @@ import Wordmark from './Wordmark';
 import ThemeToggle from '@/components/ThemeToggle/ThemeToggle';
 import { NAV_LINK_ITEMS } from '@/constants/constants';
 
-function Header({ section }: { section?: string }) {
+function Header({ section }: Readonly<{ section?: string | undefined }>) {
   return (
     <HeaderWrap>
       <Nav>

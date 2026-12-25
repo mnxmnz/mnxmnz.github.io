@@ -2,10 +2,15 @@ import React from 'react';
 
 import PostInfo from '@/components/Meta/PostInfo';
 import PageTitle from '@/components/PageTitle/PageTitle';
-import { DescriptionProps } from '@/typings/typings';
+import type { DescriptionProps } from '@/typings/typings';
 import { getCategoryPath } from '@/utils/getCategoryPath';
 
-function DescriptionData({ title, date, category, time }: DescriptionProps) {
+function DescriptionData({
+  title,
+  date,
+  category,
+  time,
+}: Readonly<DescriptionProps>) {
   return (
     <PageTitle
       title={title}
