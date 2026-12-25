@@ -154,6 +154,11 @@ module.exports = {
               const { siteUrl } = site.siteMetadata;
               return allMarkdownRemark.edges.map(({ node }) => {
                 const url = siteUrl + node.fields.slug;
+                // RSS 리더에서도 이미지와 링크가 열리도록 전체 주소로 바꾼다.
+                const html = node.html.replace(
+                  /((?:src|href|srcset)="|,\s+(?=\/static\/))\/(?!\/)/g,
+                  `$1${siteUrl}/`,
+                );
                 return {
                   title: node.frontmatter.title,
                   description:
@@ -161,7 +166,7 @@ module.exports = {
                   url,
                   guid: url,
                   pubDate: new Date(node.frontmatter.date).toUTCString(),
-                  custom_elements: [{ 'content:encoded': node.html }],
+                  custom_elements: [{ 'content:encoded': html }],
                 };
               });
             },
