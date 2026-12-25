@@ -42,7 +42,19 @@ export const onRenderBody = ({
       rel="apple-touch-icon"
       href="/apple-touch-icon.png"
     />,
-    <meta key="theme-color" name="theme-color" content="#6868AC" />,
+    // 헤더와 이어져 보이도록 surface.default와 같은 색을 쓴다.
+    <meta
+      key="theme-color-light"
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#ffffff"
+    />,
+    <meta
+      key="theme-color-dark"
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#1a1a1e"
+    />,
     <meta
       key="naver-site-verification"
       name="naver-site-verification"
