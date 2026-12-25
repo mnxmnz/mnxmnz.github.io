@@ -96,32 +96,6 @@ function logValueIfExists(value: number | string | null | undefined) {
 }
 ```
 
-타입 서술어는 한 인터페이스의 인스턴스로 알려진 객체가 더 구체적인 인터페이스의 인스턴스인지 여부를 검사할 때 자주 사용한다.
-
-```ts
-interface Comedian {
-  funny: boolean;
-}
-
-interface StandupComedian extends Comedian {
-  routine: string;
-}
-
-function isStandupComedian(value: Comedian): value is StandupComedian {
-  return 'routine' in value;
-}
-
-function workWithComedian(value: Comedian) {
-  if (isStandupComedian(value)) {
-    console.log(value.routine); // value: StandupComedian
-  }
-
-  console.log(value.routine); // ERROR: 'Comedian' 형식에 'routine' 속성이 없습니다.
-}
-```
-
-`isStandupComedian` 타입 가드는 `Comedian`이 구체적으로 `StandupComedian`인지 여부를 확인할 때 사용한다.
-
 타입 서술어는 false 조건에서 타입을 좁히기 때문에 타입 서술어가 입력된 타입 이상을 검사하는 경우 예상치 못한 결과를 얻을 수 있다.
 
 ```ts
@@ -298,49 +272,6 @@ maybeDate!; // maybeDate: Date | undefined
 
 non-null 어서션은 값을 반환하거나 존재하지 않는 경우 undefined를 반환하는 Map.get과 같은 API에서 유용하다.
 
-### 9.4.3 타입 어서션 주의 사항
-
-타입 시스템에 필요한 하나의 도피 수단이다. 가능한 한 사용하지 않는 것을 권장한다. 값의 타입에 대해 더 쉽게 어서션하는 것보다 코드를 나타내는 더 정확한 타입을 갖는 것이 좋다.
-
-#### 어서션 vs 선언
-
-변수 타입을 선언하기 위해 타입 애너테이션을 사용하는 것과 초깃값으로 변수 타입을 변경하기 위해 타입 어서션을 사용하는 것 사이에는 차이가 있다. 변수의 타입 애너테이션과 초깃값이 모두 있을 때 타입스크립트의 타입 검사기는 변수의 타입 애너테이션에 대한 변수의 초깃값에 대해 할당 가능성 검사를 수행한다. 그러나 타입 어서션은 타입스크립트에 타입 검사 중 일부를 건너뛰도록 명시적으로 지시한다.
-
-```ts
-interface Entertainer {
-  acts: string[];
-  name: string;
-}
-
-const declared: Entertainer = {
-  // ERROR: 'acts' 속성이 '{ name: string; }' 형식에 없지만 'Entertainer' 형식에서 필수입니다.
-  name: 'Moms Mabley',
-};
-
-const asserted = {
-  name: 'Moms Mabley',
-} as Entertainer; // 런타임 오류 발생
-
-// 런타임 오류: Cannot read properties of undefined (reading 'join')
-console.log(declared.acts.join(', '));
-console.log(asserted.acts.join(', '));
-```
-
-#### 어서션 할당 가능성
-
-타입 중 하나가 다른 타입에 할당 가능한 경우에만 두 타입 간의 타입 어서션을 허용한다. 완전히 서로 관련이 없는 두 타입 사이에 타입 어서션이 있는 경우 타입스크립트가 타입 오류를 감지하고 알려준다.
-
-```ts
-let myValue = 'Stella!' as number;
-// ERROR: 'string' 형식을 'number' 형식으로 변환한 작업은 실수일 수 있습니다. 두 형식이 서로 충분히 겹치지 않기 때문입니다. 의도적으로 변환한 경우에는 먼저 'unknown'으로 식을 변환합니다.
-```
-
-하나의 타입에서 값을 완전히 관련 없는 타입으로 전환해야 하는 경우 이중 타입 어서션을 사용한다. 먼저 값을 any나 unknown 같은 top 타입으로 전환하고 그 결과를 관련 없는 타입으로 전환한다.
-
-```ts
-let myValueDouble = '1337' as unknown as number; // 허용하지만 이렇게 사용하면 안 됨
-```
-
 ## 9.5 const 어서션
 
 const 어서션은 배열, 원시 타입, 값, 별칭 등 모든 값을 상수로 취급해야 함을 나타내는 데 사용한다. as const는 수신하는 모든 타입에 다음 세 가지 규칙을 적용한다.
@@ -355,55 +286,6 @@ const arr = [0, '']; // (number | string)[]
 
 ```ts
 const arr = [0, ''] as const; // readonly [0, ""]
-```
-
-### 9.5.1 리터럴에서 원시 타입으로
-
-튜플을 반환하는 함수처럼 일반적인 원시 타입 대신 특정 리터럴을 생성한다고 알려진 함수에서 유용할 수 있다.
-
-```ts
-const getName = () => 'Maria Bamford'; // () => string
-
-const getNameConst = () => 'Maria Bamford' as const; // () => "Maria Bamford"
-```
-
-### 9.5.2 읽기 전용 객체
-
-변수의 초깃값으로 사용되는 것과 같은 객체 리터럴은 let 변수의 초깃값이 확장되는 것과 동일한 방식으로 속성 타입을 확장한다. 값의 일부 또는 전체를 나중에 특정 리터럴 타입이 필요한 위치에서 사용해야 할 때 잘 맞지 않을 수 있다.
-
-as const를 사용해 값 리터럴을 어서션하면 유추된 타입이 가능한 한 구체적으로 전환된다. 모든 멤버 속성은 readonly가 되고 리터럴은 일반적인 원시 타입 대신 고유한 리터럴 타입으로 간주되며 배열은 읽기 전용 튜플이 된다. 값 리터럴에 const 어서션을 적용하면 해당 값 리터럴로 변경되지 않고 모든 멤버에 동일한 const 어서션 로직이 재귀적으로 적용된다.
-
-```ts
-function describePreference(preference: 'maybe' | 'no' | 'yes') {
-  switch (preference) {
-    case 'maybe':
-      return 'I suppose...';
-    case 'no':
-      return 'No thanks.';
-    case 'yes':
-      return 'Yes please!';
-  }
-}
-
-const preferencesMutable = {
-  movie: 'maybe',
-  standup: 'yes',
-};
-
-describePreference(preferencesMutable.movie);
-// ERROR: 'string' 형식의 인수는 '"maybe" | "no" | "yes"' 형식의 매개 변수에 할당될 수 없습니다.
-
-preferencesMutable.movie = 'no'; // OK
-
-const preferencesReadonly = {
-  movie: 'maybe',
-  standup: 'yes',
-} as const;
-
-describePreference(preferencesReadonly.movie); // OK
-
-preferencesReadonly.movie = 'no';
-// ERROR: 읽기 전용 속성이므로 'movie'에 할당할 수 없습니다.
 ```
 
 ---

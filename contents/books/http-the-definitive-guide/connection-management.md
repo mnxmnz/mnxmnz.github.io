@@ -55,14 +55,6 @@ TCP 커넥션은 네 가지 값으로 식별한다. 네 가지 값으로 유일�
 <발신지 IP 주소, 발신지 포트, 수신지 IP 주소, 수신지 포트>
 ```
 
-### 4.1.4 TCP 소켓 프로그래밍
-
-소켓 API 를 사용하면 TCP 종단 데이터 구조를 생성하고 원격 서버의 TCP 종단에 그 종단 데이터 구조를 연결하여 데이터 스트림을 읽고 쓸 수 있다.
-
-클라이언트와 서버 간에 HTTP 트랜잭션을 수행하기 위한 소켓 API 사용 방법은 다음과 같다.
-
-![socket](./images/04/socket.png)
-
 ## 4.2 TCP의 성능에 대한 고려
 
 HTTP 는 TCP 바로 위에 있는 계층이기 때문에 HTTP 트랜잭션의 성능은 그 아래 계층인 TCP 성능에 영향을 받는다.
@@ -178,52 +170,6 @@ HTTP/1.1 을 지원하는 기기는 처리가 완료된 후에도 TCP 커넥션�
 - 이는 로컬의 리소스 및 원격의 클라이언트와 서버의 리소스에 불필요한 소모를 발생시킨다.
 
 지속 커넥션은 병렬 커넥션과 함께 사용될 때 가장 효과적이다. 오늘날 많은 웹 애플리케이션은 적은 수의 병렬 커넥션만을 맺고 그것을 유지한다.
-
-### 4.5.2 HTTP/1.0+의 Keep-Alive 커넥션
-
-![keep-alive](./images/04/keep-alive.png)
-
-커넥션을 맺고 끊는 데 필요한 작업이 없어서 시간이 단축되었다.
-
-### 4.5.3 Keep-Alive 동작
-
-![keep-alive-connection](./images/04/keep-alive-connection.png)
-
-- 커넥션을 유지하기 위해 요청에 `Connection:Keep-Alive` 헤더를 포함한다. 이 요청을 받은 서버는 다음 요청도 이 커넥션을 통해 받고자 한다면 응답 메시지에 같은 헤더를 포함시켜 응답한다. 응답에 `Connection: Keep-Alive` 헤더가 없으면 클라이언트는 서버가 keep-alive 를 지원하지 않으며 응답 메시지가 전송되고 나면 서버 커넥션을 끊을 것이라 추정한다.
-
-### 4.5.4 Keep-Alive 옵션
-
-Keep-Alive 헤더는 커넥션을 유지하기를 바라는 요청일 뿐이다. 클라이언트나 서버가 keep-alive 요청을 받았다고 해서 무조건 그것을 따를 필요는 없다. 언제든지 현재의 keep-alive 커넥션을 끊을 수 있으며 keep-alive 커넥션에서 처리되는 트랜잭션의 수를 제한할 수 있다.
-
-keep-alive 의 동작은 Keep-Alive 헤더의 쉼표로 구분된 옵션으로 제어할 수 있다.
-
-- timeout 파라미터: Keep-Alive 응답 헤더를 통해 보낸다. 커넥션이 얼마간 유지될 것인지를 의미한다. 하지만 이대로 동작한다는 보장은 없다.
-- max 파라미터: Keep-Alive 응답 헤더를 통해 보낸다. 커넥션이 몇 개의 HTTP 트랜잭션을 처리할 때까지 유지될 것인지를 의미한다. 하지만 이대로 동작한다는 보장은 없다.
-- Keep-Alive 헤더: 진단이나 디버깅을 주목적으로 하는 처리되지 않는 임의의 속성을 지원하기도 한다. 문법은 이름[=값] 같은 식이다.
-
-Keep-Alive 헤더 사용은 선택 사항이지만 Connection:Keep-Alive 헤더가 있을 때만 사용할 수 있다.
-
-### 4.5.6 Keep-Alive와 멍청한(dumb) 프락시
-
-프록시는 Connection 헤더를 이해하지 못해서 해당 헤더를 삭제하지 않고 요청 그대로 다음 프록시에 전달한다.
-
-![keep-alive-dumb-proxy](./images/04/keep-alive-dumb-proxy.png)
-
-### 4.5.7 Proxy-Connection 살펴보기
-
-클라이언트의 요청이 중개 서버를 통해 이어지는 경우 모든 헤더를 무조건 전달하는 문제를 해결하기 위해 Proxy-Connection 이라는 헤더를 사용한다. Proxy-Connection 은 프록시를 별도로 설정할 수 있는 현대의 브라우저에서 지원하고 있으며 많은 프록시가 이것을 인식한다.
-
-![keep-alive-proxy-connection](./images/04/keep-alive-proxy-connection.png)
-
-이 방식은 클라이언트와 서버 사이에 한 개의 프록시만 있는 경우에서만 동작한다.
-
-다음과 같이 잘못된 헤더를 생성하는 문제가 다시 발생할 수 있다.
-
-![keep-alive-wrong-header-connection](./images/04/keep-alive-wrong-header-connection.png)
-
-### 4.5.8 HTTP/1.1의 지속 커넥션
-
-HTTP/1.1 에서는 별도의 설정을 하지 않는 한 모든 커넥션을 지속 커넥션으로 취급한다. HTTP/1.1 애플리케이션은 트랜잭션이 끝난 다음 커넥션을 끊으려면 Connection:close 헤더를 명시해야 한다.
 
 ## 4.6 파이프라인 커넥션
 

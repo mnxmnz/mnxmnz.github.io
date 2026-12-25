@@ -231,74 +231,6 @@ function logSong(song: string) {
 runOnSongs(logSong); // ERROR
 ```
 
-### 5.3.1 함수 타입 괄호
-
-함수 타입은 다른 타입이 사용되는 모든 곳에 배치할 수 있다. 여기에는 유니언 타입도 포함된다.
-
-유니언 타입의 애너테이션에서 함수 반환 위치를 나타내거나 유니언 타입을 감싸는 부분을 표시할 때 괄호를 사용한다.
-
-```ts
-// string | undefined 유니언을 반환하는 함수
-let retunrsStringOrUndefined: () => string | undefined;
-
-// undefined나 string을 반환하는 함수
-let maybeReturnsString: (() => string) | undefined;
-```
-
-### 5.3.2 매개변수 타입 추론
-
-타입스크립트는 선언된 타입의 위치에 제공된 함수의 매개변수 타입을 유추할 수 있다.
-
-```ts
-let singer: (song: string) => string;
-
-singer = function (song) {
-  return `Singing: ${song.toUpperCase()}!`; // OK
-};
-```
-
-함수를 매개변수로 갖는 함수에 인수로 전달된 함수는 해당 매개변수 타입도 잘 유추할 수 있다.
-
-```ts
-const songs = ['Call Me', 'Jolene', 'The Chain'];
-
-// song: string
-// index: number
-songs.forEach((song, index) => {
-  console.log(`${song} is at index ${index}`);
-});
-```
-
-### 5.3.3 함수 타입 별칭
-
-함수 타입에서도 타입 별칭을 사용할 수 있다.
-
-```ts
-type StringToNumber = (input: string) => number;
-
-let stringToNumber: StringToNumber;
-
-stringToNumber = input => input.length; // OK
-
-stringToNumber = input => input.toUpperCase(); // ERROR
-```
-
-함수 매개변수에서도 함수 타입을 참조하는 별칭을 입력할 수 있다.
-
-```ts
-type NumberToString = (input: number) => string;
-
-function usesNumberToString(numberToString: NumberToString) {
-  console.log(`The string is: ${numberToString(1234)}`);
-}
-
-usesNumberToString(input => `${input}! Hooray!`); // OK
-
-usesNumberToString(input => input * 2); // ERROR
-```
-
-타입 별칭은 함수 타입에 유용하다. 타입 별칭을 이용하면 반복적으로 작성하는 매개변수와 반환 타입을 갖는 코드 공간을 많이 절약할 수 있다.
-
 ## 5.4 그 외 반환 타입
 
 ### 5.4.1 void 반환 타입
@@ -327,30 +259,6 @@ songLogger = song => {
 };
 
 songLogger('Heart of Glass'); // OK
-```
-
-자바스크립트 함수는 실젯값이 반환되지 않으면 기본으로 모두 `undefined`를 반환하지만 void는 `undefined`와 동일하지 않다. void는 함수의 반환 타입이 무시된다는 것을 의미하고 `undefined`는 반환되는 리터럴 값이다. `undefined`를 포함하는 대신 void 타입의 값을 할당하려고 하면 타입 오류가 발생한다.
-
-```ts
-function returnsVoid() {
-  return;
-}
-
-let lazyValue: string | undefined;
-
-lazyValue = returnsVoid(); // ERROR
-```
-
-`undefined`와 void를 구분해서 사용하면 유용하다. void를 반환하도록 선언된 타입 위치에 전달된 함수가 반환된 모든 값을 무시하도록 설정할 때 유용하다.
-
-```ts
-const records: string[] = [];
-
-function saveRecords(newRecords: string[]) {
-  newRecords.forEach(record => records.push(record));
-}
-
-saveRecords(['21', 'Come On Over', 'The Bodyguard']);
 ```
 
 void 타입은 자바스크립트가 아닌 함수의 반환 타입을 선언하는 데 사용하는 타입스크립트 키워드이다. void 타입은 함수의 반환값이 자체적으로 반환될 수 있는 값도 아니고 사용하기 위한 것도 아니라는 표시이다.
@@ -398,22 +306,6 @@ createDate(4, 1); // ERROR
 ```
 
 함수 오버로드는 복잡하고 설명하기 어려운 함수 타입에 사용하는 최후의 수단이다. 함수를 단순하게 유지하고 가능하면 함수 오버로드를 사용하지 않는 것이 좋다.
-
-### 5.5.1 호출 시그니처 호환성
-
-오버로드된 함수의 구현에서 사용되는 구현 시그니처는 매개변수 타입과 반환 타입에 사용하는 것과 동일하다. 따라서 함수의 오버로드 시그니처에 있는 반환 타입과 각 매개변수는 구현 시그니처에 있는 동일한 인덱스의 매개변수에 할당할 수 있어야 한다. 구현 시그니처는 모든 오버로드 시그니처와 호환되어야 한다.
-
-```ts
-function format(data: string): string; // OK
-
-function format(data: string, needle: string, haystack: string): string; // OK
-
-function format(getData: () => string): string; // ERROR
-
-function format(data: string, needle?: string, haystack?: string) {
-  return needle && haystack ? data.replace(needle, haystack) : data;
-}
-```
 
 <aside>
 
