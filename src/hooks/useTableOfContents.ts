@@ -10,7 +10,6 @@ export type TocItem = {
 const HEADING_SELECTOR = 'h2, h3, h4';
 const ACTIVE_OFFSET = 120;
 const CLICK_LOCK_MS = 700;
-const FOOTER_GAP = 48;
 const TOC_SCROLL_PADDING = 24;
 
 function slugify(text: string) {
@@ -73,12 +72,10 @@ function useTableOfContents(containerId: string) {
       return undefined;
     }
 
-    const footer = document.querySelector('footer');
     const container = document.getElementById(containerId);
 
     let headingOffsets: number[] = [];
-    let footerStart = Infinity;
-    let tocBottom = 0;
+    let contentEnd = Infinity;
     let pageBottom = Infinity;
 
     const measure = () => {
@@ -87,19 +84,17 @@ function useTableOfContents(containerId: string) {
       headingOffsets = headingsRef.current.map(
         heading => heading.getBoundingClientRect().top + scrollY,
       );
-      footerStart = footer
-        ? footer.getBoundingClientRect().top + scrollY
+      contentEnd = container
+        ? container.getBoundingClientRect().bottom + scrollY
         : Infinity;
-      tocBottom = navRef.current
-        ? navRef.current.getBoundingClientRect().bottom
-        : 0;
       pageBottom = document.documentElement.scrollHeight;
     };
 
     const update = () => {
       const { scrollY } = window;
 
-      setIsHidden(scrollY >= footerStart - tocBottom - FOOTER_GAP);
+      // 본문 끝이 화면 가운데까지 올라오면 다 읽은 것으로 본다.
+      setIsHidden(scrollY + window.innerHeight / 2 >= contentEnd);
 
       if (lockRef.current) {
         return;
@@ -141,6 +136,11 @@ function useTableOfContents(containerId: string) {
 
     if (container) {
       observer.observe(container);
+    }
+
+    // 본문 위의 모바일 목차가 열리는 동안에도 제목 위치가 밀린다.
+    if (container?.parentElement) {
+      observer.observe(container.parentElement);
     }
 
     return () => {

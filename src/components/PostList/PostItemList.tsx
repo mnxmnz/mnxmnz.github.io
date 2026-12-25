@@ -1,13 +1,12 @@
 import React from 'react';
 
 import PostItem from './PostItem';
-import { PostItemListWrap } from './PostItemList.style';
 
 import { ContentProps, PostItemListProps } from '@/typings/typings';
 
 function PostItemList({ posts }: PostItemListProps) {
   return (
-    <PostItemListWrap>
+    <div>
       {posts.map(
         ({
           node: {
@@ -20,7 +19,7 @@ function PostItemList({ posts }: PostItemListProps) {
           <PostItem {...frontmatter} link={slug} key={id} time={timeToRead} />
         ),
       )}
-    </PostItemListWrap>
+    </div>
   );
 }
 

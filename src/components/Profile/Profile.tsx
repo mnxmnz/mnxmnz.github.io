@@ -4,9 +4,9 @@ import Description from './Description';
 import { ProfileWrap } from './Profile.style';
 import ProfileImg from './ProfileImg';
 
-function Profile({ padding }: { padding: string }) {
+function Profile() {
   return (
-    <ProfileWrap padding={padding}>
+    <ProfileWrap>
       <Description />
       <ProfileImg />
     </ProfileWrap>

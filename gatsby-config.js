@@ -11,7 +11,7 @@ module.exports = {
     {
       resolve: 'gatsby-plugin-sitemap',
       options: {
-        excludes: ['/404', '/404.html'],
+        excludes: ['/404', '/404.html', '/category'],
         query: `
           {
             site {
@@ -281,7 +281,7 @@ module.exports = {
           {
             resolve: 'gatsby-remark-images',
             options: {
-              maxWidth: 768,
+              maxWidth: 720,
               quality: 100,
               withWebp: true,
             },

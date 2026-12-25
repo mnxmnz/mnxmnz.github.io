@@ -1,20 +1,26 @@
+import { Link } from 'gatsby';
 import React from 'react';
 
-import { Count, Title, TitleWrap } from './PageTitle.style';
+import { Title, TitleWrap } from './PageTitle.style';
+
+import { Eyebrow, Meta } from '@/components/Meta/Meta.style';
 
 function PageTitle({
   title,
-  description,
+  parent,
+  children,
 }: {
   title: string;
-  description?: string;
+  parent: { to: string; name: string };
+  children: React.ReactNode;
 }) {
   return (
     <TitleWrap>
-      <Title>
-        {title}
-        {description && <Count>{description}</Count>}
-      </Title>
+      <Eyebrow>
+        <Link to={parent.to}>{parent.name}</Link>
+      </Eyebrow>
+      <Title>{title}</Title>
+      <Meta>{children}</Meta>
     </TitleWrap>
   );
 }

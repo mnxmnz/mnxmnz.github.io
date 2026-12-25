@@ -8,7 +8,9 @@ export const wrapRootElement = ({ element }) => (
   <ThemeProvider theme={theme}>{element}</ThemeProvider>
 );
 
-export const wrapPageElement = ({ element }) => <Layout>{element}</Layout>;
+export const wrapPageElement = ({ element, props }) => (
+  <Layout section={props.pageContext.section}>{element}</Layout>
+);
 
 export const onRenderBody = ({
   setHtmlAttributes,

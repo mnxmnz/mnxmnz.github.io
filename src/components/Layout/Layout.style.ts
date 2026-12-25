@@ -6,20 +6,29 @@ export const LayoutWrap = styled.div`
   height: 100%;
   display: flex;
   flex-direction: column;
-  margin: 0 auto;
 `;
 
-export const Main = styled.main`
+// 헤더, 본문, 푸터가 같은 선에서 시작하도록 함께 쓴다.
+export const Container = styled.div`
+  width: 100%;
+  max-width: calc(
+    ${props => props.theme.layout.content} + ${props => props.theme.space[40]}
+  );
+  margin: 0 auto;
+  padding: 0 ${props => props.theme.space[20]};
+`;
+
+export const Main = styled(Container.withComponent('main'))`
   display: flex;
   flex-direction: column;
   flex: 1;
-  width: 76.8rem;
-  margin: 0 auto;
-  padding: ${props => props.theme.space[64]} 0 0;
+  padding-top: calc(
+    ${props => props.theme.layout.header} + ${props => props.theme.space[48]}
+  );
 
   ${media.mobile} {
-    width: 100%;
-    padding: ${props => props.theme.space[64]} ${props => props.theme.space[20]}
-      0;
+    padding-top: calc(
+      ${props => props.theme.layout.header} + ${props => props.theme.space[40]}
+    );
   }
 `;

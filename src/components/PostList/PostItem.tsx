@@ -1,14 +1,9 @@
 import React from 'react';
 
-import {
-  CardCategory,
-  CardDescription,
-  CardSummary,
-  CardTitle,
-  PostCard,
-  PostItemWrap,
-} from './PostItem.style';
+import { CardSummary, CardTitle, PostItemWrap } from './PostItem.style';
 
+import { Eyebrow, Meta } from '@/components/Meta/Meta.style';
+import PostInfo from '@/components/Meta/PostInfo';
 import { PostItemProps } from '@/typings/typings';
 
 function PostItem({
@@ -25,14 +20,12 @@ function PostItem({
 
   return (
     <PostItemWrap to={link} aria-label={ariaLabel}>
-      <PostCard>
-        {category && <CardCategory>{category}</CardCategory>}
-        <CardTitle>{title}</CardTitle>
-        <CardSummary>{summary}</CardSummary>
-        <CardDescription>
-          {date} &middot; {time} min read
-        </CardDescription>
-      </PostCard>
+      {category && <Eyebrow>{category}</Eyebrow>}
+      <CardTitle>{title}</CardTitle>
+      <CardSummary>{summary}</CardSummary>
+      <Meta>
+        <PostInfo date={date} time={time} />
+      </Meta>
     </PostItemWrap>
   );
 }

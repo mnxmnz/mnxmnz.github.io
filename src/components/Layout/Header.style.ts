@@ -1,6 +1,7 @@
 import styled from '@emotion/styled';
 import { Link } from 'gatsby';
-import { GatsbyImage } from 'gatsby-plugin-image';
+
+import { Container } from './Layout.style';
 
 import { media } from '@/styles/theme';
 
@@ -9,55 +10,55 @@ export const HeaderWrap = styled.header`
   top: 0;
   z-index: 1000;
   width: 100%;
-  display: flex;
-  justify-content: center;
   background: ${props => props.theme.colors.surface.glass};
-  backdrop-filter: blur(10px);
-  border-bottom: 0.1rem solid ${props => props.theme.colors.border.subtle};
+  backdrop-filter: blur(1rem);
 `;
 
-export const Nav = styled.nav`
+export const Nav = styled(Container.withComponent('nav'))`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 120rem;
-  height: 6rem;
-
-  ${media.tablet} {
-    width: 100%;
-    padding: 0 ${props => props.theme.space[20]};
-  }
+  height: ${props => props.theme.layout.header};
 `;
 
-export const LogoWrap = styled(Link)`
-  width: 100%;
-`;
-
-export const Logo = styled(GatsbyImage)`
-  width: 12rem;
-  object-fit: cover;
-  isolation: isolate;
+export const Logo = styled(Link)`
+  display: flex;
+  align-items: center;
+  min-height: ${props => props.theme.touchTarget};
+  color: ${props => props.theme.colors.accent.default};
 `;
 
 export const NavItem = styled.div`
   display: flex;
   align-items: center;
-  font-size: ${props => props.theme.fontSize.md};
+  margin-right: -${props => props.theme.space[12]};
 
-  ${media.compact} {
-    display: none;
+  > * {
+    padding: 0 ${props => props.theme.space[12]};
+  }
+
+  ${media.mobile} {
+    margin-right: -${props => props.theme.space[8]};
+
+    > * {
+      padding: 0 ${props => props.theme.space[8]};
+    }
   }
 `;
 
 export const NavContents = styled(Link)`
-  margin: 0 0 0 ${props => props.theme.space[20]};
-  font-weight: 500;
+  display: flex;
+  align-items: center;
+  min-height: ${props => props.theme.touchTarget};
+  font-size: ${props => props.theme.fontSize.md};
+  color: ${props => props.theme.colors.text.secondary};
 
-  :hover {
-    color: ${props => props.theme.colors.accent.default};
+  :hover,
+  &[aria-current] {
+    color: ${props => props.theme.colors.text.primary};
   }
 
-  :nth-of-type(1) {
-    margin: 0;
+  &[aria-current] {
+    font-weight: 500;
   }
 `;

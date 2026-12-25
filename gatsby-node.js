@@ -46,6 +46,7 @@ exports.createPages = ({ actions, graphql }) => {
               slug
             }
             frontmatter {
+              title
               category
             }
           }
@@ -54,7 +55,6 @@ exports.createPages = ({ actions, graphql }) => {
       category: allMarkdownRemark {
         group(field: { frontmatter: { category: SELECT } }) {
           fieldValue
-          totalCount
         }
       }
     }
@@ -63,22 +63,29 @@ exports.createPages = ({ actions, graphql }) => {
       return Promise.reject(result.errors);
     }
 
-    const posts = result.data.posts.edges;
+    const toLink = node =>
+      node && { to: node.fields.slug, title: node.frontmatter.title };
 
-    posts.forEach(
-      ({
-        node: {
-          fields: { slug },
-          frontmatter: { category },
+    // 최신 글이 앞에 오므로 이전 글은 뒤, 다음 글은 앞에 있다.
+    const posts = result.data.posts.edges.map(({ node }) => node);
+
+    posts.forEach((post, index) => {
+      const { slug } = post.fields;
+      const prev = toLink(posts[index + 1]);
+      const next = toLink(posts[index - 1]);
+
+      createPage({
+        path: slug,
+        component: postTemplate,
+        context: {
+          slug,
+          category: post.frontmatter.category,
+          section: '/',
+          prev,
+          next,
         },
-      }) => {
-        createPage({
-          path: slug,
-          component: postTemplate,
-          context: { slug, category },
-        });
-      },
-    );
+      });
+    });
 
     const categories = result.data.category.group;
 
@@ -89,10 +96,7 @@ exports.createPages = ({ actions, graphql }) => {
           .replace(/[ /]/gi, '-')
           .replace(/\./g, '')}/`,
         component: categoryTemplate,
-        context: {
-          category: category.fieldValue,
-          count: category.totalCount,
-        },
+        context: { category: category.fieldValue, section: '/' },
       });
     });
   });

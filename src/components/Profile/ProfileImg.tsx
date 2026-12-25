@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Img, ImgWrap } from './ProfileImg.style';
+import { Img } from './ProfileImg.style';
 
 import useProfileImage from '@/hooks/useProfileImage';
 
@@ -8,9 +8,10 @@ function ProfileImg() {
   const profile = useProfileImage();
 
   return (
-    <ImgWrap>
-      <Img image={profile.childImageSharp.gatsbyImageData} alt="profile" />
-    </ImgWrap>
+    <Img
+      image={profile.childImageSharp.gatsbyImageData}
+      alt="김민지 프로필 사진"
+    />
   );
 }
 

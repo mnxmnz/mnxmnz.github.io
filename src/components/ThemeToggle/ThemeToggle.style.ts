@@ -4,14 +4,13 @@ export const ToggleButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin: 0 0 0 ${props => props.theme.space[20]};
+  min-height: ${props => props.theme.touchTarget};
   font-size: ${props => props.theme.fontSize.md};
-  color: inherit;
+  color: ${props => props.theme.colors.text.secondary};
   cursor: pointer;
-  transition: color 0.3s ease;
 
   :hover {
-    color: ${props => props.theme.colors.accent.default};
+    color: ${props => props.theme.colors.text.primary};
   }
 
   .theme-icon-dark {

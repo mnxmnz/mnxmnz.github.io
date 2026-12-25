@@ -9,17 +9,16 @@ const style = (theme: Theme) => css`
   :root {
     color-scheme: light;
     --color-text-primary: rgba(41, 40, 45, 1);
-    --color-text-secondary: rgba(98, 92, 96, 0.8);
-    --color-text-inverse: rgba(255, 255, 255, 1);
+    --color-text-secondary: rgba(113, 108, 112, 1);
+    --color-text-on-accent: rgba(255, 255, 255, 1);
     --color-surface-default: rgba(255, 255, 255, 1);
-    --color-surface-glass: rgba(255, 255, 255, 0.8);
-    --color-surface-subtle: rgba(241, 237, 233, 0.5);
-    --color-surface-accent: rgba(231, 231, 250, 0.5);
+    --color-surface-glass: rgba(255, 255, 255, 0.92);
+    --color-surface-subtle: rgba(246, 245, 243, 1);
+    --color-surface-accent: rgba(239, 239, 250, 1);
     --color-surface-code: rgba(246, 246, 249, 1);
-    --color-border-subtle: rgba(98, 92, 96, 0.1);
+    --color-border-subtle: rgba(98, 92, 96, 0.14);
     --color-border-default: rgba(98, 92, 96, 0.3);
-    --color-accent-default: rgba(104, 104, 172, 1);
-    --color-accent-hover: rgba(144, 144, 205, 1);
+    --color-accent-default: rgba(95, 95, 166, 1);
     /* plugins/gatsby-remark-shiki에서 쓴다. */
     --color-code-keyword: rgba(122, 62, 157, 1);
     --color-code-string: rgba(47, 111, 79, 1);
@@ -30,22 +29,28 @@ const style = (theme: Theme) => css`
     --color-code-property: rgba(65, 82, 143, 1);
     --color-code-comment: rgba(112, 107, 117, 1);
     --color-code-punctuation: rgba(95, 91, 102, 1);
+    --font-size-h1: 3rem;
+    --font-size-h2: 2.2rem;
+
+    ${media.mobile} {
+      --font-size-h1: 2.6rem;
+      --font-size-h2: 2rem;
+    }
   }
 
   :root[data-theme='dark'] {
     color-scheme: dark;
     --color-text-primary: rgba(236, 236, 239, 1);
-    --color-text-secondary: rgba(236, 236, 239, 0.55);
-    --color-text-inverse: rgba(255, 255, 255, 1);
+    --color-text-secondary: rgba(163, 163, 171, 1);
+    --color-text-on-accent: rgba(26, 26, 30, 1);
     --color-surface-default: rgba(26, 26, 30, 1);
-    --color-surface-glass: rgba(26, 26, 30, 0.8);
-    --color-surface-subtle: rgba(255, 255, 255, 0.05);
-    --color-surface-accent: rgba(154, 154, 214, 0.16);
+    --color-surface-glass: rgba(26, 26, 30, 0.92);
+    --color-surface-subtle: rgba(35, 35, 40, 1);
+    --color-surface-accent: rgba(43, 43, 60, 1);
     --color-surface-code: rgba(35, 35, 41, 1);
     --color-border-subtle: rgba(255, 255, 255, 0.1);
-    --color-border-default: rgba(255, 255, 255, 0.22);
-    --color-accent-default: rgba(154, 154, 214, 1);
-    --color-accent-hover: rgba(178, 178, 228, 1);
+    --color-border-default: rgba(255, 255, 255, 0.24);
+    --color-accent-default: rgba(169, 169, 228, 1);
     --color-code-keyword: rgba(207, 166, 234, 1);
     --color-code-string: rgba(143, 208, 174, 1);
     --color-code-number: rgba(240, 178, 122, 1);
@@ -90,12 +95,20 @@ const style = (theme: Theme) => css`
       'Segoe UI Emoji',
       'Segoe UI Symbol',
       sans-serif;
-    font-size: 62.5%;
     font-weight: 400;
+  }
 
-    ${media.mobile} {
-      font-size: 55%;
-    }
+  html {
+    font-size: 62.5%;
+    /* 옆으로 밀어도 화면이 딸려 오지 않게 한다. */
+    overflow-x: hidden;
+  }
+
+  body {
+    font-size: ${theme.fontSize.md};
+    line-height: ${theme.lineHeight.base};
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   a {
@@ -103,9 +116,16 @@ const style = (theme: Theme) => css`
     color: inherit;
   }
 
+  a,
+  button {
+    transition: color ${theme.transition};
+  }
+
   input,
   button {
     border: none;
+    font: inherit;
+    color: inherit;
     background-color: transparent;
   }
 
@@ -117,7 +137,6 @@ const style = (theme: Theme) => css`
   [tabindex]:focus-visible {
     outline: 2px solid ${theme.colors.accent.default};
     outline-offset: 2px;
-    border-radius: 2px;
   }
 
   a:focus:not(:focus-visible),
@@ -126,6 +145,15 @@ const style = (theme: Theme) => css`
   textarea:focus:not(:focus-visible),
   select:focus:not(:focus-visible) {
     outline: none;
+  }
+
+  /* 누를 때 브라우저가 까는 파란 상자 대신, 누른 것만 살짝 흐려진다. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :is(a, button, summary):active {
+    opacity: 0.6;
   }
 
   img {
@@ -153,13 +181,12 @@ const style = (theme: Theme) => css`
 
   ::-webkit-scrollbar-track {
     border-radius: 10px;
-    box-shadow: inset 0 0 5px ${theme.colors.text.inverse};
     background-color: ${theme.colors.surface.subtle};
   }
 
   ::selection {
     background-color: ${theme.colors.accent.default};
-    color: ${theme.colors.text.inverse};
+    color: ${theme.colors.text.onAccent};
   }
 `;
 

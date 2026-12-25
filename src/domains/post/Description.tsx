@@ -1,34 +1,18 @@
 import React from 'react';
 
-import {
-  ContentCategory,
-  ContentDate,
-  ContentDetails,
-  ContentTitle,
-  Line,
-} from './Description.style';
-
+import PostInfo from '@/components/Meta/PostInfo';
+import PageTitle from '@/components/PageTitle/PageTitle';
 import { DescriptionProps } from '@/typings/typings';
+import { getCategoryPath } from '@/utils/getCategoryPath';
 
 function DescriptionData({ title, date, category, time }: DescriptionProps) {
   return (
-    <>
-      <ContentTitle>{title}</ContentTitle>
-      <Line />
-      <ContentDetails>
-        <ContentCategory
-          to={`/${category
-            .toLowerCase()
-            .replace(/[ /]/gi, '-')
-            .replace(/\./g, '')}`}
-        >
-          {category}
-        </ContentCategory>
-        <ContentDate>
-          {date} &middot; {time} min read
-        </ContentDate>
-      </ContentDetails>
-    </>
+    <PageTitle
+      title={title}
+      parent={{ to: getCategoryPath(category), name: category }}
+    >
+      <PostInfo date={date} time={time} />
+    </PageTitle>
   );
 }
 
