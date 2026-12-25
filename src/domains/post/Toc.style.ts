@@ -57,7 +57,7 @@ export const MobileToc = styled.details`
       /* 아래 스크롤 막대(폭 1rem)와 가운데를 맞춘다. */
       margin-right: calc((1rem - 1em) / 2);
       margin-left: auto;
-      transition: transform ${props => props.theme.collapseTransition};
+      transition: transform ${props => props.theme.transition};
     }
   }
   &[open] .toc-chevron {
