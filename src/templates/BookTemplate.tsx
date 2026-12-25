@@ -30,12 +30,13 @@ function BookTemplate({ data: { book, chapters } }: BookTemplateProps) {
 }
 
 export const Head: HeadFC<BookTemplateProps['data']> = ({ data, location }) => {
-  const { title } = data.book.frontmatter;
+  const { title, thumbnail } = data.book.frontmatter;
 
   return (
     <SEO
       title={title}
       description={`${title} 책을 읽고 챕터별로 정리한 글 목록입니다.`}
+      image={thumbnail?.publicURL}
       pathname={location.pathname}
     />
   );
@@ -49,6 +50,9 @@ export const bookQuery = graphql`
       frontmatter {
         title
         category
+        thumbnail {
+          publicURL
+        }
       }
     }
     chapters: allMarkdownRemark(

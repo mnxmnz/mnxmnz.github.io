@@ -31,6 +31,17 @@ export const onRenderBody = ({
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.6/dist/web/variable/pretendardvariable-dynamic-subset.css"
     />,
+    <link
+      key="favicon-svg"
+      rel="icon"
+      href="/favicon.svg"
+      type="image/svg+xml"
+    />,
+    <link
+      key="apple-touch-icon"
+      rel="apple-touch-icon"
+      href="/apple-touch-icon.png"
+    />,
     <meta key="theme-color" name="theme-color" content="#6868AC" />,
     <meta
       key="naver-site-verification"
