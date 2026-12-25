@@ -90,7 +90,7 @@ entry 속성에서 번들링하고 싶은 파일들을 선언합니다. 여기�
 
 간단한 html 파일과 js 파일을 작성한 후 실습을 진행하겠습니다.
 
-> **파일 구조**
+**파일 구조**
 
 ```
 node_modules
@@ -102,7 +102,7 @@ package-lock.json
 package.json
 ```
 
-> **app.js**
+**app.js**
 
 ```js
 import { sum } from './math.js';
@@ -110,7 +110,7 @@ import { sum } from './math.js';
 console.log(sum(1, 2));
 ```
 
-> **math.js**
+**math.js**
 
 ```js
 export function sum(a, b) {
@@ -118,7 +118,7 @@ export function sum(a, b) {
 }
 ```
 
-> **index.html**
+**index.html**
 
 ```html
 <!DOCTYPE html>
@@ -199,16 +199,20 @@ module.exports = (env, argv) => {
 HTML 페이지마다 하나의 포인트를 가집니다. 그래서 SPA(Single Page Application)는 하나의 포인트를 가지게 되고, MPA(Multiple Page Application)는 페이지별로 하나의 포인트를 가지게 됩니다.
 
 ```js
+// SPA
 module.exports = {
-  // SPA
-  entry: './index.js'
+  entry: './index.js',
+};
+```
 
-  // MPA
+```js
+// MPA
+module.exports = {
   entry: {
     main: './main.js',
-    contact: './contact.js'
-  }
-}
+    contact: './contact.js',
+  },
+};
 ```
 
 2번 항목의 웹팩의 4가지 주요 속성 중 엔트리에 대해 설명할 때 작성했던 내용입니다.
@@ -245,7 +249,7 @@ initApp();
 
 ### 4-4. 실습해보기
 
-`mode`, `entry`, `ouput` 설정 실습을 이어서 진행하겠습니다.
+`mode`, `entry`, `output` 설정 실습을 이어서 진행하겠습니다.
 
 ```shell
 node_modules/.bin/webpack --mode development --entry ./src/app.js --output-path ./dist/main.js
@@ -257,7 +261,7 @@ node_modules/.bin/webpack --mode development --entry ./src/app.js --output-path 
 
 `index.html` 파일을 수정해서 `dist/main.js` 파일을 사용하겠습니다. 웹팩을 사용하여 모듈을 지원하지 않는 브라우저에서도 사용할 수 있어서 `script` 에서 `module` 을 제외하고 작성했습니다.
 
-> **index.html**
+**index.html**
 
 ```html
 <!DOCTYPE html>
@@ -273,7 +277,7 @@ node_modules/.bin/webpack --mode development --entry ./src/app.js --output-path 
 
 현재 웹팩 설정을 터미널이 아닌 `webpack.config.js` 파일로 해보겠습니다.
 
-> **webpack.config.js**
+**webpack.config.js**
 
 ```js
 const path = require('path');
@@ -294,7 +298,7 @@ module.exports = {
 
 `output` 에서 os 마다 경로가 다르므로 `.resolve` 를 이용해서 절대 경로를 작성했습니다. 그리고 명령어를 통해 쉽게 build 하기 위해 `package.json` 의 `scripts` 코드를 수정했습니다.
 
-> **package.json**
+**package.json**
 
 ```json
 {
@@ -337,7 +341,7 @@ npm run build
 
 로더를 직접 만들어보면서 동작 원리에 대해 알아보겠습니다.
 
-> **myloader.js**
+**myloader.js**
 
 ```js
 module.exports = function myloader(content) {
@@ -349,7 +353,7 @@ module.exports = function myloader(content) {
 
 로더를 사용하기 위해 웹팩 설정 파일에서 `module`객체를 수정했습니다.
 
-> **webpack.config.js**
+**webpack.config.js**
 
 ```js
 const path = require('path');
@@ -389,7 +393,7 @@ npm run build
 
 결과가 두 번 실행이 된 이유는 **.js 확장자를 갖는 모든 파일을 처리하겠다고 설정**해서 `app.js` 와 `math.js` 를 모두 실행했기 때문입니다.
 
-```shell
+```
 myloader가 동작함
 myloader가 동작함
 asset main.js 4.1 KiB [compared for emit] (name: main)
@@ -400,11 +404,11 @@ cacheable modules 110 bytes
 webpack 5.36.2 compiled successfully in 103 ms
 ```
 
-### 5-3 자주 사용하는 css-loader 알아보기
+### 5-3. 자주 사용하는 css-loader 알아보기
 
 loader 를 직접 만들어 동작 원리에 대해 알아봤으니 이번에는 자주 사용하는 `loader` 중 하나인 **css-loader** 에 대해 알아보겠습니다. css-loader 를 알아보기 위해 `style.css` 파일을 생성했습니다.
 
-> **src/style.css**
+**src/style.css**
 
 ```css
 body {
@@ -421,7 +425,7 @@ npm install -D css-loader
 
 `webpack.config.js` 의 `module` 설정을 변경했습니다.
 
-> **webpack.config.js**
+**webpack.config.js**
 
 ```js
 const path = require('path');
@@ -449,7 +453,7 @@ module.exports = {
 };
 ```
 
-### 5-4 자주 사용하는 style-loader 알아보기
+### 5-4. 자주 사용하는 style-loader 알아보기
 
 > css-loader 로 처리하면 자바스크립트 코드로만 변경되었을 뿐 돔에 적용되지 않았기 때문에 스타일이 적용되지 않은 상태입니다.
 
@@ -465,7 +469,7 @@ npm install -D style-loader
 
 웹팩 설정을 추가했습니다.
 
-> **webpack.config.js**
+**webpack.config.js**
 
 ```js
 const path = require('path');
@@ -495,7 +499,7 @@ module.exports = {
 
 css 적용 결과를 확인하기 위해 html 코드를 수정했습니다.
 
-> **index.html**
+**index.html**
 
 ```html
 <!DOCTYPE html>
@@ -528,9 +532,9 @@ npm run build
 4. 플러그인은 웹팩의 기본적인 동작에 추가적인 기능을 제공합니다.
 5. 웹팩을 실행할 때 필수 옵션으로 `mode`, `entry`, `output` 이 있습니다.
 
-> **참고 자료**
-> 
-> - [Webpack](https://opentutorials.org/module/4566)
-> - [프론트엔드 개발환경의 이해: 웹팩(기본) | 김정환 블로그](https://jeonghwan-kim.github.io/series/2019/12/10/frontend-dev-env-webpack-basic.html)
+**참고 자료**
 
-> 타 사이트에서 블로그를 운영할 때 작성한 글을 이전했습니다. 🙂
+- [Webpack](https://opentutorials.org/module/4566)
+- [프론트엔드 개발환경의 이해: 웹팩(기본) | 김정환 블로그](https://jeonghwan-kim.github.io/series/2019/12/10/frontend-dev-env-webpack-basic.html)
+
+타 사이트에서 블로그를 운영할 때 작성한 글을 이전했습니다 🙂

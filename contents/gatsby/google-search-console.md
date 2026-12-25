@@ -1,8 +1,8 @@
 ---
-title: 'Gastby 블로그 검색엔진 최적화 방법'
+title: 'Gatsby 블로그 검색엔진 최적화 방법'
 date: '2021-12-31'
 category: 'Gatsby'
-summary: 'Gatsby 프로젝트의 Sitemap.xml, Robots.txt 를 생성하고 Google Search Console 에 등록하는 과정입니다.'
+summary: 'Gatsby 프로젝트의 Sitemap.xml, Robots.txt를 생성하고 Google Search Console에 등록하는 과정입니다.'
 thumbnail: './images/google-search-console/thumbnail.jpeg'
 ---
 
@@ -51,7 +51,7 @@ module.exports = {
 };
 ```
 
-다음과 같이 플러그인 설정을 하고 `gatsby build` 명령어를 실행하면 sitemap 폴더에 `sitemap-index.xml` 파일이 생성됩니다. 그러나 위와 같은 방법을 사용한 후, 구글에 블로그 포스트 제목을 정확하게 입력하여 검색해도 상위 5 페이지 내에서 확인할 수 없었습니다. 😥
+다음과 같이 플러그인 설정을 하고 `gatsby build` 명령어를 실행하면 sitemap 폴더에 `sitemap-index.xml` 파일이 생성됩니다. 그러나 위와 같은 방법을 사용한 후, 구글에 블로그 포스트 제목을 정확하게 입력하여 검색해도 상위 5 페이지 내에서 확인할 수 없었습니다 😥
 
 따라서 SEO를 개선하기 위해 이번에는 `gatsby-plugin-advanced-sitemap` 사용 방법에 대해 알아보겠습니다.
 
@@ -128,7 +128,7 @@ URL 을 입력하면 소유권을 확인하기 위한 창을 볼 수 있습니�
 
 해당 포스트에서는 `react-helmet` 을 사용해서 meta data 를 관리하고 있어서 다음과 같이 작성했습니다.
 
-```ts
+```tsx
 <Helmet
   meta={[
     ...
@@ -151,8 +151,8 @@ URL 을 입력하면 소유권을 확인하기 위한 창을 볼 수 있습니�
 
 블로그 포스팅을 구글 검색 결과 상위에 노출하기 위해 노력하는 과정을 작성해봤습니다. 블로그 포스팅에 좋은 내용을 작성하는 것이 가장 중요하다고 생각하기 때문에 앞으로 열심히 작성해보겠습니다.
 
-> **참고 자료**
-> 
-> - [사이트맵이란 무엇인가요? | Google 검색 센터 | 문서 | Google Developers](https://developers.google.com/search/docs/advanced/sitemaps/overview)
-> - [robots.txt 소개 및 가이드 | Google 검색 센터 | 문서 | Google Developers](https://developers.google.com/search/docs/advanced/robots/intro?hl=ko)
-> - [Google Search Console에 Gatsby 블로그 등록하는 법 | Jane's PS Blog](https://janeljs.github.io/blog/google-search-console)
+**참고 자료**
+
+- [사이트맵이란 무엇인가요? | Google 검색 센터 | 문서 | Google Developers](https://developers.google.com/search/docs/advanced/sitemaps/overview)
+- [robots.txt 소개 및 가이드 | Google 검색 센터 | 문서 | Google Developers](https://developers.google.com/search/docs/advanced/robots/intro?hl=ko)
+- [Google Search Console에 Gatsby 블로그 등록하는 법 | Jane's PS Blog](https://janeljs.github.io/blog/google-search-console)
