@@ -8,7 +8,7 @@ thumbnail: './images/caching-dependencies-to-speed-up-workflows/thumbnail.jpeg'
 
 ## 들어가며
 
-현재 블로그는 main 브랜치에 변경 사항을 push 했을 때 자동으로 실행되는 Github Actions 워크플로우를 통해 배포하고 있습니다. 하지만 변경 사항에 비해 배포에 드는 시간이 길어 생산성이 떨어진다고 느끼고 이를 개선해봤습니다. GitHub 에서 제공하는 캐시 액션으로 워크플로우 실행 시간을 단축한 경험을 공유합니다.
+현재 블로그는 main 브랜치에 변경 사항을 push 했을 때 자동으로 실행되는 GitHub Actions 워크플로우를 통해 배포하고 있습니다. 하지만 변경 사항에 비해 배포에 드는 시간이 길어 생산성이 떨어진다고 느끼고 이를 개선해봤습니다. GitHub 에서 제공하는 캐시 액션으로 워크플로우 실행 시간을 단축한 경험을 공유합니다.
 
 > YAML 파일에서 사용하는 액션은 2022년 11월의 최신 버전을 기준으로 작성했습니다.
 
@@ -211,14 +211,14 @@ GitHub Actions 의 hashFiles 내장 함수를 이용하여 yarn.lock 파일의 S
 2. GitHub 에서 제공하는 checkout 액션의 v2 부터 cache 옵션으로 패키지 매니저를 넘길 수 있게 되었고, 이를 이용하여 패키지 설치 시간을 단축할 수 있었습니다.
 3. GitHub 의 캐시 액션에서는 고유한 키를 이용하여 캐시를 식별합니다. 캐시 히트 여부에 따라 캐시된 데이터를 복원하거나 저장할 수 있습니다. 캐시 키 생성 시 의존성에 변경이 생기면 키도 함께 변경되도록 하는 것이 중요합니다.
 
-> **블로그 배포 속도 개선 관련 글은 1편과 2편으로 이루어져 있습니다.**
-> 
-> - [Gatsby 블로그 배포 속도 개선으로 생산성 높이기 (1)](https://mnxmnz.github.io/frontend/caching-dependencies-to-speed-up-workflows)
-> - [Gatsby 블로그 배포 속도 개선으로 생산성 높이기 (2)](https://mnxmnz.github.io/frontend/caching-build-outputs-to-speed-up-workflows)
+블로그 배포 속도 개선 관련 글은 1편과 2편으로 이루어져 있습니다.
 
-> **참고 자료**
-> 
-> - [Caching dependencies to speed up workflows - GitHub Docs](https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows)
-> - [Contexts - GitHub Docs](https://docs.github.com/en/actions/learn-github-actions/contexts)
-> - [뱅크샐러드 Web chapter에서 GitHub Action 기반의 CI 속도를 개선한 방법 | 뱅크샐러드](https://blog.banksalad.com/tech/github-action-npm-cache/)
-> - [GitHub Actions의 캐시(Cache) 액션으로 패키지 설치 최적화하기 | Engineering Blog by Dale Seo](https://www.daleseo.com/github-actions-cache/)
+- [Gatsby 블로그 배포 속도 개선으로 생산성 높이기 (1)](https://mnxmnz.github.io/deployment/caching-dependencies-to-speed-up-workflows)
+- [Gatsby 블로그 배포 속도 개선으로 생산성 높이기 (2)](https://mnxmnz.github.io/deployment/caching-build-outputs-to-speed-up-workflows)
+
+**참고 자료**
+
+- [Caching dependencies to speed up workflows - GitHub Docs](https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows)
+- [Contexts - GitHub Docs](https://docs.github.com/en/actions/learn-github-actions/contexts)
+- [뱅크샐러드 Web chapter에서 GitHub Action 기반의 CI 속도를 개선한 방법 | 뱅크샐러드](https://blog.banksalad.com/tech/github-action-npm-cache/)
+- [GitHub Actions의 캐시(Cache) 액션으로 패키지 설치 최적화하기 | Engineering Blog by Dale Seo](https://www.daleseo.com/github-actions-cache/)
