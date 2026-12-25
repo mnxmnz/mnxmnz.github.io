@@ -80,7 +80,7 @@ nameInput.current.focus();
 
 `nameInput` 객체를 선택하고 싶은 DOM 에 설정하여 직접 접근할 수 있습니다.
 
-```js
+```jsx
 <input
   name="name"
   placeholder="이름"
@@ -92,9 +92,9 @@ nameInput.current.focus();
 
 ### 3-4. 예제 전체 코드
 
-> **InputSample.js**
+**InputSample.js**
 
-```js
+```jsx
 import React, { useState, useRef } from 'react';
 
 function InputSample() {
@@ -152,9 +152,9 @@ function InputSample() {
 export default InputSample;
 ```
 
-> **App.js**
+**App.js**
 
-```js
+```jsx
 import React from 'react';
 import InputSample from './InputSample';
 
@@ -185,9 +185,9 @@ const nextId = useRef(4);
 
 ### 4-2. 예제 전체 코드
 
-> **UserList.js**
+**UserList.js**
 
-```js
+```jsx
 import React from 'react';
 
 function User({ user }) {
@@ -211,9 +211,9 @@ function UserList({ users }) {
 export default UserList;
 ```
 
-> **App.js**
+**App.js**
 
-```js
+```jsx
 import React, { useRef, useState } from 'react';
 import UserList from './UserList';
 
@@ -314,7 +314,7 @@ export default App;
 
 `input` 의 `onChange` 를 `ref` 속성으로 대체했습니다.
 
-```js
+```jsx
 <div>
   <input name="username" placeholder="계정명" ref={usernameRef} />
   <input name="email" placeholder="이메일" ref={emailRef} />
@@ -324,9 +324,9 @@ export default App;
 
 ### 5-2. 예제 전체 코드
 
-> **UserList.js**
+**UserList.js**
 
-```js
+```jsx
 import React from 'react';
 
 function User({ user }) {
@@ -350,9 +350,9 @@ function UserList({ users }) {
 export default UserList;
 ```
 
-> **App.js**
+**App.js**
 
-```js
+```jsx
 import React, { useRef, useState } from 'react';
 import UserList from './UserList';
 import InputSample from './InputSample';
@@ -436,11 +436,11 @@ useRef 개념에 대해 알아본 후 대표적인 3가지 활용 방법을 예�
 
 3. 리렌더링 방지하기
 
-> **참고 자료**
-> 
-> - [Hooks API Reference – React](https://ko.reactjs.org/docs/hooks-reference.html##useref)
-> - [10. useRef 로 특정 DOM 선택하기 · GitBook](https://react.vlpt.us/basic/10-useRef.html)
-> - [12. useRef 로 useRef 로 컴포넌트 안의 변수 만들기 · GitBook](https://react.vlpt.us/basic/12-variable-with-useRef.html)
-> - [13. 배열에 항목 추가하기 · GitBook](https://react.vlpt.us/basic/13-array-insert.html)
+**참고 자료**
 
-> 타 사이트에서 블로그를 운영할 때 작성한 글을 이전했습니다. 🙂
+- [Hooks API Reference – React](https://ko.reactjs.org/docs/hooks-reference.html##useref)
+- [10. useRef 로 특정 DOM 선택하기 · GitBook](https://react.vlpt.us/basic/10-useRef.html)
+- [12. useRef 로 useRef 로 컴포넌트 안의 변수 만들기 · GitBook](https://react.vlpt.us/basic/12-variable-with-useRef.html)
+- [13. 배열에 항목 추가하기 · GitBook](https://react.vlpt.us/basic/13-array-insert.html)
+
+타 사이트에서 블로그를 운영할 때 작성한 글을 이전했습니다 🙂

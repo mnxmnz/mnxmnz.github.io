@@ -8,9 +8,9 @@ thumbnail: './images/caching-build-outputs-to-speed-up-workflows/thumbnail.jpeg'
 
 ## 들어가며 
 
-본 내용은 [1편](https://mnxmnz.github.io/frontend/caching-dependencies-to-speed-up-workflows) 과 이어지는 최적화 내용이지만, Gatsby 빌드 관련 최적화만 확인하실 분들은 2편만 보셔도 충분합니다. 각 내용은 의존성 캐싱과 빌드 결과물 캐싱이라는 완전히 분리된 내용입니다.
+본 내용은 [1편](https://mnxmnz.github.io/deployment/caching-dependencies-to-speed-up-workflows) 과 이어지는 최적화 내용이지만, Gatsby 빌드 관련 최적화만 확인하실 분들은 2편만 보셔도 충분합니다. 각 내용은 의존성 캐싱과 빌드 결과물 캐싱이라는 완전히 분리된 내용입니다.
 
-이 글에서는 main 브랜치에 변경 사항을 push 했을 때 자동으로 실행되는 Github Actions 워크플로우의 속도를 빌드 결과물 캐싱을 통해 개선한 방법을 소개합니다. 먼저, Gatsby 의 빌드 과정에 대해 간단히 정리했습니다.
+이 글에서는 main 브랜치에 변경 사항을 push 했을 때 자동으로 실행되는 GitHub Actions 워크플로우의 속도를 빌드 결과물 캐싱을 통해 개선한 방법을 소개합니다. 먼저, Gatsby 의 빌드 과정에 대해 간단히 정리했습니다.
 
 ## 1. Gatsby Build
 
@@ -127,7 +127,7 @@ jobs:
 
 ## 3. 배포 속도 개선으로 생산성 높이기
 
-1편의 [Gatsby 블로그 배포 속도 개선으로 생산성 높이기](https://mnxmnz.github.io/frontend/caching-dependencies-to-speed-up-workflows) 의 의존성 캐싱과 2편의 빌드 결과물 캐싱 과정을 모두 실행하는 최종 `yml` 파일은 다음과 같습니다.
+1편의 [Gatsby 블로그 배포 속도 개선으로 생산성 높이기](https://mnxmnz.github.io/deployment/caching-dependencies-to-speed-up-workflows) 의 의존성 캐싱과 2편의 빌드 결과물 캐싱 과정을 모두 실행하는 최종 `yml` 파일은 다음과 같습니다.
 
 ```yml
 name: Deploy Gatsby Blog with GitHub Actions
@@ -212,12 +212,12 @@ jobs:
 3. Gatsby는 파일 시스템으로 변경을 감지하여 필요한 부분만 다시 빌드합니다. 중간 결과를 저장하는 역할을 하는 `.cache` 디렉터리를 활용하여 이전 작업 결과를 재사용합니다.
 4. `package.json`, `gatsby-config.js`, `gatsby-node.js` 파일이 변경되거나 업데이트될 때 캐시를 갱신합니다.
 
-> **블로그 배포 속도 개선 관련 글은 1편과 2편으로 이루어져 있습니다.**
-> 
-> - [Gatsby 블로그 배포 속도 개선으로 생산성 높이기 (1)](https://mnxmnz.github.io/frontend/caching-dependencies-to-speed-up-workflows)
-> - [Gatsby 블로그 배포 속도 개선으로 생산성 높이기 (2)](https://mnxmnz.github.io/frontend/caching-build-outputs-to-speed-up-workflows)
+블로그 배포 속도 개선 관련 글은 1편과 2편으로 이루어져 있습니다.
 
-> **참고 자료**
-> 
-> - [Overview of the Gatsby Build Process | Gatsby](https://www.gatsbyjs.com/docs/conceptual/overview-of-the-gatsby-build-process)
-> - [Build Caching | Gatsby](https://www.gatsbyjs.com/docs/build-caching)
+- [Gatsby 블로그 배포 속도 개선으로 생산성 높이기 (1)](https://mnxmnz.github.io/deployment/caching-dependencies-to-speed-up-workflows)
+- [Gatsby 블로그 배포 속도 개선으로 생산성 높이기 (2)](https://mnxmnz.github.io/deployment/caching-build-outputs-to-speed-up-workflows)
+
+**참고 자료**
+
+- [Overview of the Gatsby Build Process | Gatsby](https://www.gatsbyjs.com/docs/conceptual/overview-of-the-gatsby-build-process)
+- [Build Caching | Gatsby](https://www.gatsbyjs.com/docs/build-caching)

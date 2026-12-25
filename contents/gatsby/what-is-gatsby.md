@@ -171,7 +171,7 @@ cd "[site-name]"
 ```
 
 ```shell
-yarn develop or gatsby develop
+gatsby develop
 ```
 
 gatsby develop 명령어를 실행하면 프로젝트의 루트 디렉터리로 이동하여 개발 서버를 시작합니다.
@@ -191,7 +191,7 @@ cd "[site-name]"
 ```
 
 ```shell
-yarn develop or gatsby develop
+gatsby develop
 ```
 
 > Gatsby 서버를 실행하면 Blog 템플릿 화면을 확인할 수 있습니다.
@@ -204,11 +204,11 @@ yarn develop or gatsby develop
 
 Gatsby 의 개념과 프로젝트를 시작하는 방법에 대해 알아봤습니다. https://github.com/gatsbyjs/gatsby-starter-blog 이외에도 다양한 starter 가 있어서 적절한 starter 를 사용하면 편리하게 개발할 수 있을 거 같습니다.
 
-> **참고 자료**
-> 
-> - [Welcome to the Gatsby Way of Building | Gatsby](https://www.gatsbyjs.com/docs)
-> - [[무료] React 기반 Gatsby로 기술 블로그 개발하기 - 인프런 | 강의](https://www.inflearn.com/course/gatsby-기술블로그)
-> - [React밖에 모르는 당신에게. GatsbyJS한 잔, '채용~' | 뱅크샐러드](https://blog.banksalad.com/tech/build-a-website-with-gatsby)
-> - [정적 사이트 생성기 Gatsby :: Outsider's Dev Story ](https://blog.outsider.ne.kr/1426)
+**참고 자료**
 
-> 타 사이트에서 블로그를 운영할 때 작성한 글을 이전했습니다. 🙂
+- [Welcome to the Gatsby Way of Building | Gatsby](https://www.gatsbyjs.com/docs)
+- [[무료] React 기반 Gatsby로 기술 블로그 개발하기 - 인프런 | 강의](https://www.inflearn.com/course/gatsby-기술블로그)
+- [React밖에 모르는 당신에게. GatsbyJS한 잔, '채용~' | 뱅크샐러드](https://blog.banksalad.com/tech/build-a-website-with-gatsby)
+- [정적 사이트 생성기 Gatsby :: Outsider's Dev Story ](https://blog.outsider.ne.kr/1426)
+
+타 사이트에서 블로그를 운영할 때 작성한 글을 이전했습니다 🙂
