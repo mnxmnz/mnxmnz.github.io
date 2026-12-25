@@ -1,9 +1,11 @@
 import { HeadFC, graphql } from 'gatsby';
 import React from 'react';
 
+import { Label } from '@/components/Label/Label.style';
 import SEO from '@/components/Layout/SEO';
-import PageTitle from '@/components/PageTitle/PageTitle';
 import PostItemList from '@/components/PostList/PostItemList';
+import CategoryFilter from '@/domains/category/CategoryFilter';
+import usePostCategories from '@/hooks/usePostCategories';
 import { IndexProps } from '@/typings/typings';
 
 function IndexPage({
@@ -13,7 +15,8 @@ function IndexPage({
 }: IndexProps) {
   return (
     <>
-      <PageTitle title="전체 글" />
+      <Label as="h1">Posts</Label>
+      <CategoryFilter allPath="/" categories={usePostCategories()} />
       <PostItemList posts={edges} />
     </>
   );

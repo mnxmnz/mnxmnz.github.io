@@ -1,20 +1,23 @@
 import { graphql, useStaticQuery } from 'gatsby';
 
 import { CategoryProps } from '@/typings/typings';
+import { getCategoryPath } from '@/utils/getCategoryPath';
 
-function useCategoryList() {
+function usePostCategories() {
   const { categoryList } = useStaticQuery<CategoryProps>(graphql`
     query {
-      categoryList: allMarkdownRemark(limit: 100) {
+      categoryList: allMarkdownRemark {
         group(field: { frontmatter: { category: SELECT } }) {
           fieldValue
-          totalCount
         }
       }
     }
   `);
 
-  return categoryList;
+  return categoryList.group.map(({ fieldValue }) => ({
+    name: fieldValue,
+    to: getCategoryPath(fieldValue),
+  }));
 }
 
-export default useCategoryList;
+export default usePostCategories;

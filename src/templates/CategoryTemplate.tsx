@@ -1,22 +1,27 @@
 import { HeadFC, graphql } from 'gatsby';
 import React from 'react';
 
+import { Label } from '@/components/Label/Label.style';
 import SEO from '@/components/Layout/SEO';
 import PostItemList from '@/components/PostList/PostItemList';
-import SelectedCategory from '@/domains/category/SelectedCategory';
+import CategoryFilter from '@/domains/category/CategoryFilter';
+import usePostCategories from '@/hooks/usePostCategories';
 import { CategoryTemplateProps } from '@/typings/typings';
 
 function CategoryTemplate({
   data: {
     posts: { edges },
   },
-  pageContext,
+  pageContext: { category },
 }: CategoryTemplateProps) {
-  const { category, count } = pageContext;
-
   return (
     <>
-      <SelectedCategory category={category} count={count} />
+      <Label as="h1">Posts</Label>
+      <CategoryFilter
+        allPath="/"
+        categories={usePostCategories()}
+        current={category}
+      />
       <PostItemList posts={edges} />
     </>
   );
@@ -37,7 +42,7 @@ export const categoryListQuery = graphql`
   query Category($category: String) {
     posts: allMarkdownRemark(
       sort: { frontmatter: { date: DESC } }
-      filter: { frontmatter: { category: { in: [$category] } } }
+      filter: { frontmatter: { category: { eq: $category } } }
     ) {
       edges {
         node {
