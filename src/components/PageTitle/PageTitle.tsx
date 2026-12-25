@@ -9,11 +9,11 @@ function PageTitle({
   title,
   parent,
   children,
-}: {
+}: Readonly<{
   title: string;
   parent: { to: string; name: string };
   children: React.ReactNode;
-}) {
+}>) {
   return (
     <TitleWrap>
       <Eyebrow>

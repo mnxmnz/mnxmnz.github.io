@@ -1,6 +1,6 @@
 import { graphql, useStaticQuery } from 'gatsby';
 
-import { CategoryProps } from '@/typings/typings';
+import type { CategoryProps } from '@/typings/typings';
 import { getCategoryPath } from '@/utils/getCategoryPath';
 
 function usePostCategories() {

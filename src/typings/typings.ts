@@ -8,18 +8,18 @@ export type DescriptionProps = {
   time: number;
 };
 
-export type ThumbnailProps = {
+type ThumbnailProps = {
   thumbnail: {
     publicURL?: string;
   };
 };
 
-export type FrontmatterProps = {
+type FrontmatterProps = {
   summary: string;
 } & DescriptionProps &
   ThumbnailProps;
 
-export type ContentProps = {
+type ContentProps = {
   node: {
     id: string;
     fields: {
@@ -36,22 +36,23 @@ export type PostItemListProps = {
 
 export type PostItemProps = FrontmatterProps & { link: string };
 
-export type ContentItemProps = {
-  node: {
-    fields: {
-      slug: string;
-    };
-    html: string;
-    timeToRead: number;
-    frontmatter: FrontmatterProps;
+type PostProps = {
+  fields: {
+    slug: string;
   };
+  html: string;
+  timeToRead: number;
+  frontmatter: FrontmatterProps;
+};
+
+export type PrevNextProps = {
+  prev?: LinkProps | undefined;
+  next?: LinkProps | undefined;
 };
 
 export type PostTemplateProps = {
   data: {
-    posts: {
-      edges: ContentItemProps[];
-    };
+    post: PostProps;
     relatedPosts: {
       edges: ContentProps[];
     };
@@ -59,19 +60,10 @@ export type PostTemplateProps = {
       edges: ContentProps[];
     };
   };
-  pageContext: {
-    prev?: LinkProps;
-    next?: LinkProps;
-  };
+  pageContext: PrevNextProps;
 };
 
-export type LatestPostsProps = {
-  posts: {
-    edges: ContentProps[];
-  };
-};
-
-export type CategoryItemProps = {
+type CategoryItemProps = {
   fieldValue: string;
 };
 
@@ -100,7 +92,7 @@ export type IndexProps = {
   };
 };
 
-export type LinkProps = {
+type LinkProps = {
   to: string;
   title: string;
 };
@@ -173,17 +165,15 @@ export type ChapterTemplateProps = {
       } & Partial<ThumbnailProps>;
     };
   };
-  pageContext: {
+  pageContext: PrevNextProps & {
     slug: string;
-    prev?: LinkProps;
-    next?: LinkProps;
   };
 };
 
 export type MetaProps = {
   title?: string;
-  description?: string;
-  image?: string;
+  description?: string | undefined;
+  image?: string | undefined;
   pathname?: string;
   article?: boolean;
   date?: string;

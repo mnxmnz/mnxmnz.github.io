@@ -30,14 +30,6 @@ export const NavWrap = styled.nav`
     }
   }
 
-  a[rel='next'] {
-    text-align: right;
-
-    span {
-      justify-content: flex-end;
-    }
-  }
-
   span {
     display: flex;
     align-items: center;
@@ -46,6 +38,14 @@ export const NavWrap = styled.nav`
     font-size: ${props => props.theme.fontSize.sm};
     font-weight: 400;
     color: ${props => props.theme.colors.text.secondary};
+  }
+
+  a[rel='next'] {
+    text-align: right;
+
+    span {
+      justify-content: flex-end;
+    }
   }
 
   /* 아이콘 안쪽 여백만큼 당겨서 제목 끝과 줄을 맞춘다. */

@@ -1,3 +1,5 @@
+'use strict';
+
 // 색은 GlobalStyle의 --color-code-* 변수를 쓴다. 겹치면 더 자세한 이름이 이긴다.
 const SCOPES = {
   punctuation: [
@@ -73,26 +75,51 @@ const theme = {
   ],
 };
 
-const findCode = node =>
-  node.type === 'code' ? [node] : (node.children ?? []).flatMap(findCode);
+/** @typedef {{ type: string, value: string, lang?: string | null, children?: MarkdownNode[] }} MarkdownNode */
 
-// 빌드할 때 코드 블록에 색을 입힌다.
-module.exports = async ({ markdownAST, reporter }) => {
+/**
+ * @param {MarkdownNode} node
+ * @returns {MarkdownNode[]}
+ */
+const findCode = node =>
+  node.type === 'code'
+    ? [node]
+    : (node.children ?? []).flatMap(child => findCode(child));
+
+/**
+ * 빌드할 때 코드 블록에 색을 입힌다.
+ *
+ * @param {{ markdownAST: MarkdownNode, reporter: import('gatsby').Reporter }} args
+ */
+const highlightCode = async ({ markdownAST, reporter }) => {
   const { bundledLanguages, codeToHtml } = await import('shiki');
 
-  for (const node of findCode(markdownAST)) {
-    const label = node.lang ?? 'text';
-    const known = label === 'text' || label in bundledLanguages;
-    if (!known) {
-      reporter.warn(`Shiki가 모르는 언어라 색 없이 보여 준다: ${label}`);
-    }
+  const blocks = await Promise.all(
+    findCode(markdownAST).map(async node => {
+      const label = node.lang ?? 'text';
+      const isKnown =
+        label === 'text' || Object.hasOwn(bundledLanguages, label);
 
-    const html = await codeToHtml(node.value, {
-      lang: known ? label : 'text',
-      theme,
-      tabindex: false,
-    });
+      if (!isKnown) {
+        reporter.warn(`Shiki가 모르는 언어라 색 없이 보여 준다: ${label}`);
+      }
+
+      const html = await codeToHtml(node.value, {
+        lang: isKnown ? label : 'text',
+        theme,
+        tabindex: false,
+        // 시간 제한이 있으면 빌드가 느릴 때 색이 빠진 채로 끝난다.
+        tokenizeTimeLimit: 0,
+      });
+
+      return { node, label, html };
+    }),
+  );
+
+  for (const { node, label, html } of blocks) {
     node.type = 'html';
     node.value = `<div class="gatsby-highlight" data-language="${label}">${html}</div>`;
   }
 };
+
+module.exports = highlightCode;

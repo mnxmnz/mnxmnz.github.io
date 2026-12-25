@@ -1,13 +1,16 @@
-import { HeadFC, graphql } from 'gatsby';
+import type { HeadFC } from 'gatsby';
+import { graphql } from 'gatsby';
 import React from 'react';
 
 import SEO from '@/components/Layout/SEO';
 import PageTitle from '@/components/PageTitle/PageTitle';
 import { ChapterItem } from '@/domains/book/ChapterList.style';
-import { BookTemplateProps } from '@/typings/typings';
+import type { BookTemplateProps } from '@/typings/typings';
 import { getBookCategoryPath } from '@/utils/getCategoryPath';
 
-function BookTemplate({ data: { book, chapters } }: BookTemplateProps) {
+function BookTemplate({
+  data: { book, chapters },
+}: Readonly<BookTemplateProps>) {
   const { title, category } = book.frontmatter;
 
   return (

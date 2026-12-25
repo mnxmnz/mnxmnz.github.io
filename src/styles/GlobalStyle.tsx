@@ -1,4 +1,5 @@
-import { Global, Theme, css } from '@emotion/react';
+import type { Theme } from '@emotion/react';
+import { Global, css } from '@emotion/react';
 import emotionReset from 'emotion-reset';
 
 import { media } from './theme';
@@ -8,27 +9,29 @@ const style = (theme: Theme) => css`
 
   :root {
     color-scheme: light;
-    --color-text-primary: rgba(41, 40, 45, 1);
-    --color-text-secondary: rgba(113, 108, 112, 1);
-    --color-text-on-accent: rgba(255, 255, 255, 1);
-    --color-surface-default: rgba(255, 255, 255, 1);
-    --color-surface-glass: rgba(255, 255, 255, 0.92);
-    --color-surface-subtle: rgba(246, 245, 243, 1);
-    --color-surface-accent: rgba(239, 239, 250, 1);
-    --color-surface-code: rgba(246, 246, 249, 1);
-    --color-border-subtle: rgba(98, 92, 96, 0.14);
-    --color-border-default: rgba(98, 92, 96, 0.3);
-    --color-accent-default: rgba(95, 95, 166, 1);
+
+    --color-text-primary: rgb(41 40 45);
+    --color-text-secondary: rgb(113 108 112);
+    --color-text-on-accent: rgb(255 255 255);
+    --color-surface-default: rgb(255 255 255);
+    --color-surface-glass: rgb(255 255 255 / 92%);
+    --color-surface-subtle: rgb(246 245 243);
+    --color-surface-accent: rgb(239 239 250);
+    --color-surface-code: rgb(246 246 249);
+    --color-border-subtle: rgb(98 92 96 / 14%);
+    --color-border-default: rgb(98 92 96 / 30%);
+    --color-accent-default: rgb(95 95 166);
+
     /* plugins/gatsby-remark-shiki에서 쓴다. */
-    --color-code-keyword: rgba(122, 62, 157, 1);
-    --color-code-string: rgba(47, 111, 79, 1);
-    --color-code-number: rgba(154, 75, 0, 1);
-    --color-code-function: rgba(43, 95, 168, 1);
-    --color-code-tag: rgba(168, 50, 90, 1);
-    --color-code-type: rgba(11, 110, 118, 1);
-    --color-code-property: rgba(65, 82, 143, 1);
-    --color-code-comment: rgba(112, 107, 117, 1);
-    --color-code-punctuation: rgba(95, 91, 102, 1);
+    --color-code-keyword: rgb(122 62 157);
+    --color-code-string: rgb(47 111 79);
+    --color-code-number: rgb(154 75 0);
+    --color-code-function: rgb(43 95 168);
+    --color-code-tag: rgb(168 50 90);
+    --color-code-type: rgb(11 110 118);
+    --color-code-property: rgb(65 82 143);
+    --color-code-comment: rgb(112 107 117);
+    --color-code-punctuation: rgb(95 91 102);
     --font-size-h1: 3rem;
     --font-size-h2: 2.2rem;
 
@@ -40,26 +43,27 @@ const style = (theme: Theme) => css`
 
   :root[data-theme='dark'] {
     color-scheme: dark;
-    --color-text-primary: rgba(236, 236, 239, 1);
-    --color-text-secondary: rgba(163, 163, 171, 1);
-    --color-text-on-accent: rgba(26, 26, 30, 1);
-    --color-surface-default: rgba(26, 26, 30, 1);
-    --color-surface-glass: rgba(26, 26, 30, 0.92);
-    --color-surface-subtle: rgba(35, 35, 40, 1);
-    --color-surface-accent: rgba(43, 43, 60, 1);
-    --color-surface-code: rgba(35, 35, 41, 1);
-    --color-border-subtle: rgba(255, 255, 255, 0.1);
-    --color-border-default: rgba(255, 255, 255, 0.24);
-    --color-accent-default: rgba(169, 169, 228, 1);
-    --color-code-keyword: rgba(207, 166, 234, 1);
-    --color-code-string: rgba(143, 208, 174, 1);
-    --color-code-number: rgba(240, 178, 122, 1);
-    --color-code-function: rgba(143, 184, 240, 1);
-    --color-code-tag: rgba(240, 154, 184, 1);
-    --color-code-type: rgba(127, 209, 209, 1);
-    --color-code-property: rgba(179, 191, 240, 1);
-    --color-code-comment: rgba(154, 154, 163, 1);
-    --color-code-punctuation: rgba(181, 181, 189, 1);
+
+    --color-text-primary: rgb(236 236 239);
+    --color-text-secondary: rgb(163 163 171);
+    --color-text-on-accent: rgb(26 26 30);
+    --color-surface-default: rgb(26 26 30);
+    --color-surface-glass: rgb(26 26 30 / 92%);
+    --color-surface-subtle: rgb(35 35 40);
+    --color-surface-accent: rgb(43 43 60);
+    --color-surface-code: rgb(35 35 41);
+    --color-border-subtle: rgb(255 255 255 / 10%);
+    --color-border-default: rgb(255 255 255 / 24%);
+    --color-accent-default: rgb(169 169 228);
+    --color-code-keyword: rgb(207 166 234);
+    --color-code-string: rgb(143 208 174);
+    --color-code-number: rgb(240 178 122);
+    --color-code-function: rgb(143 184 240);
+    --color-code-tag: rgb(240 154 184);
+    --color-code-type: rgb(127 209 209);
+    --color-code-property: rgb(179 191 240);
+    --color-code-comment: rgb(154 154 163);
+    --color-code-punctuation: rgb(181 181 189);
   }
 
   *,
@@ -100,10 +104,12 @@ const style = (theme: Theme) => css`
 
   html {
     font-size: 62.5%;
-    /* 옆으로 밀어도 화면이 딸려 오지 않게 한다. */
-    overflow-x: hidden;
-    /* 짧은 화면에서도 스크롤바 자리를 남겨 화면이 옆으로 밀리지 않게 한다. */
-    overflow-y: scroll;
+
+    /* 옆으로 밀어도 화면이 딸려 오지 않게 하고, 짧은 화면에서도 스크롤바 자리를 남겨 화면이 옆으로 밀리지 않게 한다. */
+    overflow: hidden scroll;
+
+    /* 누를 때 브라우저가 까는 파란 상자 대신, 누른 것만 살짝 흐려진다. */
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -149,25 +155,13 @@ const style = (theme: Theme) => css`
     outline: none;
   }
 
-  /* 누를 때 브라우저가 까는 파란 상자 대신, 누른 것만 살짝 흐려진다. */
-  html {
-    -webkit-tap-highlight-color: transparent;
-  }
-
   :is(a, button, summary):active {
     opacity: 0.6;
   }
 
   img {
-    -webkit-user-select: none;
-    -khtml-user-select: none;
-    -moz-user-select: none;
-    -o-user-select: none;
     user-select: none;
     -webkit-user-drag: none;
-    -khtml-user-drag: none;
-    -moz-user-drag: none;
-    -o-user-drag: none;
   }
 
   ::-webkit-scrollbar {
@@ -192,8 +186,8 @@ const style = (theme: Theme) => css`
   }
 `;
 
-const GlobalStyle = function () {
+function GlobalStyle() {
   return <Global styles={style} />;
-};
+}
 
 export default GlobalStyle;

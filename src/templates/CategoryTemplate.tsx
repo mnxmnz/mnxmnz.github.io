@@ -1,4 +1,5 @@
-import { HeadFC, graphql } from 'gatsby';
+import type { HeadFC } from 'gatsby';
+import { graphql } from 'gatsby';
 import React from 'react';
 
 import { Label } from '@/components/Label/Label.style';
@@ -6,14 +7,12 @@ import SEO from '@/components/Layout/SEO';
 import PostItemList from '@/components/PostList/PostItemList';
 import CategoryFilter from '@/domains/category/CategoryFilter';
 import usePostCategories from '@/hooks/usePostCategories';
-import { CategoryTemplateProps } from '@/typings/typings';
+import type { CategoryTemplateProps } from '@/typings/typings';
 
 function CategoryTemplate({
-  data: {
-    posts: { edges },
-  },
+  data: { posts },
   pageContext: { category },
-}: CategoryTemplateProps) {
+}: Readonly<CategoryTemplateProps>) {
   return (
     <>
       <Label as="h1">Posts</Label>
@@ -22,7 +21,7 @@ function CategoryTemplate({
         categories={usePostCategories()}
         current={category}
       />
-      <PostItemList posts={edges} />
+      <PostItemList posts={posts.edges} />
     </>
   );
 }

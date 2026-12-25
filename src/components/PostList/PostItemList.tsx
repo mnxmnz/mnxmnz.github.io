@@ -2,23 +2,19 @@ import React from 'react';
 
 import PostItem from './PostItem';
 
-import { ContentProps, PostItemListProps } from '@/typings/typings';
+import type { PostItemListProps } from '@/typings/typings';
 
-function PostItemList({ posts }: PostItemListProps) {
+function PostItemList({ posts }: Readonly<PostItemListProps>) {
   return (
     <div>
-      {posts.map(
-        ({
-          node: {
-            id,
-            fields: { slug },
-            timeToRead,
-            frontmatter,
-          },
-        }: ContentProps) => (
-          <PostItem {...frontmatter} link={slug} key={id} time={timeToRead} />
-        ),
-      )}
+      {posts.map(({ node: { id, fields, timeToRead, frontmatter } }) => (
+        <PostItem
+          {...frontmatter}
+          link={fields.slug}
+          key={id}
+          time={timeToRead}
+        />
+      ))}
     </div>
   );
 }

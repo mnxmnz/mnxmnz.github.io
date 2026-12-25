@@ -1,6 +1,6 @@
 import { graphql, useStaticQuery } from 'gatsby';
 
-import { SiteMetadataProps } from '@/typings/typings';
+import type { SiteMetadataProps } from '@/typings/typings';
 
 function useSEO() {
   const { site, file } = useStaticQuery<SiteMetadataProps>(graphql`
