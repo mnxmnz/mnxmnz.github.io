@@ -28,7 +28,10 @@ export const Head: HeadFC = ({ location }) => (
 
 export const indexQuery = graphql`
   {
-    posts: allMarkdownRemark(sort: { frontmatter: { date: DESC } }) {
+    posts: allMarkdownRemark(
+      filter: { fields: { kind: { eq: "post" } } }
+      sort: { frontmatter: { date: DESC } }
+    ) {
       edges {
         node {
           id
