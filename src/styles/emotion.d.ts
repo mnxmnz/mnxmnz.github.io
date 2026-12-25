@@ -37,6 +37,9 @@ declare module '@emotion/react' {
       h2: string;
       h1: string;
     };
+    fontFamily: {
+      mono: string;
+    };
     space: {
       4: string;
       8: string;

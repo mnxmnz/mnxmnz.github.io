@@ -15,11 +15,21 @@ const style = (theme: Theme) => css`
     --color-surface-glass: rgba(255, 255, 255, 0.8);
     --color-surface-subtle: rgba(241, 237, 233, 0.5);
     --color-surface-accent: rgba(231, 231, 250, 0.5);
-    --color-surface-code: rgba(233, 236, 239, 1);
+    --color-surface-code: rgba(246, 246, 249, 1);
     --color-border-subtle: rgba(98, 92, 96, 0.1);
     --color-border-default: rgba(98, 92, 96, 0.3);
     --color-accent-default: rgba(104, 104, 172, 1);
     --color-accent-hover: rgba(144, 144, 205, 1);
+    /* plugins/gatsby-remark-shiki에서 쓴다. */
+    --color-code-keyword: rgba(122, 62, 157, 1);
+    --color-code-string: rgba(47, 111, 79, 1);
+    --color-code-number: rgba(154, 75, 0, 1);
+    --color-code-function: rgba(43, 95, 168, 1);
+    --color-code-tag: rgba(168, 50, 90, 1);
+    --color-code-type: rgba(11, 110, 118, 1);
+    --color-code-property: rgba(65, 82, 143, 1);
+    --color-code-comment: rgba(112, 107, 117, 1);
+    --color-code-punctuation: rgba(95, 91, 102, 1);
   }
 
   :root[data-theme='dark'] {
@@ -31,11 +41,20 @@ const style = (theme: Theme) => css`
     --color-surface-glass: rgba(26, 26, 30, 0.8);
     --color-surface-subtle: rgba(255, 255, 255, 0.05);
     --color-surface-accent: rgba(154, 154, 214, 0.16);
-    --color-surface-code: rgba(255, 255, 255, 0.08);
+    --color-surface-code: rgba(35, 35, 41, 1);
     --color-border-subtle: rgba(255, 255, 255, 0.1);
     --color-border-default: rgba(255, 255, 255, 0.22);
     --color-accent-default: rgba(154, 154, 214, 1);
     --color-accent-hover: rgba(178, 178, 228, 1);
+    --color-code-keyword: rgba(207, 166, 234, 1);
+    --color-code-string: rgba(143, 208, 174, 1);
+    --color-code-number: rgba(240, 178, 122, 1);
+    --color-code-function: rgba(143, 184, 240, 1);
+    --color-code-tag: rgba(240, 154, 184, 1);
+    --color-code-type: rgba(127, 209, 209, 1);
+    --color-code-property: rgba(179, 191, 240, 1);
+    --color-code-comment: rgba(154, 154, 163, 1);
+    --color-code-punctuation: rgba(181, 181, 189, 1);
   }
 
   *,

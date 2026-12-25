@@ -297,13 +297,7 @@ module.exports = {
               rel: 'nofollow',
             },
           },
-          {
-            resolve: 'gatsby-remark-highlight-code',
-            options: {
-              terminal: 'carbon',
-              theme: 'seti',
-            },
-          },
+          'gatsby-remark-shiki',
         ],
       },
     },
