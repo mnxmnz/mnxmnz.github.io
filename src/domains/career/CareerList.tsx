@@ -2,14 +2,12 @@ import React from 'react';
 
 import {
   CareerCompany,
+  CareerDetail,
   CareerItem,
-  CareerItems,
   CareerPeriod,
-  CareerRole,
-  CareerSection,
-  SectionHeading,
 } from './CareerList.style';
 
+import { Label } from '@/components/Label/Label.style';
 import { career } from '@/constants/career';
 
 function formatDate(dateStr: string) {
@@ -32,21 +30,21 @@ function CareerList() {
   });
 
   return (
-    <CareerSection>
-      <SectionHeading>Work</SectionHeading>
-      <CareerItems>
-        {sortedCareer.map(item => (
-          <CareerItem key={`${item.company}-${item.startDate}`}>
+    <section>
+      <Label>Work</Label>
+      {sortedCareer.map(item => (
+        <CareerItem key={`${item.company}-${item.startDate}`}>
+          <div>
             <CareerCompany>{item.company}</CareerCompany>
-            <CareerRole>{item.role}</CareerRole>
-            <CareerPeriod>
-              {formatDate(item.startDate)} ~{' '}
-              {item.endDate ? formatDate(item.endDate) : '현재'}
-            </CareerPeriod>
-          </CareerItem>
-        ))}
-      </CareerItems>
-    </CareerSection>
+            <CareerDetail>{item.role}</CareerDetail>
+          </div>
+          <CareerPeriod>
+            {formatDate(item.startDate)} ~{' '}
+            {item.endDate ? formatDate(item.endDate) : '현재'}
+          </CareerPeriod>
+        </CareerItem>
+      ))}
+    </section>
   );
 }
 

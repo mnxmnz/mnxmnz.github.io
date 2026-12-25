@@ -27,7 +27,7 @@ export const ContactIcon = styled.div`
   }
 
   svg {
-    font-size: ${props => props.theme.fontSize.h3};
+    font-size: ${props => props.theme.fontSize.lg};
     margin: 0 ${props => props.theme.space[8]} 0 0;
   }
 `;

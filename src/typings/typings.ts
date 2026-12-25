@@ -58,6 +58,10 @@ export type PostTemplateProps = {
       edges: ContentProps[];
     };
   };
+  pageContext: {
+    prev?: LinkProps;
+    next?: LinkProps;
+  };
 };
 
 export type LatestPostsProps = {
@@ -68,7 +72,6 @@ export type LatestPostsProps = {
 
 export type CategoryItemProps = {
   fieldValue: string;
-  totalCount: number;
 };
 
 export type CategoryProps = {
@@ -85,7 +88,6 @@ export type CategoryTemplateProps = {
   };
   pageContext: {
     category: string;
-    count: number;
   };
 };
 
@@ -95,6 +97,11 @@ export type IndexProps = {
       edges: ContentProps[];
     };
   };
+};
+
+export type LinkProps = {
+  to: string;
+  title: string;
 };
 
 export type MetaProps = {

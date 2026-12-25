@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
 
+import { collapse } from '@/styles/collapse';
 import { media } from '@/styles/theme';
 
 export const TocNav = styled.nav<{ faded: boolean }>`
@@ -8,9 +9,14 @@ export const TocNav = styled.nav<{ faded: boolean }>`
   ${media.desktop} {
     display: block;
     position: fixed;
-    top: 12.8rem;
-    left: calc(50% + 38.4rem + 2.4rem);
-    width: 20rem;
+    top: calc(
+      ${props => props.theme.layout.header} + ${props => props.theme.space[48]}
+    );
+    left: calc(
+      50% + ${props => props.theme.layout.content} / 2 +
+        ${props => props.theme.space[40]}
+    );
+    width: ${props => props.theme.layout.toc};
     max-height: calc(100vh - 20rem);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -25,20 +31,21 @@ export const TocNav = styled.nav<{ faded: boolean }>`
     visibility: ${props => (props.faded ? 'hidden' : 'visible')};
     pointer-events: ${props => (props.faded ? 'none' : 'auto')};
     transition:
-      opacity 0.2s ease,
-      visibility 0.2s ease;
+      opacity ${props => props.theme.transition},
+      visibility ${props => props.theme.transition};
   }
 `;
 
 export const MobileToc = styled.details`
-  margin: 0 0 ${props => props.theme.space[32]};
-  border-bottom: 1px solid ${props => props.theme.colors.border.subtle};
-  font-size: ${props => props.theme.fontSize.md};
+  ${collapse}
+  margin-bottom: ${props => props.theme.space[40]};
+  border-top: 0.1rem solid ${props => props.theme.colors.border.subtle};
+  border-bottom: 0.1rem solid ${props => props.theme.colors.border.subtle};
   summary {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    min-height: 5.6rem;
+    gap: ${props => props.theme.space[8]};
+    min-height: ${props => props.theme.space[48]};
     list-style: none;
     cursor: pointer;
     color: ${props => props.theme.colors.text.secondary};
@@ -46,34 +53,39 @@ export const MobileToc = styled.details`
     &::-webkit-details-marker {
       display: none;
     }
-    svg {
-      width: 1.6rem;
-      height: 1.6rem;
-    }
     .toc-chevron {
+      /* 아래 스크롤 막대(폭 1rem)와 가운데를 맞춘다. */
+      margin-right: calc((1rem - 1em) / 2);
       margin-left: auto;
-      transition: transform 0.2s ease;
+      transition: transform ${props => props.theme.transition};
     }
   }
   &[open] .toc-chevron {
     transform: rotate(180deg);
   }
   nav {
-    padding-top: 0.4rem;
     max-height: 32rem;
     overflow-y: auto;
-    overscroll-behavior: contain;
+    /* 끝에서 튕기거나 바깥 여백이 생기면 왼쪽 줄이 끊겨 보인다. */
+    overscroll-behavior: none;
+    ::-webkit-scrollbar-track {
+      background: none;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border-width: 0.3rem;
+      background-color: ${props => props.theme.colors.border.default};
+    }
+
     > ul {
-      padding-bottom: 2rem;
+      padding-bottom: ${props => props.theme.space[20]};
     }
   }
   a {
     display: flex;
     align-items: center;
-    min-height: 44px;
-    padding-top: 0.8rem;
-    padding-bottom: 0.8rem;
-    font-size: 1.5rem;
+    min-height: ${props => props.theme.touchTarget};
+    font-size: ${props => props.theme.fontSize.md};
   }
   ${media.desktop} {
     display: none;
@@ -100,16 +112,14 @@ export const TocLink = styled.a<{ depth: number; active: boolean }>`
       props.active ? props.theme.colors.accent.default : 'transparent'};
 
   font-size: ${props => props.theme.fontSize.sm};
-  line-height: 150%;
   font-weight: ${props => (props.active ? 600 : 400)};
   color: ${props =>
     props.active
       ? props.theme.colors.accent.default
       : props.theme.colors.text.secondary};
-  word-break: keep-all;
   transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
+    color ${props => props.theme.transition},
+    border-color ${props => props.theme.transition};
 
   &:hover {
     color: ${props =>

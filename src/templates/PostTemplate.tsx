@@ -2,10 +2,10 @@ import { HeadFC, graphql } from 'gatsby';
 import React from 'react';
 
 import SEO from '@/components/Layout/SEO';
+import PrevNextNav from '@/components/PrevNextNav/PrevNextNav';
 import Markdown from '@/domains/post/Content';
 import DescriptionData from '@/domains/post/Description';
 import LatestPosts from '@/domains/post/LatestPosts';
-import ShareButton from '@/domains/post/ShareButton';
 import Toc from '@/domains/post/Toc';
 import { PostTemplateProps } from '@/typings/typings';
 
@@ -15,6 +15,7 @@ function PostTemplate({
     relatedPosts,
     latestPosts,
   },
+  pageContext: { prev, next },
 }: PostTemplateProps) {
   const {
     node: {
@@ -38,7 +39,7 @@ function PostTemplate({
       />
       <Toc key={slug} />
       <Markdown html={html} />
-      <ShareButton title={title} slug={slug} />
+      <PrevNextNav prev={prev} next={next} />
       <LatestPosts
         posts={posts}
         category={hasRelatedPosts ? category : undefined}

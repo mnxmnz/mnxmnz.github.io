@@ -1,29 +1,21 @@
 import React from 'react';
-import { VscFeedback } from 'react-icons/vsc';
 
-import {
-  FeedbackLink,
-  GoToHomeLink,
-  NotFoundDescription,
-  NotFoundWrap,
-  Warning,
-} from './NotFound.style';
+import { Code, FeedbackLink, Message, NotFoundWrap } from './NotFound.style';
+
+import { ButtonLink } from '@/components/Button/Button.style';
+import { FEEDBACK_URL } from '@/constants/constants';
 
 function NotFound() {
   return (
     <NotFoundWrap>
-      <Warning>404</Warning>
-      <NotFoundDescription>
-        찾을 수 없는 페이지입니다. <br />
-      </NotFoundDescription>
-      <GoToHomeLink to="/">홈으로 가기</GoToHomeLink>
+      <Code>404</Code>
+      <Message>찾을 수 없는 페이지입니다</Message>
+      <ButtonLink to="/">홈으로 가기</ButtonLink>
       <FeedbackLink
-        href="https://forms.gle/TVvPQHE5yJrZhtzF9"
+        href={FEEDBACK_URL}
         target="_blank"
         rel="noreferrer noopener"
-        aria-label="Feedback"
       >
-        <VscFeedback />
         피드백하기
       </FeedbackLink>
     </NotFoundWrap>

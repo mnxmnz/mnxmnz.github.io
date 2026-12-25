@@ -3,7 +3,7 @@ export const theme = {
     text: {
       primary: 'var(--color-text-primary)',
       secondary: 'var(--color-text-secondary)',
-      inverse: 'var(--color-text-inverse)',
+      onAccent: 'var(--color-text-on-accent)',
     },
     surface: {
       default: 'var(--color-surface-default)',
@@ -18,7 +18,6 @@ export const theme = {
     },
     accent: {
       default: 'var(--color-accent-default)',
-      hover: 'var(--color-accent-hover)',
     },
   },
   radius: {
@@ -29,13 +28,19 @@ export const theme = {
   fontSize: {
     sm: '1.3rem',
     md: '1.5rem',
-    h4: '2rem',
-    h3: '2.4rem',
-    h2: '2.8rem',
-    h1: '3.2rem',
+    body: '1.6rem',
+    lg: '2rem',
+    h3: '1.8rem',
+    h2: 'var(--font-size-h2)',
+    h1: 'var(--font-size-h1)',
   },
   fontFamily: {
     mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+  },
+  lineHeight: {
+    tight: 1.4,
+    base: 1.5,
+    body: 1.75,
   },
   space: {
     4: '0.4rem',
@@ -49,12 +54,18 @@ export const theme = {
     48: '4.8rem',
     64: '6.4rem',
     80: '8rem',
+    96: '9.6rem',
   },
+  layout: {
+    content: '72rem',
+    header: '6rem',
+    toc: '20rem',
+  },
+  touchTarget: '4.4rem',
+  transition: '0.2s ease',
 };
 
 export const media = {
-  compact: `@media all and (min-width: 250px) and (max-width: 330px)`,
-  mobile: `@media all and (min-width: 250px) and (max-width: 800px)`,
-  tablet: `@media all and (min-width: 250px) and (max-width: 1240px)`,
-  desktop: `@media all and (min-width: 1280px)`,
+  mobile: `@media (max-width: 600px)`,
+  desktop: `@media (min-width: 1220px)`,
 };

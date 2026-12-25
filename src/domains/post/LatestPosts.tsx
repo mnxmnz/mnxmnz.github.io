@@ -1,24 +1,29 @@
+import { Link } from 'gatsby';
 import React from 'react';
 
-import { LatestPostsLabel } from './LatestPosts.style';
-
+import { Label } from '@/components/Label/Label.style';
 import PostItemList from '@/components/PostList/PostItemList';
 import { PostItemListProps } from '@/typings/typings';
+import { getCategoryPath } from '@/utils/getCategoryPath';
 
 type LatestPostsProps = PostItemListProps & {
   category?: string;
 };
 
 function LatestPosts({ posts, category }: LatestPostsProps) {
-  const label = category
-    ? `${category} 카테고리 보러 가기`
-    : '최신 글 보러 가기';
-
   return (
-    <>
-      <LatestPostsLabel>{label}</LatestPostsLabel>
+    <section>
+      <Label>
+        {category ? (
+          <Link to={getCategoryPath(category)}>
+            {category} 카테고리의 다른 글
+          </Link>
+        ) : (
+          '최신 글'
+        )}
+      </Label>
       <PostItemList posts={posts} />
-    </>
+    </section>
   );
 }
 
