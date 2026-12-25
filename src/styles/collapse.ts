@@ -16,13 +16,13 @@ export const collapse = ({ theme }: { theme: Theme }) => css`
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: padding-bottom ${theme.transition};
+    transition: padding-bottom ${theme.collapseTransition};
 
     ::details-content {
       transition:
-        height ${theme.transition},
-        opacity ${theme.transition},
-        content-visibility ${theme.transition} allow-discrete;
+        height ${theme.collapseTransition},
+        opacity ${theme.collapseTransition},
+        content-visibility ${theme.collapseTransition} allow-discrete;
     }
   }
 `;
