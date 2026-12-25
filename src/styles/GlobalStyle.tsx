@@ -102,6 +102,8 @@ const style = (theme: Theme) => css`
     font-size: 62.5%;
     /* 옆으로 밀어도 화면이 딸려 오지 않게 한다. */
     overflow-x: hidden;
+    /* 짧은 화면에서도 스크롤바 자리를 남겨 화면이 옆으로 밀리지 않게 한다. */
+    overflow-y: scroll;
   }
 
   body {
