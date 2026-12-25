@@ -6,7 +6,9 @@ import { getCategoryPath } from '@/utils/getCategoryPath';
 function usePostCategories() {
   const { categoryList } = useStaticQuery<CategoryProps>(graphql`
     query {
-      categoryList: allMarkdownRemark {
+      categoryList: allMarkdownRemark(
+        filter: { fields: { kind: { eq: "post" } } }
+      ) {
         group(field: { frontmatter: { category: SELECT } }) {
           fieldValue
         }

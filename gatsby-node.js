@@ -28,6 +28,20 @@ exports.onCreateNode = ({ node, getNode, actions }) => {
     const slug = createFilePath({ node, getNode });
 
     createNodeField({ node, name: 'slug', value: slug });
+
+    // contents/books/<책>/index.md 는 책, 같은 폴더의 나머지는 챕터, 그 밖은 블로그 글이다.
+    const [section, book, chapter] = slug.split('/').filter(Boolean);
+
+    if (section === 'books') {
+      createNodeField({
+        node,
+        name: 'kind',
+        value: chapter ? 'chapter' : 'book',
+      });
+      createNodeField({ node, name: 'book', value: book });
+    } else {
+      createNodeField({ node, name: 'kind', value: 'post' });
+    }
   }
 };
 
@@ -36,10 +50,15 @@ exports.createPages = ({ actions, graphql }) => {
 
   const postTemplate = path.resolve('src/templates/PostTemplate.tsx');
   const categoryTemplate = path.resolve('src/templates/CategoryTemplate.tsx');
+  const bookTemplate = path.resolve('src/templates/BookTemplate.tsx');
+  const chapterTemplate = path.resolve('src/templates/ChapterTemplate.tsx');
 
   return graphql(`
     {
-      posts: allMarkdownRemark(sort: { frontmatter: { date: DESC } }) {
+      posts: allMarkdownRemark(
+        filter: { fields: { kind: { eq: "post" } } }
+        sort: { frontmatter: { date: DESC } }
+      ) {
         edges {
           node {
             fields {
@@ -52,9 +71,33 @@ exports.createPages = ({ actions, graphql }) => {
           }
         }
       }
-      category: allMarkdownRemark {
+      category: allMarkdownRemark(
+        filter: { fields: { kind: { eq: "post" } } }
+      ) {
         group(field: { frontmatter: { category: SELECT } }) {
           fieldValue
+        }
+      }
+      books: allMarkdownRemark(filter: { fields: { kind: { eq: "book" } } }) {
+        nodes {
+          fields {
+            slug
+            book
+          }
+        }
+      }
+      chapters: allMarkdownRemark(
+        filter: { fields: { kind: { eq: "chapter" } } }
+        sort: { frontmatter: { order: ASC } }
+      ) {
+        nodes {
+          fields {
+            slug
+            book
+          }
+          frontmatter {
+            title
+          }
         }
       }
     }
@@ -97,6 +140,32 @@ exports.createPages = ({ actions, graphql }) => {
           .replace(/\./g, '')}/`,
         component: categoryTemplate,
         context: { category: category.fieldValue, section: '/' },
+      });
+    });
+
+    result.data.books.nodes.forEach(({ fields: { slug, book } }) => {
+      createPage({
+        path: slug,
+        component: bookTemplate,
+        context: { book, section: '/books' },
+      });
+
+      const chapters = result.data.chapters.nodes.filter(
+        chapter => chapter.fields.book === book,
+      );
+
+      chapters.forEach((chapter, index) => {
+        createPage({
+          path: chapter.fields.slug,
+          component: chapterTemplate,
+          context: {
+            slug: chapter.fields.slug,
+            book,
+            section: '/books',
+            prev: toLink(chapters[index - 1]),
+            next: toLink(chapters[index + 1]),
+          },
+        });
       });
     });
   });

@@ -42,7 +42,10 @@ export const categoryListQuery = graphql`
   query Category($category: String) {
     posts: allMarkdownRemark(
       sort: { frontmatter: { date: DESC } }
-      filter: { frontmatter: { category: { eq: $category } } }
+      filter: {
+        fields: { kind: { eq: "post" } }
+        frontmatter: { category: { eq: $category } }
+      }
     ) {
       edges {
         node {
