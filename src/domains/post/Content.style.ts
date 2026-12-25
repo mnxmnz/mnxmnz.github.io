@@ -279,5 +279,30 @@ export const StContent = styled.div`
       font-family: ${props => props.theme.fontFamily.mono};
       font-size: inherit;
     }
+
+    button {
+      position: absolute;
+      top: ${props => props.theme.space[4]};
+      right: ${props => props.theme.space[4]};
+      display: grid;
+      place-items: center;
+      width: ${props => props.theme.space[48]};
+      height: ${props => props.theme.space[32]};
+      font-size: ${props => props.theme.fontSize.md};
+      color: ${props => props.theme.colors.text.secondary};
+      cursor: pointer;
+
+      :hover {
+        color: ${props => props.theme.colors.text.primary};
+      }
+
+      &[data-copied='true'] {
+        color: ${props => props.theme.colors.accent.default};
+      }
+
+      :focus-visible {
+        outline-offset: -0.4rem;
+      }
+    }
   }
 `;
