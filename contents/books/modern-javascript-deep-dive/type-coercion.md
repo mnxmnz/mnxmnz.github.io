@@ -118,32 +118,6 @@ if (null) console.log('5');
 
 Falsy 값 외의 모든 값은 모두 `true`로 평가되는 Truthy 값이다.
 
-```js
-// 전달받은 인수가 Falsy 값이면 true, Truthy 값이면 false를 반환한다.
-function isFalsy(v) {
-  return !v;
-}
-
-// 전달받은 인수가 Truthy 값이면 true, Falsy 값이면 false를 반환한다.
-function isTruthy(v) {
-  return !!v;
-}
-
-// 모두 true를 반환한다.
-isFalsy(false);
-isFalsy(undefined);
-isFalsy(null);
-isFalsy(0);
-isFalsy(NaN);
-isFalsy('');
-
-// 모두 true를 반환한다.
-isTruthy(true);
-isTruthy('0'); // 빈 문자열이 아닌 문자열은 Truthy 값이다.
-isTruthy({});
-isTruthy([]);
-```
-
 ## 9.3 명시적 타입 변환
 
 개발자의 의도에 따라 명시적으로 타입을 변경하는 방법은 다양하다. 표준 빌트인 생성자 함수(`String`, `Number`, `Boolean`)를 `new` 연산자 없이 호출하는 방법과 빌트인 메서드를 사용하는 방법, 그리고 앞에서 살펴본 암묵적 타입 변환을 이용하는 방법이 있다.
@@ -284,95 +258,6 @@ false || 'Dog'; // -> "Dog"
 'Cat' && 'Dog'; // -> "Dog"
 false && 'Dog'; // -> false
 'Cat' && false; // -> false
-```
-
-단축 평가를 사용하면 `if`문을 대체할 수 있다. 어떤 조건이 Truthy 값(참으로 평가되는 값)일 때 무언가를 해야 한다면 논리곱(&&) 연산자 표현식으로 `if`문을 대체할 수 있다.
-
-```js
-var done = true;
-var message = '';
-
-// 주어진 조건이 true일 때
-if (done) message = '완료';
-
-// if 문은 단축 평가로 대체 가능하다.
-// done이 true라면 message에 '완료'를 할당
-message = done && '완료';
-console.log(message); // 완료
-```
-
-조건이 Falsy 값(거짓으로 평가되는 값)일 때 무언가를 해야 한다면 논리합(||) 연산자 표현식으로 `if`문을 대체할 수 있다.
-
-```js
-var done = false;
-var message = '';
-
-// 주어진 조건이 false일 때
-if (!done) message = '미완료';
-
-// if 문은 단축 평가로 대체 가능하다.
-// done이 false라면 message에 '미완료'를 할당
-message = done || '미완료';
-console.log(message); // 미완료
-```
-
-삼항 조건 연산자는 `if ... else`문을 대체할 수 있다.
-
-```js
-var done = true;
-var message = '';
-
-// if...else 문
-if (done) message = '완료';
-else message = '미완료';
-console.log(message); // 완료
-
-// if...else 문은 삼항 조건 연산자로 대체 가능하다.
-message = done ? '완료' : '미완료';
-console.log(message); // 완료
-```
-
-단축 평가는 다음과 같은 상황에서 유용하게 사용된다.
-
-#### 객체를 가리키기를 기대하는 변수가 `null` 또는 `undefined`가 아닌지 확인하고 프로퍼티를 참조할 때
-
-객체는 키와 값으로 구성된 프로퍼티의 집합이다. 만약 객체를 가리키기를 기대하는 변수의 값이 객체가 아니라 `null` 또는 `undefined`인 경우 객체의 프로퍼티를 참조하면 타입 에러가 발생한다.
-
-```js
-var elem = null;
-var value = elem.value; // TypeError: Cannot read property 'value' of null
-```
-
-단축 평가를 사용하면 에러를 발생시키지 않는다.
-
-```js
-var elem = null;
-// elem이 null이나 undefined와 같은 Falsy 값이면 elem으로 평가되고
-// elem이 Truthy 값이면 elem.value로 평가된다.
-var value = elem && elem.value; // -> null
-```
-
-#### 함수 매개변수에 기본값을 설정할 때
-
-함수를 호출할 때 인수를 전달하지 않으면 매개변수에는 `undefined`가 할당된다. 이때 단축 평가를 사용해 매개변수의 기본값을 설정하면 `undefined`로 인해 발생할 수 있는 에러를 방지할 수 있다.
-
-```js
-// 단축 평가를 사용한 매개변수의 기본값 설정
-function getStringLength(str) {
-  str = str || '';
-  return str.length;
-}
-
-getStringLength(); // -> 0
-getStringLength('hi'); // -> 2
-
-// ES6의 매개변수의 기본값 설정
-function getStringLength(str = '') {
-  return str.length;
-}
-
-getStringLength(); // -> 0
-getStringLength('hi'); // -> 2
 ```
 
 ### 9.4.2 옵셔널 체이닝 연산자

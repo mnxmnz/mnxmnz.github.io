@@ -201,29 +201,6 @@ const poemMismatch: Poem = {
 };
 ```
 
-중첩된 타입을 자체 타입 별칭으로 추출하면 타입스크립트의 타입 오류 메시지에 더 많은 정보를 담을 수 있다.
-
-```ts
-type Author = {
-  firstName: string;
-  lastName: string;
-};
-
-type Poem = {
-  author: Author;
-  name: string;
-};
-
-const poemMismatch2: Poem = {
-  author: {
-    name: 'Sylvia Plath', //  ERROR
-  },
-  name: 'Tulips',
-};
-```
-
-중첩된 객체 타입을 고유한 타입 이름으로 바꿔서 사용하면 코드와 오류 메시지가 더 읽기 쉬워진다.
-
 ### 4.2.4 선택적 속성
 
 모든 객체에 객체 타입 속성이 필요한 건 아니다. 타입의 속성 애너테이션에서 `:` 앞에 `?`를 추가하면 선택적 속성임을 나타낼 수 있다.
@@ -243,25 +220,6 @@ const ok: Book = {
 // ERROR
 const missing: Book = {
   author: 'Rita Dove',
-};
-```
-
-선택적 속성과 `undefined`를 포함한 유니언 타입의 속성 사이에는 차이가 있다. `?`를 사용해 선택적으로 선언된 속성은 존재하지 않아도 된다. 필수로 선언된 속성과 `| undefined`는 그 값이 `undefined`일지라도 반드시 존재해야 한다.
-
-```ts
-type Writers = {
-  author: string | undefined;
-  editor?: string;
-};
-
-// OK
-const hasRequired: Writers = {
-  author: undefined,
-};
-
-// ERROR
-const missingRequired: Writers = {
-  // ...
 };
 ```
 
@@ -405,66 +363,3 @@ type WrittenArt = Artwork & Writing;
  *
  */
 ```
-
-교차 타입은 유니언 타입과 결합할 수 있다.
-
-```ts
-type ShortPoem = { author: string } & ({ kigo: string; type: 'haiku' } | { meter: number; type: 'villanelle' });
-
-const morningGlory: ShortPoem = {
-  author: 'Fukuda Choiyo-ni',
-  kigo: 'Morning Glory',
-  type: 'haiku',
-};
-
-const oneArt: ShortPoem = {
-  author: 'Elizabeth Bishop',
-  type: 'villanella', // ERROR
-};
-```
-
-### 4.4.1 교차 타입의 위험성
-
-#### 긴 할당 가능성 오류
-
-유니언 타입과 결합하는 것처럼 복잡한 교차 타입을 만들면 할당 가능성 오류 메시지는 읽기 어려워진다.
-
-```ts
-type ShortPoemBase = { author: string };
-type Haiku = ShortPoemBase & { kigo: string; type: 'haiku' };
-type Villanelle = ShortPoemBase & { meter: number; type: 'villanelle' };
-type ShortPoem = Haiku | Villanelle;
-
-// ERROR
-const oneArt: ShortPoem = {
-  author: 'Elizabeth Bishop',
-  type: 'villanelle',
-};
-```
-
-#### never
-
-교차 타입은 잘못 사용하기 쉽고 불가능한 타입을 생성한다. 원시 타입의 값은 동시에 여러 타입이 될 수 없기 때문에 교차 타입의 구성 요소로 함께 결합할 수 없다. 두 개의 원시 타입을 함께 시도하면 never 키워드로 표시되는 never 타입이 된다.
-
-```ts
-type NotPossible = number & string; // never
-```
-
-never 키워드와 never 타입은 프로그래밍 언어에서 bottom 타입 또는 empty 타입을 뜻한다. bottom 타입은 값을 가질 수 없고 참조할 수 없는 타입이므로 bottom 타입에 그 어떠한 타입도 제공할 수 없다.
-
-```ts
-type NotPossible = number & string; // never
-
-let notNumber: NotPossible = 0; // ERROR
-
-let notString: never = ''; // ERROR
-```
-
-<aside>
-
-**실무에서 never 타입을 사용하는 케이스**
-
-- [타입스크립트의 Never 타입 완벽 가이드](https://ui.toast.com/posts/ko_20220323)
-- [타입스크립트 타입 never 에 대해 자세히 알아보자](https://yceffort.kr/2022/03/understanding-typescript-never)
-
-</aside>

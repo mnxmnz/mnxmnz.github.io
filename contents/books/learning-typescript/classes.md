@@ -60,31 +60,6 @@ class WithValue {
 
 엄격한 초기화 검사가 없다면 비록 타입 시스템이 undefined 값에 접근할 수 없다고 말할지라도 클래스 인스턴스는 undefined 값에 접근할 수 있다.
 
-#### 확실하게 할당된 속성
-
-엄격한 초기화 검사가 유용한 경우가 대부분이지만 클래스 생성자 다음에 클래스 속성을 의도적으로 할당하지 않는 경우가 있을 수도 있다. 엄격한 초기화 검사를 적용하면 안 되는 속성인 경우에는 이름 뒤에 `!`를 추가해 검사를 비활성화하도록 설정할 수 있다. 이렇게 하면 타입스크립트 속성이 처음 사용되기 전에 `undefined` 값이 할당된다.
-
-```ts
-class ActivitiesQueue {
-  pending!: string[]; // OK
-
-  initialize(pending: string[]) {
-    this.pending = pending;
-  }
-
-  next() {
-    return this.pending.pop();
-  }
-}
-
-const activities = new ActivitiesQueue();
-
-activities.initialize(['eat', 'sleep', 'learn']);
-activities.next();
-```
-
-클래스 속성에 대해 엄격한 초기화 검사를 비활성화하는 것은 종종 타입 검사에는 적합하지 않은 방식으로 코드가 설정된다는 신호이다. `!` 어서션을 추가하고 속성에 대한 타입 안정성을 줄이는 대신 클래스를 리팩터링해서 어서션이 필요하지 않도록 하는 것을 권장한다.
-
 ### 8.2.3 선택적 속성
 
 선언된 속성 이름 뒤에 `?`를 추가해 속성을 옵션으로 선언한다.
@@ -114,27 +89,6 @@ Quote.text = 'Ha!'; // ERROR: 'typeof Quote' 형식에 'text' 속성이 없습�
 ```
 
 읽기 전용 보호가 필요하면 readonly 키워드 대신 `# private` 필드나 `get()` 함수 속성을 사용하는 것을 권장한다.
-
-원시 타입의 초깃값을 갖는 readonly로 선언된 속성은 다른 속성과 조금 다르다. 이런 속성은 더 넓은 원싯값이 아니라 값의 타입이 가능한 한 좁혀진 리터럴 타입으로 유추된다. 타입스크립트는 값이 나중에 변경되지 않는다는 것을 알기 때문에 더 공격적인 초기 타입 내로잉을 편하게 느낀다.
-
-```ts
-class RandomQuote {
-  readonly explicit: string = 'Home is the nicest word there is.';
-  readonly implicit = 'Home is the nicest word there is.';
-
-  constructor() {
-    if (0.5 < Math.random()) {
-      this.explicit = "We start learning the minute we're born."; // OK
-      this.implicit = "We start learning the minute we're born."; // ERROR: '"We start learning the minute we're born."' 형식은 '"Home is the nicest word there is."' 형식에 할당할 수 없습니다.
-    }
-  }
-}
-
-const quote = new RandomQuote();
-
-quote.explicit; // 타입: string
-quote.implicit; // 타입: "Home is the nicest word there is."
-```
 
 ## 8.3 타입으로서의 클래스
 
@@ -192,68 +146,6 @@ class Student implements Learner {
 ```
 
 인터페이스를 구현하는 것은 순전히 안정성 검사를 위해서이다. 모든 인터페이스 멤버를 클래스 정의로 복사하지 않는다. 대신 인터페이스를 구현하면 클래스 인터페이스가 사용되는 곳에서 나중에 타입 검사기로 신호를 보내고 클래스 정의에서 표면적인 타입 오류가 발생한다.
-
-### 8.4.1 다중 인터페이스 구현
-
-타입스크립트의 클래스는 다중 인터페이스를 구현해 선언할 수 있다. 클래스에 구현된 인터페이스 목록은 인터페이스 이름 사이에 쉼표를 넣고 개수 제한 없이 인터페이스를 사용할 수 있다.
-
-```ts
-interface Graded {
-  grades: number[];
-}
-
-interface Reporter {
-  report: () => string;
-}
-
-class ReportCard implements Graded, Reporter {
-  grades: number[];
-
-  constructor(grades: number[]) {
-    this.grades = grades;
-  }
-
-  report() {
-    return this.grades.join(', ');
-  }
-}
-
-class Empty implements Graded, Reporter {
-  // ERROR
-  // 'Empty' 클래스가 'Graded' 인터페이스를 잘못 구현합니다.
-  // 'grades' 속성이 'Empty' 형식에 없지만 'Graded' 형식에서 필수입니다.
-  // 'Empty' 클래스가 'Reporter' 인터페이스를 잘못 구현합니다.
-  // 'report' 속성이 'Empty' 형식에 없지만 'Reporter' 형식에서 필수입니다.
-}
-```
-
-클래스가 한 번에 두 인터페이스를 구현할 수 없도록 정의하는 인터페이스가 있을 수 있다. 두 개의 충돌하는 인터페이스를 구현하는 클래스를 선언하려고 하면 클래스에 하나 이상의 타입 오류가 발생한다.
-
-```ts
-interface AgeIsANumber {
-  age: number;
-}
-
-interface AgeIsNotANumber {
-  age: () => string;
-}
-
-class AsNumber implements AgeIsANumber, AgeIsNotANumber {
-  age = 0;
-  // ERROR
-  // 'AsNumber' 형식의 'age' 속성을 기본 형식 'AgeIsNotANumber'의 동일한 속성에 할당할 수 없습니다.
-  // 'number' 형식은 '() => string' 형식에 할당할 수 없습니다.
-}
-
-class NotAsNumber implements AgeIsANumber, AgeIsNotANumber {
-  age() {
-    return '';
-  }
-  // ERROR
-  // 'NotAsNumber' 형식의 'age' 속성을 기본 형식 'AgeIsANumber'의 동일한 속성에 할당할 수 없습니다.
-  // '() => string' 형식은 'number' 형식에 할당할 수 없습니다.
-}
-```
 
 ## 8.5 클래스 확장
 
@@ -331,83 +223,6 @@ class ContinuedGradesTally extends GradesTally {
 }
 ```
 
-### 8.5.3 재정의된 메서드
-
-하위 클래스의 메서드가 기본 클래스의 메서드에 할당될 수 있는 한 하위 클래스는 기본 클래스와 동일한 이름으로 새 메서드를 다시 선언할 수 있다. 기본 클래스를 사용하는 모든 곳에 하위 클래스를 사용할 수 있으므로 새 메서드의 타입도 기본 메서드 대신 사용할 수 있어야 한다.
-
-```ts
-class GradeCounter {
-  countGrades(grades: string[], letter: string) {
-    return grades.filter(grade => grade === letter).length;
-  }
-}
-
-class FailureCounter extends GradeCounter {
-  countGrades(grades: string[]) {
-    return super.countGrades(grades, 'F');
-  }
-}
-
-class AnyFailureChecker extends GradeCounter {
-  countGrades(grades: string[]) {
-    // ERROR
-    // 'AnyFailureChecker' 형식의 'countGrades' 속성을 기본 형식 'GradeCounter'의 동일한 속성에 할당할 수 없습니다.
-    // '(grades: string[]) => boolean' 형식은 '(grades: string[], letter: string) => number' 형식에 할당할 수 없습니다.
-    // 'boolean' 형식은 'number' 형식에 할당할 수 없습니다.
-    return super.countGrades(grades, 'F') !== 0;
-  }
-}
-
-const counter: GradeCounter = new AnyFailureChecker();
-
-// 예상 타입: number
-// 실제 타입: boolean
-const count = counter.countGrades(['A', 'B', 'F']);
-```
-
-### 8.5.4 재정의된 속성
-
-하위 클래스는 새 타입을 기본 클래스의 타입에 할당할 수 있는 한 동일한 이름으로 기본 클래스의 속성을 명시적으로 다시 선언할 수 있다. 재정의된 메서드와 마찬가지로 하위 클래스는 기본 클래스와 구조적으로 일치해야 한다.
-
-속성을 다시 선언하는 대부분의 하위 클래스는 해당 속성을 유니언 타입의 더 구체적인 하위 집합으로 만들거나 기본 클래스 속성 타입에서 확장되는 타입으로 만든다.
-
-```ts
-class Assignment {
-  grade?: number;
-}
-
-class GradedAssignment extends Assignment {
-  grade: number;
-
-  constructor(grade: number) {
-    super();
-    this.grade = grade;
-  }
-}
-```
-
-속성의 유니언 타입의 허용된 값 집합을 확장할 수는 없다. 만약 확장한다면 하위 클래스 속성은 더 이상 기본 클래스 속성 타입에 할당할 수 없다.
-
-```ts
-class NumericGrade {
-  value = 0;
-}
-
-class VagueGrade extends NumericGrade {
-  value = Math.random() > 0.5 ? 1 : '...';
-  // ERROR
-  // 'VagueGrade' 형식의 'value' 속성을 기본 형식 'NumericGrade'의 동일한 속성에 할당할 수 없습니다.
-  // 'string | number' 형식은 'number' 형식에 할당할 수 없습니다.
-  // 'string' 형식은 'number' 형식에 할당할 수 없습니다.
-}
-
-const instance: NumericGrade = new VagueGrade();
-
-// 예상 타입: number
-// 실제 타입: number | string
-instance.value;
-```
-
 ## 8.6 추상 클래스
 
 추상화하려는 클래스 이름과 메서드 앞에 타입스크립트의 abstract 키워드를 추가한다. 이러한 추상화 메서드 선언은 추상화 기본 클래스에서 메서드의 본문을 제공하는 것을 건너뛰고 대신 인터페이스와 동일한 방식으로 선언된다.
@@ -479,29 +294,4 @@ two.name = 'Savitribai Phule';
 // ERROR
 // 'name' 속성은 private이며 'TwoKeywords' 클래스 내에서만 액세스할 수 있습니다.
 // 읽기 전용 속성이므로 'name'에 할당할 수 없습니다.
-```
-
-### 8.7.1 정적 필드 제한자
-
-자바스크립트는 static 키워드를 사용해 클래스 자체에서 멤버를 선언한다. 타입스크립트는 static 키워드를 단독으로 사용하거나 readonly와 접근성 키워드를 함께 사용할 수 있도록 지원한다. 함께 사용할 경우 접근성 키워드를 먼저 작성하고 그다음 static, readonly 키워드가 온다.
-
-```ts
-class Question {
-  protected static readonly answer: 'bash';
-  protected static readonly prompt = "What's an ogre's favorite programming language?";
-
-  guess(getAnswer: (prompt: string) => string) {
-    const answer = getAnswer(Question.prompt);
-
-    // OK
-    if (answer === Question.answer) {
-      console.log('You got it!');
-    } else {
-      console.log('Try again...');
-    }
-  }
-}
-
-Question.answer;
-// ERROR: 'answer' 속성은 보호된 속성이며 'Question' 클래스 및 해당 하위 클래스 내에서만 액세스할 수 있습니다.
 ```
