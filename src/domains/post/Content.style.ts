@@ -209,17 +209,100 @@ export const StContent = styled.div`
     border: 0.2rem solid ${props => props.theme.colors.border.default};
   }
 
-  .deckgo-highlight-code-carbon {
-    margin: ${props => props.theme.space[16]} 0
-      ${props => props.theme.space[24]} 0;
-    border-radius: ${props => props.theme.radius.md};
-    font-size: ${props => props.theme.fontSize.sm};
-  }
-
   code {
     padding: ${props => props.theme.space[4]} ${props => props.theme.space[8]};
     border-radius: ${props => props.theme.radius.sm};
     background: ${props => props.theme.colors.surface.code};
     font-size: 85%;
+  }
+
+  .gatsby-highlight {
+    position: relative;
+    margin: ${props => props.theme.space[16]} 0
+      ${props => props.theme.space[24]} 0;
+    border: 0.1rem solid ${props => props.theme.colors.border.subtle};
+    border-radius: ${props => props.theme.radius.md};
+    background: ${props => props.theme.colors.surface.code};
+    font-size: ${props => props.theme.fontSize.sm};
+    line-height: 1.75;
+    overflow: hidden;
+
+    ::before {
+      content: attr(data-language);
+      display: flex;
+      align-items: center;
+      height: ${props => props.theme.space[32]};
+      margin-top: ${props => props.theme.space[4]};
+      padding-left: ${props => props.theme.space[20]};
+      color: ${props => props.theme.colors.text.secondary};
+    }
+
+    &[data-language='text']::before {
+      content: '';
+    }
+
+    pre {
+      padding: 0 ${props => props.theme.space[20]}
+        ${props => props.theme.space[16]};
+      overflow-x: auto;
+
+      ::-webkit-scrollbar {
+        height: ${props => props.theme.space[12]};
+      }
+
+      ::-webkit-scrollbar-track {
+        margin: 0 ${props => props.theme.space[16]};
+        background: none;
+      }
+
+      /* 투명한 테두리만큼 안쪽으로 들어와 막대 양 끝이 코드와 나란해진다. */
+      ::-webkit-scrollbar-thumb {
+        border-width: ${props => props.theme.space[4]};
+        background-color: ${props => props.theme.colors.border.default};
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: ${props => props.theme.colors.text.secondary};
+      }
+
+      /* Firefox는 위 선택자를 지원하지 않는다. */
+      @supports not selector(::-webkit-scrollbar) {
+        scrollbar-width: thin;
+        scrollbar-color: ${props => props.theme.colors.border.default}
+          transparent;
+      }
+    }
+
+    code {
+      padding: 0;
+      background: none;
+      font-family: ${props => props.theme.fontFamily.mono};
+      font-size: inherit;
+    }
+
+    button {
+      position: absolute;
+      top: ${props => props.theme.space[4]};
+      right: ${props => props.theme.space[4]};
+      display: grid;
+      place-items: center;
+      width: ${props => props.theme.space[48]};
+      height: ${props => props.theme.space[32]};
+      font-size: ${props => props.theme.fontSize.md};
+      color: ${props => props.theme.colors.text.secondary};
+      cursor: pointer;
+
+      :hover {
+        color: ${props => props.theme.colors.text.primary};
+      }
+
+      &[data-copied='true'] {
+        color: ${props => props.theme.colors.accent.default};
+      }
+
+      :focus-visible {
+        outline-offset: -0.4rem;
+      }
+    }
   }
 `;

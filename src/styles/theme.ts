@@ -34,6 +34,9 @@ export const theme = {
     h2: '2.8rem',
     h1: '3.2rem',
   },
+  fontFamily: {
+    mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+  },
   space: {
     4: '0.4rem',
     8: '0.8rem',
