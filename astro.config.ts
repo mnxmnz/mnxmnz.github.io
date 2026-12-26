@@ -19,6 +19,7 @@ export default defineConfig({
   image: {
     breakpoints: [CONTENT_WIDTH, RETINA_MOBILE_WIDTH, CONTENT_WIDTH * 2],
     layout: 'constrained',
+    service: { entrypoint: './src/images/previewService.ts' },
   },
   integrations: [
     sitemap({

@@ -1,0 +1,21 @@
+---
+type Props = { text: string };
+
+const { text } = Astro.props;
+---
+
+<span data-label={text}>{text}</span>
+
+<style>
+  /* 선택해서 굵어져도 옆 항목이 밀리지 않게 굵은 글자의 너비를 미리 잡는다. */
+  span {
+    display: inline-grid;
+
+    &::after {
+      content: attr(data-label);
+      height: 0;
+      font-weight: 500;
+      visibility: hidden;
+    }
+  }
+</style>

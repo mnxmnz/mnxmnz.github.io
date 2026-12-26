@@ -1,4 +1,6 @@
 ---
+import StableLabel from './StableLabel.astro';
+
 import type { PageLink } from '@/types';
 
 type Props = {
@@ -15,7 +17,9 @@ const items = [{ href: allHref, title: 'All' }, ...categories];
 <nav aria-label="카테고리">
   {items.map(({ href, title }) => (
     <a aria-current={title === current && 'page'} href={href}>
-      <span data-label={title}>{title}</span>
+      <span>
+        <StableLabel text={title} />
+      </span>
     </a>
   ))}
 </nav>
@@ -29,19 +33,10 @@ const items = [{ href: allHref, title: 'All' }, ...categories];
   }
 
   span {
-    display: inline-grid;
     padding: 0.6rem var(--space-12);
     border-radius: var(--radius-pill);
     background: var(--color-surface-subtle);
     transition: color var(--transition);
-
-    /* 선택해서 굵어져도 옆 항목이 밀리지 않게 굵은 글자의 너비를 미리 잡는다. */
-    &::after {
-      content: attr(data-label);
-      height: 0;
-      font-weight: 500;
-      visibility: hidden;
-    }
   }
 
   a {
