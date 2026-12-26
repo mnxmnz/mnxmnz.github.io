@@ -83,7 +83,7 @@ _툴팁 포지셔닝 정책 논의_
 
 ### 3-2. Floating UI 훅 및 미들웨어
 
-Floating UI 라이브러리에서 제공하는 `useFloating` 훅과 `autoUpdate`, `offset`, `flip`, `shift` 미들웨어를 적용했어요.
+Floating UI 라이브러리에서 제공하는 `useFloating` 훅, `autoUpdate` 함수와 `offset`, `flip`, `shift` 미들웨어를 적용했어요.
 
 - useFloating: 타겟 요소와 툴팁 요소의 위치 계산
 - autoUpdate: 스크롤이나 리사이즈 등으로 위치가 바뀔 때 툴팁 위치를 자동으로 다시 계산
@@ -106,6 +106,8 @@ _사진 출처: [techhub.iodigital.com](https://techhub.iodigital.com/articles/w
 - `role`: 스크린 리더에게 해당 요소가 툴팁이라는 것을 알리도록 설정
 - `aria-describedby`: 툴팁의 내용이 어떤 요소를 설명하는지 연결
 - `aria-hidden`: 툴팁이 보이지 않을 때 스크린 리더가 해당 내용을 읽지 않도록 설정
+- `useId`: 여러 툴팁의 아이디 값이 겹치지 않도록 설정
+- `onFocus`, `onBlur`, `onKeyDown`: 키보드로도 툴팁을 열고 닫을 수 있도록 설정
 
 ### 3-5. 관리 포인트 최소화
 
@@ -133,9 +135,13 @@ React Tooltip 라이브러리에서는 툴팁 컴포넌트와 툴팁을 표시�
 ```tsx
 function Tooltip({ children, content, placement = TOOLTIP_PLACEMENTS.BOTTOM }: TooltipProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const tooltipId = useId();
 
-  const handleMouseEnter = () => setIsOpen(true);
-  const handleMouseLeave = () => setIsOpen(false);
+  const handleOpen = () => setIsOpen(true);
+  const handleClose = () => setIsOpen(false);
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Escape') handleClose();
+  };
 
   const { refs, floatingStyles } = useFloating({
     placement,
@@ -154,11 +160,13 @@ function Tooltip({ children, content, placement = TOOLTIP_PLACEMENTS.BOTTOM }: T
     <>
       <span
         ref={refs.setReference}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
+        onMouseEnter={handleOpen}
+        onMouseLeave={handleClose}
+        onFocus={handleOpen}
+        onBlur={handleClose}
+        onKeyDown={handleKeyDown}
         className={styles.wrapper}
-        aria-describedby="tooltip"
-        role="tooltip"
+        aria-describedby={tooltipId}
         tabIndex={0}
       >
         {children}
@@ -170,7 +178,7 @@ function Tooltip({ children, content, placement = TOOLTIP_PLACEMENTS.BOTTOM }: T
           data-placement={placement}
           className={`${styles.tooltip} ${isOpen ? styles.show : ''}`}
           role="tooltip"
-          id="tooltip"
+          id={tooltipId}
           aria-hidden={!isOpen}
         >
           <div>{content}</div>

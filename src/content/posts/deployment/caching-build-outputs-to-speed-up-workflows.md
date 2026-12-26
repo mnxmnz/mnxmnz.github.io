@@ -93,9 +93,9 @@ jobs:
         id: gatsby-cache
         with:
           path: .cache
-          key: ${{ runner.OS }}-cache-gatsby
+          key: ${{ runner.OS }}-cache-gatsby-${{ github.sha }}
           restore-keys: |
-            ${{ runner.OS }}-cache-gatsby
+            ${{ runner.OS }}-cache-gatsby-
 
       # 5. 'public' 폴더를 캐싱합니다.
       - name: Cache Gatsby 'public'
@@ -103,9 +103,9 @@ jobs:
         id: gatsby-public
         with:
           path: public
-          key: ${{ runner.OS }}-public-gatsby
+          key: ${{ runner.OS }}-public-gatsby-${{ github.sha }}
           restore-keys: |
-            ${{ runner.OS }}-public-gatsby
+            ${{ runner.OS }}-public-gatsby-
 
       # 6. 배포에 필요한 Build 파일을 생성합니다.
       - name: Run Build
@@ -123,7 +123,7 @@ jobs:
           publish_dir: ./public
 ```
 
-4번과 5번 단계에서 `.cache` 와 `public` 을 캐싱했습니다.
+4번과 5번 단계에서 `.cache` 와 `public` 을 캐싱했습니다. GitHub 의 캐시는 한 번 저장하면 수정할 수 없습니다. 커밋마다 새로 저장할 수 있도록 `github.sha` 컨텍스트를 키에 포함하고 이전 캐시는 `restore-keys` 로 복원했습니다.
 
 ## 3. 배포 속도 개선으로 생산성 높이기
 
@@ -176,18 +176,18 @@ jobs:
         id: gatsby-cache
         with:
           path: .cache
-          key: ${{ runner.OS }}-cache-gatsby
+          key: ${{ runner.OS }}-cache-gatsby-${{ github.sha }}
           restore-keys: |
-            ${{ runner.OS }}-cache-gatsby
+            ${{ runner.OS }}-cache-gatsby-
 
       - name: Cache Gatsby 'public'
         uses: actions/cache@v3
         id: gatsby-public
         with:
           path: public
-          key: ${{ runner.OS }}-public-gatsby
+          key: ${{ runner.OS }}-public-gatsby-${{ github.sha }}
           restore-keys: |
-            ${{ runner.OS }}-public-gatsby
+            ${{ runner.OS }}-public-gatsby-
 
       - name: Run Build
         run: yarn build --prefix-paths
@@ -205,6 +205,8 @@ jobs:
 
 이러한 의존성 및 빌드 파일 캐싱으로 배포 속도를 개선해서 전체 배포 시간 **6분 59초**를 **2분 27초**로 단축할 수 있었습니다 🎉
 
+> 배포 시간은 `github.sha` 를 키에 포함하기 전에 측정했습니다.
+
 ## 마치며
 
 1. `gatsby build` 명령어로 사이트를 웹 브라우저에 전달할 수 있는 정적 파일로 컴파일합니다. 정적 파일은 브라우저에서 로딩되고 클라이언트 측에서는 리액트 애플리케이션으로 재구성됩니다.
@@ -221,3 +223,4 @@ jobs:
 
 - [Overview of the Gatsby Build Process | Gatsby](https://www.gatsbyjs.com/docs/conceptual/overview-of-the-gatsby-build-process)
 - [Build Caching | Gatsby](https://www.gatsbyjs.com/docs/build-caching)
+- [Update a cache | actions/cache](https://github.com/actions/cache/blob/main/tips-and-workarounds.md#update-a-cache)
