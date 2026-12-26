@@ -124,7 +124,7 @@ import CodeBlock from './CodeBlock.astro';
         padding-bottom: var(--space-16);
       }
 
-      &[open] summary::after {
+      &[open]:not([data-collapse='closing']) summary::after {
         transform: rotate(180deg);
       }
 

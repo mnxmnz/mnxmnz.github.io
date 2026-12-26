@@ -101,7 +101,7 @@ const items = headings.filter(({ depth }) => depth >= 2 && depth <= MAX_DEPTH);
       }
     }
 
-    &[open] summary :global(svg:last-child) {
+    &[open]:not([data-collapse='closing']) summary :global(svg:last-child) {
       transform: rotate(180deg);
     }
   }
