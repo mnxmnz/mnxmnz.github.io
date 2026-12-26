@@ -636,11 +636,6 @@
     "@eslint/core" "^1.2.1"
     levn "^0.4.1"
 
-"@hotjar/browser@1.0.9":
-  version "1.0.9"
-  resolved "https://registry.yarnpkg.com/@hotjar/browser/-/browser-1.0.9.tgz#769b4ded3fa7b9557b785c107f0cd76d3f83789a"
-  integrity sha512-n9akDMod8BLGpYEQCrHwlYWWd63c1HlhUSXNIDfClZtKYXbUjIUOFlNZNNcUxgHTCsi4l2i+SWKsGsO0t93S8w==
-
 "@html-validate/stylish@^6.2.0":
   version "6.2.0"
   resolved "https://registry.yarnpkg.com/@html-validate/stylish/-/stylish-6.2.0.tgz#d8b791494f28951a63152d7d08407096fc442ef1"
