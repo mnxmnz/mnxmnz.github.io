@@ -52,6 +52,10 @@ button {
 :focus-visible {
   outline: 2px solid var(--color-accent-default);
   outline-offset: 2px;
+
+  &[tabindex='-1'] {
+    outline-color: transparent;
+  }
 }
 
 :is(a, button, summary):active {
