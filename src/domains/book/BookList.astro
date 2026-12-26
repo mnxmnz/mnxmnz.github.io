@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+
+import { slug } from 'github-slugger';
+
+import Card from '@/components/Card.astro';
+import CategoryFilter from '@/components/CategoryFilter.astro';
+import Eyebrow from '@/components/Eyebrow.astro';
+import Meta from '@/components/Meta.astro';
+import { SECTIONS } from '@/constants/site';
+import type { BookSummary, PageLink } from '@/types';
+
+type Props = {
+  books: BookSummary[];
+  categories: PageLink[];
+};
+
+const { books, categories } = Astro.props;
+---
+
+<div id="books">
+  <CategoryFilter allHref={SECTIONS.books.href} categories={categories} />
+
+  <ul>
+    {books.map(({ href, title, category, cover, chapterCount }) => (
+      <Card data-category={slug(category)} href={href} title={title}>
+        <Eyebrow slot="eyebrow">{category}</Eyebrow>
+
+        <Image
+          alt=""
+          class="cover"
+          fit="cover"
+          height={100}
+          layout="fixed"
+          priority
+          slot="media"
+          src={cover}
+          width={80}
+        />
+
+        <Meta>{chapterCount}편</Meta>
+      </Card>
+    ))}
+  </ul>
+
+  <book-filter></book-filter>
+</div>
+
+<style>
+  ul :global(.cover) {
+    flex: none;
+    border: 0.1rem solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+  }
+</style>

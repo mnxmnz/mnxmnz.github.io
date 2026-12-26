@@ -1,0 +1,121 @@
+---
+import type { MarkdownHeading } from 'astro';
+import ChevronDown from 'lucide-static/icons/chevron-down.svg';
+import List from 'lucide-static/icons/list.svg';
+
+import TableOfContentsList from './TableOfContentsList.astro';
+
+type Props = { headings: MarkdownHeading[] };
+
+const MAX_DEPTH = 4;
+
+const { headings } = Astro.props;
+const items = headings.filter(({ depth }) => depth >= 2 && depth <= MAX_DEPTH);
+---
+
+{items.length >= 2 && (
+  <table-of-contents>
+    <details>
+      <summary>
+        <List aria-hidden="true" />
+        <span>목차</span>
+        <ChevronDown aria-hidden="true" />
+      </summary>
+
+      <nav aria-label="목차">
+        <TableOfContentsList headings={items} />
+      </nav>
+    </details>
+
+    <nav aria-label="목차" class="sidebar">
+      <TableOfContentsList headings={items} />
+    </nav>
+  </table-of-contents>
+)}
+
+<script src="./TableOfContents.ts"></script>
+
+<style>
+  .sidebar {
+    display: none;
+
+    @media (width >= 1220px) {
+      position: fixed;
+      top: calc(var(--layout-header) + var(--space-48));
+      left: calc(50% + var(--layout-content) / 2 + var(--space-40));
+      display: block;
+      width: var(--layout-toc);
+      max-height: calc(100vh - 20rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      transition:
+        opacity var(--transition),
+        visibility var(--transition);
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      &[data-faded] {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+  }
+
+  details {
+    margin-bottom: var(--space-40);
+    border-top: 0.1rem solid var(--color-border-subtle);
+    border-bottom: 0.1rem solid var(--color-border-subtle);
+
+    @media (width >= 1220px) {
+      display: none;
+    }
+
+    nav {
+      max-height: 32rem;
+      overflow-y: auto;
+      overscroll-behavior: none;
+
+      &::-webkit-scrollbar-track {
+        background: none;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        border-width: 0.3rem;
+        background-color: var(--color-border-default);
+      }
+
+      :global(> ul) {
+        padding-bottom: var(--space-20);
+      }
+
+      :global(a) {
+        display: flex;
+        align-items: center;
+        min-height: var(--touch-target);
+        font-size: var(--font-size-md);
+      }
+    }
+
+    &[open] summary :global(svg:last-child) {
+      transform: rotate(180deg);
+    }
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    min-height: var(--space-48);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+
+    :global(svg:last-child) {
+      margin-right: calc((1rem - 1em) / 2);
+      margin-left: auto;
+      transition: transform var(--collapse-transition);
+    }
+  }
+</style>

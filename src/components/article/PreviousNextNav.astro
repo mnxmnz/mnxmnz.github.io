@@ -1,0 +1,91 @@
+---
+import ChevronLeft from 'lucide-static/icons/chevron-left.svg';
+import ChevronRight from 'lucide-static/icons/chevron-right.svg';
+
+import type { PageLink } from '@/types';
+
+type Props = {
+  previous: PageLink | undefined;
+  next: PageLink | undefined;
+};
+
+const { previous, next } = Astro.props;
+---
+
+<nav aria-label="이전 글, 다음 글">
+  {previous && (
+    <a href={previous.href} rel="prev">
+      <span>
+        <ChevronLeft aria-hidden="true" />
+        이전 글
+      </span>
+      {previous.title}
+    </a>
+  )}
+
+  {next && (
+    <a href={next.href} rel="next">
+      <span>
+        다음 글
+        <ChevronRight aria-hidden="true" />
+      </span>
+      {next.title}
+    </a>
+  )}
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    gap: var(--space-12);
+    font-size: var(--font-size-md);
+    font-weight: 500;
+
+    &:not(:last-child) {
+      margin-bottom: var(--space-64);
+    }
+  }
+
+  a {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: var(--space-20);
+    border: 0.1rem solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    text-wrap: balance;
+
+    @media (width <= 600px) {
+      padding: var(--space-20) var(--space-16);
+    }
+
+    &:hover {
+      color: var(--color-accent-default);
+    }
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 400;
+  }
+
+  a[rel='prev'] :global(svg) {
+    margin-left: -0.3em;
+  }
+
+  a[rel='next'] {
+    text-align: right;
+
+    span {
+      justify-content: flex-end;
+    }
+
+    :global(svg) {
+      margin-right: -0.3em;
+    }
+  }
+</style>

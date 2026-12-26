@@ -1,0 +1,48 @@
+---
+import { slug } from 'github-slugger';
+
+import CategoryFilter from '@/components/CategoryFilter.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { SECTIONS } from '@/constants/site';
+import PostList from '@/domains/post/PostList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPostCategories, getPostSummaries } from '@/queries/posts';
+import type { PageLink } from '@/types';
+
+type Props = { category: PageLink };
+
+type Path = { params: { category: string }; props: Props };
+
+export async function getStaticPaths(): Promise<Path[]> {
+  const categories = await getPostCategories();
+
+  return categories.map(category => ({
+    params: { category: slug(category.title) },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+
+const categories = await getPostCategories();
+const summaries = await getPostSummaries();
+const posts = summaries.filter(post => post.category === category.title);
+---
+
+<BaseLayout
+  description={`${category.title} 카테고리의 글 목록입니다.`}
+  section={SECTIONS.posts}
+  title={category.title}
+>
+  <SectionHeading>
+    <h1>Posts</h1>
+  </SectionHeading>
+
+  <CategoryFilter
+    allHref={SECTIONS.posts.href}
+    categories={categories}
+    current={category.title}
+  />
+
+  <PostList posts={posts} />
+</BaseLayout>

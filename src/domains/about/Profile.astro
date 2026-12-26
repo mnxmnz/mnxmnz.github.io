@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+
+import type { ImageMetadata } from 'astro';
+
+import PageTitle from '@/components/PageTitle.astro';
+import { AUTHOR } from '@/constants/site';
+
+type Props = { photo: ImageMetadata };
+
+const { photo } = Astro.props;
+---
+
+<div class="profile">
+  <div>
+    <PageTitle>{AUTHOR.name}</PageTitle>
+    <p>안녕하세요 👋 개발자 김민지입니다. 방문해 주셔서 감사합니다.</p>
+
+    <div class="contact">
+      <a href={`mailto:${AUTHOR.email}`}>Email</a>
+      <a href={AUTHOR.githubUrl} rel="noreferrer noopener" target="_blank">
+        GitHub
+      </a>
+      <a href={AUTHOR.linkedInUrl} rel="noreferrer noopener" target="_blank">
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <Image
+    alt={`${AUTHOR.name} 프로필 사진`}
+    fit="cover"
+    height={96}
+    layout="fixed"
+    priority
+    src={photo}
+    width={96}
+  />
+</div>
+
+<style>
+  .profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+    margin-bottom: var(--space-64);
+  }
+
+  p {
+    margin-bottom: var(--space-12);
+    color: var(--color-text-secondary);
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-16);
+    color: var(--color-text-secondary);
+
+    a:hover {
+      color: var(--color-text-primary);
+    }
+  }
+
+  .profile > :global(img) {
+    flex: none;
+    border-radius: var(--radius-pill);
+  }
+</style>

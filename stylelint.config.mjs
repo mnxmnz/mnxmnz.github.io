@@ -1,9 +1,18 @@
-/** @type {import('stylelint').Config} */
 export default {
-  extends: ['stylelint-config-standard'],
-  customSyntax: 'postcss-styled-syntax',
+  extends: ['stylelint-config-standard', 'stylelint-config-html/astro'],
   ignoreDisables: true,
+  overrides: [
+    {
+      files: ['src/styles/tokens.css'],
+      rules: { 'function-disallowed-list': [] },
+    },
+  ],
   rules: {
+    'custom-property-empty-line-before': [
+      'always',
+      { ignore: ['after-custom-property', 'first-nested'] },
+    ],
+
     'color-named': 'never',
     'color-no-hex': true,
     'function-disallowed-list': ['/^(rgb|hsl|hwb|lab|lch|oklab|oklch)a?$/'],
@@ -13,15 +22,11 @@ export default {
     'max-nesting-depth': 3,
     'no-unknown-animations': true,
     'selector-max-id': 0,
+
+    'selector-pseudo-class-no-unknown': [
+      true,
+      { ignorePseudoClasses: ['global'] },
+    ],
+    'selector-type-no-unknown': [true, { ignore: ['custom-elements'] }],
   },
-  overrides: [
-    {
-      files: ['src/styles/GlobalStyle.tsx'],
-      rules: {
-        'function-disallowed-list': null,
-        'selector-id-pattern': '^(___gatsby|gatsby-focus-wrapper)$',
-        'selector-max-id': 1,
-      },
-    },
-  ],
 };

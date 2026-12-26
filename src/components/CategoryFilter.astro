@@ -1,0 +1,67 @@
+---
+import type { PageLink } from '@/types';
+
+type Props = {
+  allHref: string;
+  categories: PageLink[];
+  current?: string;
+};
+
+const { allHref, categories, current = 'All' } = Astro.props;
+
+const items = [{ href: allHref, title: 'All' }, ...categories];
+---
+
+<nav aria-label="카테고리">
+  {items.map(({ href, title }) => (
+    <a aria-current={title === current && 'page'} href={href}>
+      <span data-label={title}>{title}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-8);
+    margin-bottom: var(--space-24);
+  }
+
+  span {
+    display: inline-grid;
+    padding: 0.6rem var(--space-12);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-subtle);
+    transition: color var(--transition);
+
+    /* 선택해서 굵어져도 옆 항목이 밀리지 않게 굵은 글자의 너비를 미리 잡는다. */
+    &::after {
+      content: attr(data-label);
+      height: 0;
+      font-weight: 500;
+      visibility: hidden;
+    }
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-40);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+
+    &[aria-current='page'] {
+      color: var(--color-accent-default);
+      font-weight: 500;
+
+      span {
+        background: var(--color-surface-accent);
+      }
+    }
+  }
+</style>

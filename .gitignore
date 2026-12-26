@@ -1,14 +1,12 @@
 logs
 *.log
 
-node_modules
-dist
-
-.gatsby-context.js
-.DS_Store
-public/
 node_modules/
-.cache/
+
+.astro/
+dist/
+
+.DS_Store
 
 .idea/
 .vscode/

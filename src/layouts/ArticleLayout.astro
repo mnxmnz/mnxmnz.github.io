@@ -1,0 +1,85 @@
+---
+import type { ImageMetadata, MarkdownHeading } from 'astro';
+
+import BaseLayout from './BaseLayout.astro';
+
+import ArticleMeta from '@/components/article/ArticleMeta.astro';
+import PreviousNextNav from '@/components/article/PreviousNextNav.astro';
+import Prose from '@/components/article/Prose.astro';
+import TableOfContents from '@/components/article/TableOfContents.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import type { PageLink } from '@/types';
+import { createArticleSchema } from '@/utils/structuredData';
+
+type Props = {
+  section: PageLink;
+  parent: PageLink;
+  title: string;
+  seoTitle?: string;
+  description: string;
+  image: ImageMetadata;
+  date?: Date;
+  readingTime: number;
+  headings: MarkdownHeading[];
+  previous: PageLink | undefined;
+  next: PageLink | undefined;
+};
+
+const {
+  section,
+  parent,
+  title,
+  seoTitle = title,
+  description,
+  image,
+  date,
+  readingTime,
+  headings,
+  previous,
+  next,
+} = Astro.props;
+
+const schemas = [
+  createArticleSchema({
+    date,
+    description,
+    imagePath: image.src,
+    path: Astro.url.pathname,
+    section: parent.title,
+    title: seoTitle,
+  }),
+];
+---
+
+<BaseLayout
+  article={{ date, section: parent.title }}
+  description={description}
+  image={image}
+  schemas={schemas}
+  section={section}
+  shareTitle={seoTitle}
+  title={seoTitle}
+>
+  <article>
+    <PageHeader parent={parent} title={title}>
+      <ArticleMeta date={date} readingTime={readingTime} />
+    </PageHeader>
+
+    <TableOfContents headings={headings} />
+
+    <Prose>
+      <slot />
+    </Prose>
+  </article>
+
+  <PreviousNextNav next={next} previous={previous} />
+
+  <slot name="after" />
+</BaseLayout>
+
+<style>
+  article {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

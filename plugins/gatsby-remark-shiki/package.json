@@ -1,6 +1,0 @@
-{
-  "name": "gatsby-remark-shiki",
-  "peerDependencies": {
-    "shiki": "^4.8.2"
-  }
-}

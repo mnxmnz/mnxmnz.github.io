@@ -1,0 +1,49 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+type Props = { headings: MarkdownHeading[] };
+
+const { headings } = Astro.props;
+const topDepth = Math.min(...headings.map(({ depth }) => depth));
+---
+
+<ul>
+  {headings.map(({ depth, slug, text }) => (
+    <li>
+      <a href={`#${slug}`} style={{ '--indent': depth - topDepth }}>
+        {text}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-direction: column;
+    border-left: 0.1rem solid var(--color-border-subtle);
+  }
+
+  a {
+    display: block;
+    margin-left: -0.1rem;
+    padding: var(--space-4) 0 var(--space-4)
+      calc(var(--space-16) + var(--space-12) * var(--indent));
+    border-left: 0.2rem solid transparent;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    transition:
+      color var(--transition),
+      border-color var(--transition);
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+
+    &[aria-current] {
+      border-color: var(--color-accent-default);
+      color: var(--color-accent-default);
+      font-weight: 600;
+    }
+  }
+</style>

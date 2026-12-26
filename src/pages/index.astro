@@ -1,0 +1,21 @@
+---
+import CategoryFilter from '@/components/CategoryFilter.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { SECTIONS } from '@/constants/site';
+import PostList from '@/domains/post/PostList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPostCategories, getPostSummaries } from '@/queries/posts';
+import { createWebsiteSchema } from '@/utils/structuredData';
+
+const posts = await getPostSummaries();
+const categories = await getPostCategories();
+---
+
+<BaseLayout schemas={[createWebsiteSchema()]} section={SECTIONS.posts}>
+  <SectionHeading>
+    <h1>Posts</h1>
+  </SectionHeading>
+
+  <CategoryFilter allHref={SECTIONS.posts.href} categories={categories} />
+  <PostList posts={posts} showCategory />
+</BaseLayout>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mnxmnz.github.io/sitemap-index.xml
