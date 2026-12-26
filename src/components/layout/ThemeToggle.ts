@@ -20,16 +20,17 @@ function toggleTheme(): void {
   }
 }
 
-function followSystemTheme(): void {
-  if (localStorage.getItem(STORAGE_KEY) === null) {
-    dataset['theme'] = THEMES.find(theme => isSystemTheme(theme));
-  }
+function applySavedTheme(): void {
+  dataset['theme'] =
+    localStorage.getItem(STORAGE_KEY) ??
+    THEMES.find(theme => isSystemTheme(theme));
 }
 
 class ThemeToggle extends HTMLElement {
   public connectedCallback(): void {
     this.addEventListener('click', toggleTheme);
-    darkScheme.addEventListener('change', followSystemTheme);
+    darkScheme.addEventListener('change', applySavedTheme);
+    addEventListener('storage', applySavedTheme);
   }
 }
 
