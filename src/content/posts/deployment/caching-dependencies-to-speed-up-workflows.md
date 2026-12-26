@@ -72,7 +72,7 @@ GitHub Actions 에서 지원하는 캐싱으로 패키지 설치 시간을 단�
 
 ## 2. setup-node 액션의 캐시 사용하기
 
-GitHub Setup Node 의 [v2.2.0](https://github.com/actions/setup-node/releases/tag/v2.2.0) 부터 **cache 옵션**을 사용할 수 있습니다. cache 옵션으로 npm, yarn, pnpm 과 같은 패키지 매니저를 넘길 수 있습니다. [공식 README](https://github.com/actions/setup-node/blob/main/docs/advanced-usage.md#caching-packages-data) 에서 해당 내용을 확인하실 수 있습니다.
+GitHub Setup Node 의 v2.2.0 부터 **cache 옵션**을 사용할 수 있습니다. cache 옵션으로 npm, yarn, pnpm 과 같은 패키지 매니저를 넘길 수 있습니다. [공식 README](https://github.com/actions/setup-node/blob/main/docs/advanced-usage.md#caching-packages-data) 에서 해당 내용을 확인하실 수 있습니다.
 
 ![setup-node 액션 문서의 yarn 패키지 캐싱 설정 예시](./images/caching-dependencies-to-speed-up-workflows/caching-packages-data.jpeg)
 
@@ -139,7 +139,7 @@ jobs:
 
 > **cache-hit** 는 **캐시 히트 여부에 대한 boolean 값을 제공**합니다.
 
-키와 정확히 일치하는 캐시가 존재하면 캐시 히트 값은 true 가 됩니다. `restore-keys` 로 이전 캐시를 복원했을 때는 true 가 아니므로 의존성을 다시 설치합니다. 캐시 액션을 사용한 다음에 나오는 작업에서 캐시 히트 여부를 읽고 활용할 수 있습니다.
+키에 정확히 맞는 캐시된 데이터가 존재할 때만 캐시 히트 값은 true 가 됩니다. 캐시 액션을 사용한 다음에 나오는 작업에서 캐시 히트 여부를 읽고 활용할 수 있습니다.
 
 ```yml
 name: Deploy Gatsby Blog with GitHub Actions
