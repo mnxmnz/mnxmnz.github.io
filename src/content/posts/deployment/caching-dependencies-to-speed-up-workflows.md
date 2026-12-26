@@ -70,9 +70,9 @@ jobs:
 
 GitHub Actions 에서 지원하는 캐싱으로 패키지 설치 시간을 단축해보겠습니다.
 
-## 2. checkout 액션의 캐시 사용하기
+## 2. setup-node 액션의 캐시 사용하기
 
-2022년 8월에 업데이트된 내용에 따라 GitHub Setup Node 의 v2 부터 **cache 옵션**을 사용할 수 있습니다. cache 옵션으로 npm, yarn, pnpm 과 같은 패키지 매니저를 넘길 수 있습니다. [공식 README](https://github.com/actions/setup-node/blob/main/docs/advanced-usage.md#caching-packages-data) 에서 해당 내용을 확인하실 수 있습니다.
+GitHub Setup Node 의 [v2.2.0](https://github.com/actions/setup-node/releases/tag/v2.2.0) 부터 **cache 옵션**을 사용할 수 있습니다. cache 옵션으로 npm, yarn, pnpm 과 같은 패키지 매니저를 넘길 수 있습니다. [공식 README](https://github.com/actions/setup-node/blob/main/docs/advanced-usage.md#caching-packages-data) 에서 해당 내용을 확인하실 수 있습니다.
 
 ![setup-node 액션 문서의 yarn 패키지 캐싱 설정 예시](./images/caching-dependencies-to-speed-up-workflows/caching-packages-data.jpeg)
 
@@ -139,7 +139,7 @@ jobs:
 
 > **cache-hit** 는 **캐시 히트 여부에 대한 boolean 값을 제공**합니다.
 
-키에 맞는 캐시된 데이터가 존재하면 캐시 히트 값은 true, 그렇지 않다면 false 가 됩니다. 캐시 액션을 사용한 다음에 나오는 작업에서 캐시 히트 여부를 읽고 활용할 수 있습니다.
+키와 정확히 일치하는 캐시가 존재하면 캐시 히트 값은 true 가 됩니다. `restore-keys` 로 이전 캐시를 복원했을 때는 true 가 아니므로 의존성을 다시 설치합니다. 캐시 액션을 사용한 다음에 나오는 작업에서 캐시 히트 여부를 읽고 활용할 수 있습니다.
 
 ```yml
 name: Deploy Gatsby Blog with GitHub Actions
@@ -208,7 +208,7 @@ GitHub Actions 의 hashFiles 내장 함수를 이용하여 yarn.lock 파일의 S
 ## 마치며
 
 1. 자동 배포의 워크플로우 소요 시간을 단축하기 위해 GitHub 에서 제공하는 캐시 액션을 사용했습니다.
-2. GitHub 에서 제공하는 checkout 액션의 v2 부터 cache 옵션으로 패키지 매니저를 넘길 수 있게 되었고, 이를 이용하여 패키지 설치 시간을 단축할 수 있었습니다.
+2. GitHub 에서 제공하는 setup-node 액션의 v2.2.0 부터 cache 옵션으로 패키지 매니저를 넘길 수 있게 되었고, 이를 이용하여 패키지 설치 시간을 단축할 수 있었습니다.
 3. GitHub 의 캐시 액션에서는 고유한 키를 이용하여 캐시를 식별합니다. 캐시 히트 여부에 따라 캐시된 데이터를 복원하거나 저장할 수 있습니다. 캐시 키 생성 시 의존성에 변경이 생기면 키도 함께 변경되도록 하는 것이 중요합니다.
 
 블로그 배포 속도 개선 관련 글은 1편과 2편으로 이루어져 있습니다.
