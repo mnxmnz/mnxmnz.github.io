@@ -19,10 +19,6 @@ export const SECTIONS = {
   posts: { href: '/', title: 'Posts' },
 };
 
-const today = Temporal.Now.plainDateISO();
-
-export const COPYRIGHT = `© 2021-${today.year} ${AUTHOR.name}`;
-
 export const RSS_PATH = '/rss.xml';
 
 export const FEEDBACK_URL = 'https://forms.gle/TVvPQHE5yJrZhtzF9';

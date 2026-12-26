@@ -11,7 +11,6 @@ const frontmatterSchema = z.object({ date: z.coerce.date().optional() });
 const getPagePath = (file: string): string =>
   `/${file.replace(/^posts\//v, '').replace(/(?:\/index)?\.md$/v, '')}/`;
 
-// 사이트맵 통합에서는 astro:content를 쓸 수 없어, 글의 날짜를 파일에서 직접 읽는다.
 export function getLastModifiedDates(): Map<
   string,
   { lastmod: string } | undefined

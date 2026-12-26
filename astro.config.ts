@@ -2,11 +2,11 @@ import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
+import { getLastModifiedDates } from './src/build/lastModified';
 import { codeBlock } from './src/markdown/codeBlock';
 import { excerpt } from './src/markdown/excerpt';
 import { externalLinks } from './src/markdown/externalLinks';
 import { images } from './src/markdown/images';
-import { getLastModifiedDates } from './src/markdown/lastModified';
 import { readingTime } from './src/markdown/readingTime';
 import { shikiTheme } from './src/markdown/shikiTheme';
 
@@ -19,7 +19,7 @@ export default defineConfig({
   image: {
     breakpoints: [CONTENT_WIDTH, RETINA_MOBILE_WIDTH, CONTENT_WIDTH * 2],
     layout: 'constrained',
-    service: { entrypoint: './src/images/previewService.ts' },
+    service: { entrypoint: './src/build/previewService.ts' },
   },
   integrations: [
     sitemap({

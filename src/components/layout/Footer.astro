@@ -1,10 +1,14 @@
 ---
-import { COPYRIGHT, FEEDBACK_URL, RSS_PATH } from '@/constants/site';
+import { AUTHOR, FEEDBACK_URL, RSS_PATH } from '@/constants/site';
+
+const { year } = Temporal.Now.plainDateISO();
 ---
 
 <footer class="container">
   <div class="contents">
-    <span>{COPYRIGHT}</span>
+    <span>
+      © 2021-{year} {AUTHOR.name}
+    </span>
 
     <nav aria-label="블로그 링크">
       <a href={RSS_PATH}>RSS</a>
