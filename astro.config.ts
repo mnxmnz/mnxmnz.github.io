@@ -26,8 +26,10 @@ export default defineConfig({
     }),
     shikiConfig: { theme: shikiTheme, transformers: [codeBlock] },
   },
-  prefetch: { prefetchAll: true },
+  prefetch: { defaultStrategy: 'viewport', prefetchAll: true },
   site: 'https://mnxmnz.github.io',
   trailingSlash: 'always',
-  vite: { build: { target: ['chrome109', 'safari15.6'] } },
+  vite: {
+    build: { cssCodeSplit: false, target: ['chrome109', 'safari15.6'] },
+  },
 });
