@@ -105,10 +105,8 @@ const style = (theme: Theme) => css`
   html {
     font-size: 62.5%;
 
-    /* 옆으로 밀어도 화면이 딸려 오지 않게 하고, 짧은 화면에서도 스크롤바 자리를 남겨 화면이 옆으로 밀리지 않게 한다. */
+    /* 짧은 화면에서도 스크롤바 자리를 남겨야 화면이 옆으로 밀리지 않는다. */
     overflow: hidden scroll;
-
-    /* 누를 때 브라우저가 까는 파란 상자 대신, 누른 것만 살짝 흐려진다. */
     -webkit-tap-highlight-color: transparent;
   }
 

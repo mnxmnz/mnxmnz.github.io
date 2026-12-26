@@ -17,7 +17,6 @@ export const Meta = styled.div`
   }
 `;
 
-// 제목 위에 놓는 카테고리나 책 이름
 export const Eyebrow = styled(Meta)`
   margin-bottom: ${props => props.theme.space[8]};
 `;

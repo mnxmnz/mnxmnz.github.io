@@ -47,7 +47,6 @@ exports.onCreateNode = ({ node, getNode, actions }) => {
 
   createNodeField({ node, name: 'slug', value: slug });
 
-  // contents/books/<책>/index.md 는 책, 같은 폴더의 나머지는 챕터, 그 밖은 블로그 글이다.
   const [section, book, chapter] = slug.split('/').filter(Boolean);
 
   if (section !== 'books') {

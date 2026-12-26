@@ -57,7 +57,6 @@ export const MobileToc = styled.details`
     }
 
     .toc-chevron {
-      /* 아래 스크롤 막대(폭 1rem)와 가운데를 맞춘다. */
       margin-right: calc((1rem - 1em) / 2);
       margin-left: auto;
       transition: transform ${props => props.theme.collapseTransition};
@@ -71,8 +70,6 @@ export const MobileToc = styled.details`
   nav {
     max-height: 32rem;
     overflow-y: auto;
-
-    /* 끝에서 튕기거나 바깥 여백이 생기면 왼쪽 줄이 끊겨 보인다. */
     overscroll-behavior: none;
 
     ::-webkit-scrollbar-track {

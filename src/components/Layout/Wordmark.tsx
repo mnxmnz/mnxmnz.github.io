@@ -1,6 +1,5 @@
 import React from 'react';
 
-// 탭 아이콘(src/assets/images/icon.png)의 m과 같은 선으로 그린 로고다.
 function Wordmark() {
   return (
     <svg
