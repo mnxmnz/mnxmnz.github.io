@@ -2,6 +2,7 @@
 import ThemeToggle from './ThemeToggle.astro';
 
 import Wordmark from '@/assets/icons/wordmark.svg';
+import StableLabel from '@/components/StableLabel.astro';
 import { SECTIONS } from '@/constants/site';
 import type { PageLink } from '@/types';
 
@@ -27,7 +28,7 @@ const menu = [SECTIONS.posts, SECTIONS.books, SECTIONS.about];
           class="item"
           href={href}
         >
-          {title}
+          <StableLabel text={title} />
         </a>
       ))}
 

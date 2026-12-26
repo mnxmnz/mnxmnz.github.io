@@ -27,10 +27,10 @@
   --color-code-punctuation: rgb(95 91 102);
 
   --font-family-base:
-    'Pretendard Variable', pretendard, -apple-system, blinkmacsystemfont,
-    system-ui, roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo',
-    'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji',
-    'Segoe UI Symbol', sans-serif;
+    'Pretendard Latin', 'Pretendard Variable', pretendard, -apple-system,
+    blinkmacsystemfont, system-ui, roboto, 'Helvetica Neue', 'Segoe UI',
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
   --font-family-mono: ui-monospace, sfmono-regular, menlo, consolas, monospace;
 
   --font-size-sm: 1.3rem;
