@@ -3,8 +3,6 @@ import { Image } from 'astro:assets';
 
 import { slug } from 'github-slugger';
 
-import bookFilter from './bookFilter?url&no-inline';
-
 import Card from '@/components/Card.astro';
 import CategoryFilter from '@/components/CategoryFilter.astro';
 import Eyebrow from '@/components/Eyebrow.astro';
@@ -21,7 +19,38 @@ const { books, categories } = Astro.props;
 ---
 
 <div id="books">
-  <script is:inline src={bookFilter}></script>
+  <script is:inline>
+    const query = new URLSearchParams(location.search);
+    const category = query.get('category') ?? '';
+
+    class BookFilter extends HTMLElement {
+      connectedCallback() {
+        const books = this.parentElement;
+        const current = books?.querySelector(
+          `:scope nav [href$="=${CSS.escape(category)}"]`,
+        );
+
+        if (!books || !current) {
+          return;
+        }
+
+        const unused = books.querySelectorAll(
+          `:scope .eyebrow, :scope [data-category]:not([data-category="${CSS.escape(category)}"])`,
+        );
+
+        for (const element of unused) {
+          element.remove();
+        }
+
+        books
+          .querySelector(':scope nav [aria-current="page"]')
+          ?.setAttribute('aria-current', 'false');
+        current.setAttribute('aria-current', 'page');
+      }
+    }
+
+    customElements.define('book-filter', BookFilter);
+  </script>
 
   <CategoryFilter allHref={SECTIONS.books.href} categories={categories} />
 
