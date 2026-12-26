@@ -158,7 +158,7 @@ export default defineConfig(
       'import-x/extensions': [
         'error',
         'never',
-        { astro: 'always', svg: 'always' },
+        { astro: 'always', json: 'always', svg: 'always' },
       ],
       'import-x/first': 'error',
       'import-x/newline-after-import': 'error',
