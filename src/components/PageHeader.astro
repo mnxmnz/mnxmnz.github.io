@@ -1,0 +1,37 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import PageTitle from './PageTitle.astro';
+
+import type { PageLink } from '@/types';
+
+type Props = {
+  parent: PageLink;
+  title: string;
+};
+
+const { parent, title } = Astro.props;
+---
+
+<header>
+  <Eyebrow>
+    <a href={parent.href}>{parent.title}</a>
+  </Eyebrow>
+
+  <PageTitle>{title}</PageTitle>
+  <slot />
+</header>
+
+<style>
+  header {
+    margin-bottom: var(--space-40);
+  }
+
+  a {
+    color: var(--color-accent-default);
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3rem;
+    }
+  }
+</style>

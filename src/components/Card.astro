@@ -1,0 +1,83 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'li'>, 'class' | 'title'> & {
+  href: string;
+  title: string;
+};
+
+const { href, title, ...attributes } = Astro.props;
+---
+
+<li class="card" {...attributes}>
+  <slot name="media" />
+
+  <div class="content">
+    <slot name="eyebrow" />
+
+    <h2>
+      <a href={href}>{title}</a>
+    </h2>
+
+    <slot />
+  </div>
+</li>
+
+<style>
+  a {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:active {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        outline: 2px solid var(--color-accent-default);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  h2 {
+    margin-bottom: var(--space-8);
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    line-height: var(--line-height-tight);
+  }
+
+  .content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-20);
+    margin-bottom: var(--space-32);
+    padding-bottom: var(--space-32);
+    border-bottom: 0.1rem solid var(--color-border-subtle);
+
+    &:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    &:has(a:active) {
+      opacity: 0.6;
+    }
+
+    &:hover a {
+      color: var(--color-accent-default);
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import Moon from 'lucide-static/icons/moon.svg';
+import Sun from 'lucide-static/icons/sun.svg';
+---
+
+<theme-toggle>
+  <button aria-label="다크 모드 전환" type="button">
+    <Moon aria-hidden="true" class="moon" />
+    <Sun aria-hidden="true" class="sun" />
+  </button>
+</theme-toggle>
+
+<script src="./ThemeToggle.ts"></script>
+
+<style>
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch-target);
+    padding: 0 var(--item-padding);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-md);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+  }
+
+  button :global(.sun),
+  :global([data-theme='dark']) button :global(.moon) {
+    display: none;
+  }
+
+  :global([data-theme='dark']) button :global(.sun) {
+    display: inline;
+  }
+</style>

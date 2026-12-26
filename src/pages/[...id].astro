@@ -1,0 +1,64 @@
+---
+import SectionHeading from '@/components/SectionHeading.astro';
+import { SECTIONS } from '@/constants/site';
+import PostList from '@/domains/post/PostList.astro';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import type { Post } from '@/queries/posts';
+import { getPosts, getRelatedPosts, toPostLink } from '@/queries/posts';
+import { renderEntry } from '@/queries/renderEntry';
+import type { PageLink } from '@/types';
+import { getPostCategoryPath } from '@/utils/category';
+
+type Props = {
+  post: Post;
+  previous: PageLink | undefined;
+  next: PageLink | undefined;
+};
+
+type Path = { params: { id: string }; props: Props };
+
+export async function getStaticPaths(): Promise<Path[]> {
+  const newestFirst = await getPosts();
+  const links = newestFirst.map(post => toPostLink(post));
+
+  return newestFirst.map((post, index) => ({
+    params: { id: post.id },
+    props: { next: links[index - 1], post, previous: links[index + 1] },
+  }));
+}
+
+const { post, previous, next } = Astro.props;
+const { title, date, category, summary, thumbnail } = post.data;
+
+const { Content, headings, readingTime } = await renderEntry(post);
+const related = await getRelatedPosts(toPostLink(post).href, category);
+const categoryPath = getPostCategoryPath(category);
+---
+
+<ArticleLayout
+  date={date}
+  description={summary}
+  headings={headings}
+  image={thumbnail}
+  next={next}
+  parent={{ href: categoryPath, title: category }}
+  previous={previous}
+  readingTime={readingTime}
+  section={SECTIONS.posts}
+  title={title}
+>
+  <Content />
+
+  <section slot="after">
+    <SectionHeading>
+      <h2>
+        {related.isSameCategory && (
+          <a href={categoryPath}>{category} 카테고리의 다른 글</a>
+        )}
+        {!related.isSameCategory && '최신 글'}
+      </h2>
+    </SectionHeading>
+
+    <PostList posts={related.posts} />
+  </section>
+</ArticleLayout>

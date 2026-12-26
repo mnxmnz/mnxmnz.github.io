@@ -1,0 +1,133 @@
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  vertical-align: baseline;
+}
+
+html {
+  font-size: 62.5%;
+
+  /* 짧은 화면에서도 스크롤바 자리를 남겨야 화면이 옆으로 밀리지 않는다. */
+  overflow: hidden scroll;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-surface-default);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-base);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background-color: transparent;
+  color: inherit;
+}
+
+a,
+button {
+  transition: color var(--transition);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-default);
+  outline-offset: 2px;
+}
+
+:is(a, button, summary):active {
+  opacity: 0.6;
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+svg {
+  width: auto;
+  height: 1em;
+}
+
+details {
+  interpolate-size: allow-keywords;
+
+  &::details-content {
+    height: 0;
+    overflow-y: clip;
+    opacity: 0;
+  }
+
+  &[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: padding-bottom var(--collapse-transition);
+
+    &::details-content {
+      transition:
+        height var(--collapse-transition),
+        opacity var(--collapse-transition),
+        content-visibility var(--collapse-transition) allow-discrete;
+    }
+  }
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-clip: padding-box;
+  background-color: var(--color-text-secondary);
+}
+
+::-webkit-scrollbar-track {
+  border-radius: 10px;
+  background-color: var(--color-surface-subtle);
+}
+
+::selection {
+  background-color: var(--color-accent-default);
+  color: var(--color-text-on-accent);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--layout-content) + var(--space-40));
+  margin: 0 auto;
+  padding: 0 var(--space-20);
+}

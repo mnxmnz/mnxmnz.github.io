@@ -1,0 +1,54 @@
+---
+import { CAREERS } from './careers';
+
+import SectionHeading from '@/components/SectionHeading.astro';
+---
+
+<section>
+  <SectionHeading>
+    <h2>Work</h2>
+  </SectionHeading>
+
+  <ul>
+    {CAREERS.map(({ company, role, startDate, endDate }) => (
+      <li class="career">
+        <div>
+          <h3>{company}</h3>
+          <p class="detail">{role}</p>
+        </div>
+
+        <p class="detail period">
+          {startDate} ~ {endDate}
+        </p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .career {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-20);
+    margin-bottom: var(--space-24);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  h3 {
+    font-weight: 500;
+  }
+
+  .detail {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+  }
+
+  .period {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>

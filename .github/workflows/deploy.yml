@@ -1,49 +1,39 @@
-name: Deploy Gatsby Blog with GitHub Actions
+name: Deploy to GitHub Pages
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    concurrency:
-      group: ${{ github.workflow }}-${{ github.ref }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Install, build, and upload
+        uses: withastro/action@v6
         with:
-          node-version: '22.x'
-          cache: yarn
-          cache-dependency-path: yarn.lock
+          node-version: 26
 
-      - name: Install Dependencies
-        run: yarn install --frozen-lockfile --production=false
-
-      - name: Cache Gatsby build
-        uses: actions/cache@v4
-        with:
-          path: |
-            .cache
-            public
-          key: ${{ runner.OS }}-gatsby-node22-${{ hashFiles('yarn.lock') }}-${{ github.sha }}
-          restore-keys: |
-            ${{ runner.OS }}-gatsby-node22-${{ hashFiles('yarn.lock') }}-
-
-      - name: Run Build
-        run: yarn build --prefix-paths
-        env:
-          NODE_ENV: production
-
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: ./public
+        id: deployment
+        uses: actions/deploy-pages@v5

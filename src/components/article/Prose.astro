@@ -1,0 +1,226 @@
+---
+import CodeBlock from './CodeBlock.astro';
+---
+
+<div class="prose">
+  <slot />
+</div>
+
+<CodeBlock />
+
+<style is:global>
+  .prose {
+    margin-bottom: var(--space-64);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    text-size-adjust: 100%;
+
+    h2,
+    h3,
+    h4 {
+      margin-bottom: var(--space-20);
+      font-weight: 600;
+      line-height: var(--line-height-tight);
+      scroll-margin-top: 10rem;
+    }
+
+    h2 {
+      margin-top: var(--space-64);
+      font-size: var(--font-size-h2);
+    }
+
+    h3 {
+      margin-top: var(--space-48);
+      font-size: var(--font-size-h3);
+    }
+
+    h4 {
+      margin-top: var(--space-40);
+      font-size: var(--font-size-body);
+    }
+
+    h2 + h3,
+    h3 + h4 {
+      margin-top: 0;
+    }
+
+    p,
+    ul,
+    ol {
+      margin-bottom: var(--space-24);
+    }
+
+    :is(table, details, aside, blockquote, code-block, p:has(> img)) {
+      margin-top: var(--space-24);
+      margin-bottom: var(--space-24);
+    }
+
+    :is(table, details, aside, blockquote, code-block, p:has(> img))
+      + :is(table, details, aside, blockquote, code-block, p:has(> img)) {
+      margin-top: var(--space-32);
+    }
+
+    && > :first-child {
+      margin-top: 0;
+    }
+
+    && > :last-child {
+      margin-bottom: 0;
+    }
+
+    && > h2:first-child {
+      margin-top: var(--space-16);
+    }
+
+    ul,
+    ol {
+      padding-left: var(--space-24);
+    }
+
+    ul {
+      list-style-type: disc;
+    }
+
+    ol {
+      list-style-type: decimal;
+    }
+
+    li,
+    li p,
+    li ul,
+    li ol {
+      margin-bottom: var(--space-4);
+    }
+
+    ul ul {
+      list-style-type: circle;
+    }
+
+    ul ul ul {
+      list-style-type: square;
+    }
+
+    blockquote {
+      padding: var(--space-12) var(--space-20);
+      border-left: 0.4rem solid var(--color-accent-default);
+      background: var(--color-surface-subtle);
+
+      p {
+        margin-bottom: var(--space-8);
+      }
+    }
+
+    details,
+    aside {
+      padding: var(--space-16) var(--space-20);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-accent);
+    }
+
+    details {
+      padding-top: 0;
+      padding-bottom: 0;
+
+      &[open] {
+        padding-bottom: var(--space-16);
+      }
+
+      &[open] summary::after {
+        transform: rotate(180deg);
+      }
+
+      blockquote {
+        background: none;
+      }
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-8);
+      padding: var(--space-12) 0;
+      font-weight: 600;
+
+      &::after {
+        content: '';
+        flex: none;
+        width: 1em;
+        height: 1em;
+        background: var(--color-text-secondary);
+        mask: url('lucide-static/icons/chevron-down.svg') center / contain
+          no-repeat;
+        transition: transform var(--collapse-transition);
+      }
+    }
+
+    :is(blockquote, details, aside, li) > :first-child {
+      margin-top: 0;
+    }
+
+    :is(blockquote, details, aside, li) > :last-child {
+      margin-bottom: 0;
+    }
+
+    hr {
+      margin: var(--space-40) 0;
+      border-top: 0.1rem solid var(--color-border-subtle);
+    }
+
+    a {
+      color: var(--color-accent-default);
+      text-decoration: underline;
+      text-decoration-thickness: 0.1rem;
+      text-underline-offset: 0.3rem;
+
+      &:hover {
+        text-decoration-thickness: 0.2rem;
+      }
+    }
+
+    strong {
+      font-weight: 600;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: var(--radius-md);
+    }
+
+    p:has(> img) + p > em:only-child {
+      display: block;
+      margin-top: calc(-1 * var(--space-16));
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--font-size-md);
+    }
+
+    th,
+    td {
+      padding: var(--space-8) var(--space-12);
+      border: 0.1rem solid var(--color-border-default);
+    }
+
+    th {
+      background: var(--color-surface-subtle);
+      font-weight: 600;
+    }
+
+    code {
+      padding: var(--space-4);
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-subtle);
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-sm);
+    }
+  }
+</style>

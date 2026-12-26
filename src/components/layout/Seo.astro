@@ -1,0 +1,65 @@
+---
+import siteCover from '@/assets/covers/site.png';
+import { AUTHOR, SITE } from '@/constants/site';
+import type { SeoProps } from '@/types';
+import { toAbsoluteUrl } from '@/utils/url';
+
+type Props = SeoProps;
+
+const documentTitle = [Astro.props.title, SITE.title]
+  .filter(Boolean)
+  .join(' - ');
+
+const {
+  shareTitle = documentTitle,
+  description = SITE.description,
+  image = siteCover,
+  article,
+  schemas = [],
+} = Astro.props;
+
+const url = toAbsoluteUrl(Astro.url.pathname);
+const imageUrl = toAbsoluteUrl(image.src);
+
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': schemas,
+}).replaceAll('<', String.raw`\u003c`);
+---
+
+<title>{documentTitle}</title>
+<meta content={description} name="description" />
+<meta content={AUTHOR.name} name="author" />
+
+<link href={url} rel="canonical" />
+
+<meta content={SITE.title} property="og:site_name" />
+<meta content="ko_KR" property="og:locale" />
+<meta content={url} property="og:url" />
+<meta content={shareTitle} property="og:title" />
+<meta content={description} property="og:description" />
+<meta content={imageUrl} property="og:image" />
+
+{!article && <meta content="website" property="og:type" />}
+{article && (
+  <>
+    <meta content="article" property="og:type" />
+    {article.date && (
+      <meta
+        content={article.date.toISOString()}
+        property="article:published_time"
+      />
+    )}
+    <meta content={AUTHOR.name} property="article:author" />
+    <meta content={article.section} property="article:section" />
+  </>
+)}
+
+<meta content="summary_large_image" name="twitter:card" />
+<meta content={shareTitle} name="twitter:title" />
+<meta content={description} name="twitter:description" />
+<meta content={imageUrl} name="twitter:image" />
+
+{schemas.length > 0 && (
+  <script is:inline set:html={structuredData} type="application/ld+json" />
+)}

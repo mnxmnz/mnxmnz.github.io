@@ -1,0 +1,18 @@
+---
+import profilePhoto from '@/assets/images/profile.png';
+import { SECTIONS } from '@/constants/site';
+import CareerList from '@/domains/about/CareerList.astro';
+import Introduction from '@/domains/about/Introduction.astro';
+import Profile from '@/domains/about/Profile.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  description="안녕하세요 개발자 김민지입니다."
+  section={SECTIONS.about}
+  title={SECTIONS.about.title}
+>
+  <Profile photo={profilePhoto} />
+  <Introduction />
+  <CareerList />
+</BaseLayout>
