@@ -51,7 +51,6 @@ export const StContent = styled.div`
     margin-bottom: ${props => props.theme.space[24]};
   }
 
-  /* 글자는 줄 높이만큼 여백이 더 보이므로, 상자끼리는 더 띄워 눈에 보이는 간격을 맞춘다. */
   & ${BOX} + ${BOX} {
     margin-top: ${props => props.theme.space[32]};
   }
@@ -64,7 +63,6 @@ export const StContent = styled.div`
     margin-bottom: 0;
   }
 
-  /* 글 제목 바로 아래에서는 다른 h2보다 덜 띄운다. */
   && > h2:first-child {
     margin-top: ${props => props.theme.space[16]};
   }
@@ -137,7 +135,6 @@ export const StContent = styled.div`
         display: none;
       }
 
-      /* 모바일 목차의 화살표(FiChevronDown)와 같은 모양이다. */
       ::after {
         content: '';
         flex: none;
@@ -267,7 +264,6 @@ export const StContent = styled.div`
         background: none;
       }
 
-      /* 투명한 테두리만큼 안쪽으로 들어와 막대 양 끝이 코드와 나란해진다. */
       ::-webkit-scrollbar-thumb {
         border-width: ${props => props.theme.space[4]};
         background-color: ${props => props.theme.colors.border.default};
@@ -277,7 +273,6 @@ export const StContent = styled.div`
         background-color: ${props => props.theme.colors.text.secondary};
       }
 
-      /* Firefox는 위 선택자를 지원하지 않는다. */
       @supports not selector(::-webkit-scrollbar) {
         scrollbar-width: thin;
         scrollbar-color: ${props => props.theme.colors.border.default}

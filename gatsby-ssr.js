@@ -45,7 +45,7 @@ export const onRenderBody = ({
       rel="apple-touch-icon"
       href="/apple-touch-icon.png"
     />,
-    // 헤더와 이어져 보이도록 surface.default와 같은 색을 쓴다.
+    // GlobalStyle의 --color-surface-default와 같은 값이어야 한다.
     <meta
       key="theme-color-light"
       name="theme-color"

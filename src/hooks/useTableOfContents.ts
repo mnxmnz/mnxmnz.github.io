@@ -90,7 +90,6 @@ function useTableOfContents(contentRef: RefObject<HTMLElement>) {
     const update = () => {
       const { scrollY } = window;
 
-      // 본문 끝이 화면 가운데까지 올라오면 다 읽은 것으로 본다.
       setIsHidden(scrollY + window.innerHeight / 2 >= contentEnd);
 
       if (lockRef.current) {
@@ -121,7 +120,6 @@ function useTableOfContents(contentRef: RefObject<HTMLElement>) {
     window.addEventListener('resize', remeasure);
     document.addEventListener('toggle', remeasure, { capture: true });
 
-    // 관찰을 시작하면 한 번 바로 불려서 처음 상태도 여기서 정해진다.
     const observer = new ResizeObserver(remeasure);
 
     if (container) {

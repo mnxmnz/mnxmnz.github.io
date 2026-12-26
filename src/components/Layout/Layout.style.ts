@@ -8,7 +8,6 @@ export const LayoutWrap = styled.div`
   flex-direction: column;
 `;
 
-// 헤더, 본문, 푸터가 같은 선에서 시작하도록 함께 쓴다.
 export const Container = styled.div`
   width: 100%;
   max-width: calc(
