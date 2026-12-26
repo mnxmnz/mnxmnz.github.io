@@ -36,7 +36,8 @@ const topDepth = Math.min(...headings.map(({ depth }) => depth));
       color var(--transition),
       border-color var(--transition);
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: var(--color-text-primary);
     }
 

@@ -23,6 +23,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: page => !page.endsWith('/privacy/'),
       serialize(item) {
         const { pathname } = new URL(item.url);
 

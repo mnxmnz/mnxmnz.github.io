@@ -4,6 +4,8 @@ import Copy from 'lucide-static/icons/copy.svg';
 import Cross from 'lucide-static/icons/x.svg';
 ---
 
+<output id="copy-status"></output>
+
 <template id="copy-button">
   <button aria-label="코드 복사" data-status="idle" type="button">
     <Copy aria-hidden="true" data-icon="idle" />
@@ -13,6 +15,16 @@ import Cross from 'lucide-static/icons/x.svg';
 </template>
 
 <script src="./CodeBlock.ts"></script>
+
+<style>
+  output {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+</style>
 
 <style is:global>
   code-block {
@@ -56,7 +68,8 @@ import Cross from 'lucide-static/icons/x.svg';
         background-color: var(--color-border-default);
       }
 
-      &::-webkit-scrollbar-thumb:hover {
+      &::-webkit-scrollbar-thumb:hover,
+      &:focus-visible::-webkit-scrollbar-thumb {
         background-color: var(--color-text-secondary);
       }
 
@@ -87,7 +100,8 @@ import Cross from 'lucide-static/icons/x.svg';
       font-size: var(--font-size-md);
       cursor: pointer;
 
-      &:hover {
+      &:hover,
+      &:focus-visible {
         color: var(--color-text-primary);
       }
 

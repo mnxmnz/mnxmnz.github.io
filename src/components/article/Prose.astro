@@ -21,7 +21,6 @@ import CodeBlock from './CodeBlock.astro';
       margin-bottom: var(--space-20);
       font-weight: 600;
       line-height: var(--line-height-tight);
-      scroll-margin-top: 10rem;
     }
 
     h2 {
@@ -173,7 +172,8 @@ import CodeBlock from './CodeBlock.astro';
       text-decoration-thickness: 0.1rem;
       text-underline-offset: 0.3rem;
 
-      &:hover {
+      &:hover,
+      &:focus-visible {
         text-decoration-thickness: 0.2rem;
       }
     }

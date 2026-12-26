@@ -7,6 +7,7 @@ export default {
       rules: { 'function-disallowed-list': [] },
     },
   ],
+  plugins: ['@double-great/stylelint-a11y'],
   rules: {
     'custom-property-empty-line-before': [
       'always',
@@ -18,6 +19,9 @@ export default {
     'function-disallowed-list': ['/^(rgb|hsl|hwb|lab|lch|oklab|oklch)a?$/'],
 
     'declaration-no-important': true,
+    'declaration-property-value-disallowed-list': {
+      '/^(animation|transition)/': [String.raw`/\d+m?s\b/`],
+    },
     'font-weight-notation': 'numeric',
     'max-nesting-depth': 3,
     'no-unknown-animations': true,
@@ -28,5 +32,13 @@ export default {
       { ignorePseudoClasses: ['global'] },
     ],
     'selector-type-no-unknown': [true, { ignore: ['custom-elements'] }],
+
+    'a11y/font-size-is-readable': true,
+    'a11y/no-obsolete-attribute': true,
+    'a11y/no-obsolete-element': true,
+    'a11y/no-outline-none': true,
+    'a11y/no-spread-text': true,
+    'a11y/no-text-align-justify': true,
+    'a11y/selector-pseudo-class-focus': true,
   },
 };

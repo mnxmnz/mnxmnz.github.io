@@ -34,15 +34,6 @@ const { href, title, ...attributes } = Astro.props;
     &:active {
       opacity: 1;
     }
-
-    &:focus-visible {
-      outline: none;
-
-      &::after {
-        outline: 2px solid var(--color-accent-default);
-        outline-offset: 2px;
-      }
-    }
   }
 
   h2 {
@@ -76,7 +67,8 @@ const { href, title, ...attributes } = Astro.props;
       opacity: 0.6;
     }
 
-    &:hover a {
+    &:hover a,
+    a:focus-visible {
       color: var(--color-accent-default);
     }
   }
