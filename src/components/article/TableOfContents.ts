@@ -3,10 +3,13 @@ const CLICK_LOCK_MS = 700;
 const LIST_PADDING = 24;
 const BOTTOM_TOLERANCE = 4;
 
-function moveToHeading(heading: Element): void {
+function moveToHeading(heading: HTMLElement): void {
   const { matches: prefersReducedMotion } = matchMedia(
     '(prefers-reduced-motion: reduce)',
   );
+
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
 
   if (prefersReducedMotion) {
     heading.scrollIntoView();
@@ -98,7 +101,12 @@ class TableOfContents extends HTMLElement {
   }
 
   #scrollToHeading(event: MouseEvent): void {
-    if (!(event.target instanceof Element)) {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      !(event.target instanceof Element)
+    ) {
       return;
     }
 
