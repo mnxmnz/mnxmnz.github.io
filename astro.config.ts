@@ -27,6 +27,7 @@ export default defineConfig({
     shikiConfig: { theme: shikiTheme, transformers: [codeBlock] },
   },
   prefetch: { defaultStrategy: 'viewport', prefetchAll: true },
+  prerenderConflictBehavior: 'error',
   site: 'https://mnxmnz.github.io',
   trailingSlash: 'always',
   vite: {
