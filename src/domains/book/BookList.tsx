@@ -6,6 +6,7 @@ import { BookItem } from './BookList.style';
 import { Eyebrow, Meta } from '@/components/Meta/Meta.style';
 import { CardTitle } from '@/components/PostList/PostItem.style';
 import type { BookProps } from '@/typings/typings';
+import { getPlaceholderStyle } from '@/utils/getPlaceholderStyle';
 
 type BookListProps = {
   books: BookProps[];
@@ -18,7 +19,11 @@ function BookList({ books, counts, showCategory }: Readonly<BookListProps>) {
     <div>
       {books.map(({ fields, frontmatter: { title, category, cover } }) => (
         <BookItem key={fields.slug} to={fields.slug}>
-          <GatsbyImage image={cover.childImageSharp.gatsbyImageData} alt="" />
+          <GatsbyImage
+            image={cover.childImageSharp.gatsbyImageData}
+            alt=""
+            style={getPlaceholderStyle(cover.childImageSharp.gatsbyImageData)}
+          />
           <div>
             {showCategory && <Eyebrow>{category}</Eyebrow>}
             <CardTitle>{title}</CardTitle>
