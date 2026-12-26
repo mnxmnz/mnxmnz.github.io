@@ -60,7 +60,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       color var(--transition),
       border-color var(--transition);
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       border-color: var(--color-accent-default);
       color: var(--color-accent-default);
     }
@@ -72,7 +73,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     text-decoration: underline;
     text-underline-offset: 0.3rem;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: var(--color-text-primary);
     }
   }

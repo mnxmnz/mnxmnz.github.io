@@ -21,7 +21,8 @@ const { chapters } = Astro.props;
     border-bottom: 0.1rem solid var(--color-border-subtle);
     font-weight: 500;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: var(--color-accent-default);
     }
   }

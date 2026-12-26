@@ -58,7 +58,8 @@ const { previous, next } = Astro.props;
       padding: var(--space-20) var(--space-16);
     }
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: var(--color-accent-default);
     }
   }

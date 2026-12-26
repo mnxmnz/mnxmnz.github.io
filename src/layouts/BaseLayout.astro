@@ -2,7 +2,6 @@
 import BaseHead from '@/components/layout/BaseHead.astro';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
-import Hotjar from '@/components/layout/Hotjar.astro';
 import prepareFont from '@/components/layout/prepareFont?url&no-inline';
 import Seo from '@/components/layout/Seo.astro';
 import type { PageLink, SeoProps } from '@/types';
@@ -17,7 +16,6 @@ const { section, ...seo } = Astro.props;
   <head>
     <BaseHead />
     <Seo {...seo} />
-    {import.meta.env.PROD && <Hotjar />}
   </head>
 
   <body>
@@ -31,6 +29,7 @@ const { section, ...seo } = Astro.props;
 
     <Footer />
     <script src="../components/layout/imageReveal.ts"></script>
+    <script src="../components/layout/analytics.ts"></script>
   </body>
 </html>
 
