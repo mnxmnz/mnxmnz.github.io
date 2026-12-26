@@ -85,31 +85,6 @@ getKey({}, document.title); // OK
 getKey({}, 12); // ERROR: 'number' 형식의 인수는 'string' 형식의 매개 변수에 할당할 수 없음
 ```
 
-```ts
-interface Point {
-  x: number;
-  y: number;
-}
-
-type PointKeys = keyof Point; // "x" | "y"
-
-function sortBy<K extends keyof T, T>(vals: T[], key: K): T[] {
-  vals.sort((a, b) => (a[key] === b[key] ? 0 : a[key] < b[key] ? -1 : +1));
-  return vals;
-}
-
-const pts: Point[] = [
-  { x: 1, y: 1 },
-  { x: 2, y: 0 },
-];
-
-sortBy(pts, 'x'); // OK, "x" | "y" 상속
-sortBy(pts, 'y'); // OK, "x" | "y" 상속
-sortBy(pts, Math.random() < 0.5 ? 'x' : 'y'); // OK
-sortBy(pts, 'z');
-// ERROR: '"z"' 형식의 인수는 'keyof Point' 형식의 매개 변수에 할당할 수 없음
-```
-
 타입이 집합이라는 관점은 배열과 튜플의 관계를 명확하게 만든다.
 
 ```ts
@@ -123,50 +98,6 @@ const tuple: [number, number] = list;
 타입이 값의 집합이라는 건, 동일한 값의 집합을 가지는 두 타입은 같다는 의미가 된다. 두 타입이 의미적으로 다르고 우연히 같은 범위를 가진다고 하더라도, 같은 타입을 두 번 정의할 이유는 없다.
 
 - 관련 자료: [타입스크립트의 Omit은 어떻게 동작할까? Exclude, Pick 부터 알아보기](https://yceffort.kr/2022/03/typescript-omit-exclude-pick)
-
-<aside>
-
-원시 타입과 객체의 차이
-
-원시 타입은 일반적으로 알고 있는 교집합, 합집합과 같다.
-그런데 객체에서는 `key` , `value` 가 무한대라서 다르다.
-
-```ts
-// 인터섹션(intersection, 교집합)
-// 추가적인 속성을 가지는 값도
-type A = {
-  a: number;
-};
-
-type B = {
-  b: number;
-};
-
-type AandB = A & B;
-type AorB = A | B;
-
-const aAndB: AandB = { a: 1, b: 2 };
-const aOrB: AorB = { a: 1 };
-const aOrB2: AorB = { b: 2 };
-const aOrB3: AorB = { a: 1, b: 2 };
-
-// aAndB는 A와 B의 부분집합
-// A 타입에 aAndB 할당
-const a: A = aAndB; // No error
-
-// B 타입에 aAndB 할당
-const b: B = aAndB; // No error
-
-// A와 B는 AorB의 부분집합
-const aOrB4: AorB = a;
-const aOrB5: AorB = b;
-```
-
-- 추가 자료1: [[번역] 집합론으로 이해하는 타입스크립트](https://itchallenger.tistory.com/874)
-- 추가 자료2: [[번역] TypeScript 및 집합 이론](https://velog.io/@yeeed711/번역-TypeScript-및-집합-이론)
-- (+) 내가 이해한 내용이 맞는지 코드로 증명하기 위해 노력하기
-
-</aside>
 
 ## 요약
 

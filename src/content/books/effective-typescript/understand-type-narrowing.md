@@ -128,28 +128,6 @@ function getElementContent(el: HTMLElement) {
 - ‘사용자 정의 타입 가드’라고 한다.
 - 반환 타입의 `el is HTMLInputElement` 는 함수의 반환이 true 인 경우 타입 체커에게 매개변수의 타입을 좁힐 수 있다고 알려준다.
 
-특정 함수는 타입 가드를 사용하여 배열과 객체의 타입 좁히기를 할 수 있다.
-
-```ts
-const jackson5 = ['Jackie', 'Tito', 'Jermaine', 'Marlon', 'Michael'];
-const members = ['Janet', 'Michael'].map(who => jackson5.find(n => n === who)); // 타입: (string | undefined)[]
-```
-
-```ts
-const jackson5 = ['Jackie', 'Tito', 'Jermaine', 'Marlon', 'Michael'];
-const members = ['Janet', 'Michael'].map(who => jackson5.find(n => n === who)).filter(who => who !== undefined); // 타입: (string | undefined)[]
-```
-
-```ts
-const jackson5 = ['Jackie', 'Tito', 'Jermaine', 'Marlon', 'Michael'];
-
-function isDefined<T>(x: T | undefined): x is T {
-  return x !== undefined;
-}
-
-const members = ['Janet', 'Michael'].map(who => jackson5.find(n => n === who)).filter(isDefined); // 타입: string[]
-```
-
 ## 요약
 
 - 분기문 외에도 여러 종류의 제어 흐름을 살펴보며 타입스크립트가 타입을 좁히는 과정을 이해해야 한다.

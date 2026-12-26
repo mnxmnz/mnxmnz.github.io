@@ -131,53 +131,7 @@ dates[0].setFullYear(2037);
 // OK
 ```
 
-Readonly 제너릭에도 해당된다.
-
-```ts
-interface Outer {
-  inner: {
-    x: number;
-  };
-}
-
-const o: Readonly<Outer> = { inner: { x: 0 } };
-
-o.inner = { x: 1 };
-// ERROR: 읽기 전용 속성이므로 'inner'에 할당할 수 없습니다.
-
-o.inner.x = 1;
-// OK
-```
-
-타입 별칭을 생성한 후 확인하면 다음과 같다.
-
-```ts
-type T = Readonly<Outer>;
-// Type T = {
-//   readonly inner: {
-//     x: number;
-//   };
-// }
-```
-
 깊은 readonly 타입이 기본으로 지원되지 않지만 제너릭을 만들면 깊은 readonly 타입을 사용할 수 있다. ts-essentials 에 있는 DeepReadonly 제너릭과 같은 라이브러리를 사용하는 것이 좋다.
-
-인덱스 시그니처에도 readonly 를 사용할 수 있다.
-
-```ts
-let obj: { readonly [k: string]: number } = {};
-// Or Readonly<{[k: string]: number}
-
-obj.hi = 45;
-// ERROR: '{ readonly [k: string]: number; }' 형식의 인덱스 시그니처는 읽기만 허용됩니다.
-
-obj = { ...obj, hi: 12 };
-// OK
-obj = { ...obj, bye: 34 };
-// OK
-```
-
-- 인덱스 시그니처에 readonly 를 사용하면 객체의 속성이 변경되는 것을 방지할 수 있다.
 
 ## 요약
 
