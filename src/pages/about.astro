@@ -2,19 +2,19 @@
 import profilePhoto from '@/assets/images/profile.png';
 import { SECTIONS } from '@/constants/site';
 import CareerList from '@/domains/about/CareerList.astro';
-import Introduction from '@/domains/about/Introduction.astro';
+import OpenSourceList from '@/domains/about/OpenSourceList.astro';
 import Profile from '@/domains/about/Profile.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { createProfileSchema } from '@/utils/structuredData';
 ---
 
 <BaseLayout
-  description="개발자 김민지입니다. 사용자 경험과 팀의 개발 경험을 개선하는 일에 관심이 많습니다."
+  description="개발자 김민지입니다. 사용자와 동료가 겪는 불편함을 찾아 개선합니다."
   schemas={[createProfileSchema(profilePhoto.src)]}
   section={SECTIONS.about}
   title={SECTIONS.about.title}
 >
   <Profile photo={profilePhoto} />
-  <Introduction />
   <CareerList />
+  <OpenSourceList />
 </BaseLayout>

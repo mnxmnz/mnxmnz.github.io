@@ -1,20 +1,8 @@
 ---
-import SectionHeading from '@/components/SectionHeading.astro';
+import ExperienceItem from './ExperienceItem.astro';
+import ExternalLink from './ExternalLink.astro';
 
-const careers = [
-  {
-    company: '비바리퍼블리카',
-    endDate: '현재',
-    role: 'Frontend Developer',
-    startDate: '2025.09',
-  },
-  {
-    company: '데이원컴퍼니',
-    endDate: '2025.08',
-    role: 'Frontend Developer',
-    startDate: '2023.11',
-  },
-];
+import SectionHeading from '@/components/SectionHeading.astro';
 ---
 
 <section>
@@ -23,45 +11,39 @@ const careers = [
   </SectionHeading>
 
   <ul>
-    {careers.map(({ company, role, startDate, endDate }) => (
-      <li class="career">
-        <div>
-          <h3>{company}</h3>
-          <p class="detail">{role}</p>
-        </div>
-
-        <p class="detail period">
-          {startDate} ~ {endDate}
-        </p>
-      </li>
-    ))}
+    <ExperienceItem
+      endDate="현재"
+      href="https://toss.im"
+      name="비바리퍼블리카"
+      position="Frontend Developer"
+      startDate="2025.09"
+    >
+      <p>
+        토스 앱 안에서 외부 서비스를 제공하는 미니앱 플랫폼&nbsp;
+        <ExternalLink href="https://toss.im/apps-in-toss" label="앱인토스" />의
+        개발자 콘솔을 담당하고 있습니다. 로딩 성능과 배포 안정성을 높이고 오류
+        모니터링 환경을 정비했습니다. 미니앱용 SDK도 함께 개발하고 있습니다.
+      </p>
+    </ExperienceItem>
+    <ExperienceItem
+      endDate="2025.08"
+      href="https://day1company.co.kr"
+      name="데이원컴퍼니"
+      position="Frontend Developer"
+      startDate="2023.11"
+    >
+      <p>
+        직장인을 위한 실무 교육 서비스&nbsp;
+        <ExternalLink href="https://fastcampus.co.kr" label="패스트캠퍼스" />의
+        웹사이트와 어드민을 담당했습니다. AI 학습 서비스와 수강생 커뮤니티를
+        개발하고 강의 상세 페이지 제작을 자동화했습니다.
+      </p>
+    </ExperienceItem>
   </ul>
 </section>
 
 <style>
-  .career {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-20);
-    margin-bottom: var(--space-24);
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-  }
-
-  h3 {
-    font-weight: 500;
-  }
-
-  .detail {
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-sm);
-  }
-
-  .period {
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+  section {
+    margin-bottom: var(--space-64);
   }
 </style>

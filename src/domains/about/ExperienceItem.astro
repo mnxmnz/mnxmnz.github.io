@@ -1,0 +1,68 @@
+---
+import ExternalLink from './ExternalLink.astro';
+
+type Props = {
+  endDate: string;
+  href: string;
+  name: string;
+  position: string;
+  startDate: string;
+};
+
+const { endDate, href, name, position, startDate } = Astro.props;
+---
+
+<li>
+  <div class="summary">
+    <div>
+      <h3>
+        <ExternalLink href={href} label={name} />
+      </h3>
+      <p class="detail">{position}</p>
+    </div>
+
+    <p class="detail period">
+      {startDate} ~ {endDate}
+    </p>
+  </div>
+
+  <div class="description">
+    <slot />
+  </div>
+</li>
+
+<style>
+  li {
+    margin-bottom: var(--space-32);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-20);
+    margin-bottom: var(--space-8);
+  }
+
+  h3 {
+    font-weight: 500;
+  }
+
+  .detail {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+  }
+
+  .period {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .description {
+    line-height: var(--line-height-body);
+  }
+</style>
