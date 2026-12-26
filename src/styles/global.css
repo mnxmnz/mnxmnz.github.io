@@ -66,6 +66,7 @@ button {
 img {
   background-size: cover;
   background-position: center;
+  background-clip: padding-box;
   user-select: none;
   -webkit-user-drag: none;
 }
