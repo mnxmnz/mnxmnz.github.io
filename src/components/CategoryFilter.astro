@@ -1,5 +1,5 @@
 ---
-import StableLabel from './StableLabel.astro';
+import BoldWidthText from './BoldWidthText.astro';
 
 import type { PageLink } from '@/types';
 
@@ -18,7 +18,7 @@ const items = [{ href: allHref, title: 'All' }, ...categories];
   {items.map(({ href, title }) => (
     <a aria-current={title === current && 'page'} href={href}>
       <span>
-        <StableLabel text={title} />
+        <BoldWidthText text={title} />
       </span>
     </a>
   ))}
