@@ -5,7 +5,7 @@ order: 6
 
 자바스크립트(ES6)는 7개의 데이터 타입을 제공한다.
 
-![data-type](./images/data-type.png)
+![자바스크립트의 원시 타입과 객체 타입을 정리한 표](./images/data-type.png)
 
 ## 6.1 숫자 타입
 
@@ -48,7 +48,7 @@ console.log(1 * 'String'); // NaN
 
 템플릿 리터럴은 멀티라인 문자열, 표현식 삽입, 태그드 템플릿 등 편리한 문자열 처리 기능을 제공한다. 템플릿 리터럴은 런타임에 일반 문자열로 변환되어 처리된다.
 
-![line-feed-carriage-return](./images/line-feed-carriage-return.png)
+![라인 피드와 캐리지 리턴 설명](./images/line-feed-carriage-return.png)
 
 ### 6.3.1 멀티라인 문자열
 
@@ -82,7 +82,7 @@ console.log(foo); // false
 
 변수에 값이 없다는 것을 명시하고 싶을 때는 어떻게 하면 좋을까? 그런 경우에는 `undefined`를 할당하는 것이 아니라 `null`을 할당한다.
 
-![declaration-definition](./images/declaration-definition.png)
+![변수 선언과 정의의 차이 설명](./images/declaration-definition.png)
 
 ## 6.6 null 타입
 
@@ -127,17 +127,17 @@ console.log(obj[key]); // value
 
 자바스크립트 엔진은 데이터 타입, 즉 값의 종류에 따라 정해진 크기의 메모리 공간을 확보한다. 즉, 변수에 할당되는 값의 데이터 타입에 따라 확보해야 할 메모리 공간의 크기가 결정된다.
 
-![number-type-allocation](./images/number-type-allocation.png)
+![숫자 타입 값 100이 8바이트 메모리 공간에 저장된 모습](./images/number-type-allocation.png)
 
 자바스크립트는 숫자 타입의 값을 생성할 때 배정밀도 64비트 부동소수점 형식을 사용한다. 따라서 실제로 메모리에 저장되는 2진수 값은 위 그림과 다르다.
 
-![memory-size](./images/memory-size.png)
+![데이터 타입에 따라 확보되는 메모리 공간의 크기 설명](./images/memory-size.png)
 
 값을 참조하려면 한 번에 읽어 들여야 할 메모리 공간의 크기, 즉 메모리 셀의 개수(바이트 수)를 알아야 한다. `score` 변수의 경우, 저장되어 있는 값이 숫자 타입이므로 8바이트 단위로 읽어 들이지 않으면 값이 훼손된다.
 
 `score` 변수에는 숫자 타입의 값이 할당되어 있으므로 자바스크립트 엔진은 `score` 변수를 숫자 타입으로 인식한다. 숫자 타입은 8바이트 단위로 저장되므로 `score` 변수를 참조하면 8바이트 단위로 메모리 공간에 저장된 값을 읽어 들인다.
 
-![symbol-table](./images/symbol-table.png)
+![심벌 테이블 설명](./images/symbol-table.png)
 
 ### 6.9.2 데이터 타입에 의한 값의 해석
 

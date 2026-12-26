@@ -114,7 +114,7 @@ if (null) console.log('5');
 - null
 - 0, -0
 - NaN
-- ' '(빈 문자열)
+- ‘ ’(빈 문자열)
 
 Falsy 값 외의 모든 값은 모두 `true`로 평가되는 Truthy 값이다.
 
@@ -122,7 +122,7 @@ Falsy 값 외의 모든 값은 모두 `true`로 평가되는 Truthy 값이다.
 
 개발자의 의도에 따라 명시적으로 타입을 변경하는 방법은 다양하다. 표준 빌트인 생성자 함수(`String`, `Number`, `Boolean`)를 `new` 연산자 없이 호출하는 방법과 빌트인 메서드를 사용하는 방법, 그리고 앞에서 살펴본 암묵적 타입 변환을 이용하는 방법이 있다.
 
-![built-in](./images/built-in.png)
+![표준 빌트인 생성자 함수와 빌트인 메서드 설명](./images/built-in.png)
 
 ### 9.3.1 문자열 타입으로 변환
 
@@ -246,7 +246,7 @@ Boolean([]); // -> true
 
 논리곱(&&) 연산자와 논리합(||) 연산자는 **논리 연산의 결과를 결정하는 피연산자를 타입 변환하지 않고 그대로 반환한다. 이를 단축 평가라 한다. 단축 평가는 표현식을 평가하는 도중에 평가 결과가 확정된 경우 나머지 평가 과정을 생략하는 것을 말한다.**
 
-![short-circuit-evaluation](./images/short-circuit-evaluation.png)
+![논리 연산자의 단축 평가 표현식과 평가 결과를 정리한 표](./images/short-circuit-evaluation.png)
 
 ```js
 // 논리합(||) 연산자

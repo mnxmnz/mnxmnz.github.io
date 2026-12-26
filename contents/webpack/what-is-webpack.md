@@ -14,7 +14,7 @@ thumbnail: './images/what-is-webpack/thumbnail.jpeg'
 
 ### 1-1. 페이지 로딩 속도 저하
 
-![webpack-1](./images/what-is-webpack/webpack-1.jpeg)
+![페이지가 불러온 파일 목록을 보여 주는 개발자 도구 Network 패널](./images/what-is-webpack/webpack-1.jpeg)
 
 웹 사이트를 개발할 때 CSS, JS, IMG 등 수많은 리소스 파일이 생겨납니다. 위 사진은 GitHub 페이지를 로딩했을 때 다운로드 된 파일입니다. Type 을 보면 script, stylesheet, jpeg 등 다양한 파일이 있습니다. 완성된 웹사이트를 로딩했을 때 많은 파일이 다운로드 된다는 것을 알 수 있습니다. 많은 파일이 다운로드 되는 것의 단점은, 서버와의 접속이 많을수록 **웹 로딩은 느려진다는 것**입니다.
 
@@ -40,9 +40,9 @@ thumbnail: './images/what-is-webpack/thumbnail.jpeg'
 
 ### 1-4. Bundler의 장점
 
-![webpack-2](./images/what-is-webpack/webpack-2.jpeg)
+![의존 관계가 있는 모듈을 정적 파일로 묶는 웹팩](./images/what-is-webpack/webpack-2.jpeg)
 
-<em>사진 출처: <a href="https://webpack.js.org/" target="_blank" rel="noreferrer noopener" aria-label="webpack">webpack.js.org</a></em>
+_사진 출처: [webpack.js.org](https://webpack.js.org/)_
 
 이렇게 애플리케이션을 구성하는 몇십, 몇백 개의 자원들을 하나의 파일로 병합 및 압축해 주는 동작을 **모듈 번들링**이라고 합니다.
 
@@ -82,7 +82,7 @@ entry 속성에서 번들링하고 싶은 파일들을 선언합니다. 여기�
 
 그래서 JS 코드에서 import 구문을 사용해서 IMG 와 CSS 파일을 가져올 수 있는 것입니다. 모듈을 지원하지 않는 브라우저에서도 웹팩을 사용하면 모듈을 적용할 수 있습니다.
 
-![webpack-2](./images/what-is-webpack/webpack-2.jpeg)
+![여러 모듈을 정적 파일로 묶는 웹팩의 번들링 과정](./images/what-is-webpack/webpack-2.jpeg)
 
 위에서 본 사진을 기준으로 **왼쪽 위 .js 파일**을 **entry** 라고 합니다. entry 를 기준으로 모든 모듈을 찾은 후 하나의 코드로 만들어 줍니다. 따라서 오른쪽 그림을 보면 하나의 .js 파일이 생성된 것을 볼 수 있습니다. 이렇게 만들어진 **결과물**을 **output** 이라고 합니다.
 
@@ -235,9 +235,9 @@ function initApp() {
 initApp();
 ```
 
-![webpack-3](./images/what-is-webpack/webpack-3.jpeg)
+![index.js를 진입점으로 여러 뷰 파일을 불러오는 웹팩 빌드 구조](./images/what-is-webpack/webpack-3.jpeg)
 
-<em>사진 출처: <a href="https://joshua1988.github.io/webpack-guide/concepts/entry.html" target="_blank" rel="noreferrer noopener" aria-label="webpack-entry">joshua1988.github.io</a></em>
+_사진 출처: [joshua1988.github.io](https://joshua1988.github.io/webpack-guide/concepts/entry.html)_
 
 > 위와 같이 모듈 간의 의존 관계가 생기는 구조를 디펜던시 그래프(Dependency Graph)라고 합니다.
 
@@ -257,7 +257,7 @@ node_modules/.bin/webpack --mode development --entry ./src/app.js --output-path 
 
 명령어를 실행한 후 `dist` 폴더의 `main.js` 파일을 살펴보면 `src` 에서 작성한 두 개의 `js` 파일이 하나로 합쳐진 것을 볼 수 있습니다.
 
-![webpack-4](./images/what-is-webpack/webpack-4.jpeg)
+![웹팩이 생성한 번들 파일 main.js](./images/what-is-webpack/webpack-4.jpeg)
 
 `index.html` 파일을 수정해서 `dist/main.js` 파일을 사용하겠습니다. 웹팩을 사용하여 모듈을 지원하지 않는 브라우저에서도 사용할 수 있어서 `script` 에서 `module` 을 제외하고 작성했습니다.
 
@@ -520,7 +520,7 @@ css 적용 결과를 확인하기 위해 html 코드를 수정했습니다.
 npm run build
 ```
 
-![webpack-5](./images/what-is-webpack/webpack-5.jpeg)
+![style-loader로 배경색과 글자색을 적용한 페이지](./images/what-is-webpack/webpack-5.jpeg)
 
 ## 마치며
 

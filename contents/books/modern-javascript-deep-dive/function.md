@@ -23,15 +23,15 @@ order: 12
 
 함수 리터럴의 구성 요소는 다음과 같다.
 
-![function-literal](./images/function-literal.png)
+![함수 이름, 매개변수 목록, 함수 몸체로 이루어진 함수 리터럴의 구성 요소 표](./images/function-literal.png)
 
 함수는 객체지만 일반 객체와는 다르다. **일반 객체는 호출할 수 없지만 함수는 호출할 수 있다.** 그리고 일반 객체에는 없는 함수 객체만의 고유한 프로퍼티를 갖는다.
 
 ## 12.4 함수 정의
 
-![function-definition](./images/function-definition.png)
+![함수 선언문, 함수 표현식, Function 생성자 함수, 화살표 함수의 정의 방식 비교 표](./images/function-definition.png)
 
-![variable-declaration-function-definition](./images/variable-declaration-function-definition.png)
+![변수 선언과 함수 정의라는 용어의 차이 설명](./images/variable-declaration-function-definition.png)
 
 ### 12.4.1 함수 선언문
 
@@ -76,7 +76,7 @@ console.log(add(2, 5)); // 7
 
 **함수는 함수 이름으로 호출하는 것이 아니라 함수 객체를 가리키는 식별자로 호출한다.** 즉, 함수 선언문으로 생성한 함수를 호출한 것은 함수 이름 `add`가 아니라 자바스크립트 엔진이 암묵적으로 생성한 식별자 `add`인 것이다. 함수 이름과 변수 이름이 일치하므로 함수 이름으로 호출되는 듯하지만 사실은 식별자로 호출된 것이다.
 
-![function-03](./images/function-03.png)
+![함수 이름이 아니라 함수 객체를 가리키는 식별자 add로 호출하는 예제](./images/function-03.png)
 
 위 의사 코드가 바로 함수 표현식이다. 결론적으로 자바스크립트 엔진은 함수 선언문을 함수 표현식으로 변환해 함수 객체를 생성한다고 생각할 수 있다. 단, 함수 선언문과 함수 표현식이 정확히 동일하게 동작하는 것은 아니다.
 
@@ -149,7 +149,7 @@ var sub = function (x, y) {
 
 따라서 **함수 표현식으로 함수를 정의하면 함수 호이스팅이 발생하는 것이 아니라 변수 호이스팅이 발생한다.**
 
-![function-expression](./images/function-expression.png)
+![함수 표현식의 할당문 실행 전후 메모리 상태](./images/function-expression.png)
 
 함수 표현식 이전에 함수를 참조하면 `undefined`로 평가된다. 따라서 이때 함수를 호출하면 `undefined`를 호출하는 것과 마찬가지이므로 타입 에러가 발생한다. 따라서 함수 표현식으로 정의한 함수는 반드시 함수 표현식 이후에 참조 또는 호출해야 한다.
 

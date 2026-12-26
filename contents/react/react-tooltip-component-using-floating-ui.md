@@ -12,9 +12,9 @@ thumbnail: './images/react-tooltip-component-using-floating-ui/thumbnail.jpeg'
 
 ## 1. 문제 인식
 
-![community-ranking](./images/react-tooltip-component-using-floating-ui/community-ranking.jpeg)
+![패스트캠퍼스 커뮤니티의 주간 인기 질문과 활동 순위 영역에 뜬 툴팁](./images/react-tooltip-component-using-floating-ui/community-ranking.jpeg)
 
-<em>주간 인기 질문 및 주간 활동 TOP 10 영역</em>
+_주간 인기 질문 및 주간 활동 TOP 10 영역_
 
 최근 수강생과 멘토 간의 질의응답을 활성화하기 위한 커뮤니티 기능을 배포했어요. 신규 기능이라 세부 정책을 소개하기 위해 여러 페이지에서 툴팁 컴포넌트를 사용했어요. 이렇게 툴팁 컴포넌트를 적용하던 중 팀 내에서 불편함을 느끼고 각자 어떤 불편함이 있었는지 함께 얘기했어요.
 
@@ -41,9 +41,9 @@ const tooltipY = isMobileSize ? 41 : 0;
 
 ### 2-1. 외부 라이브러리 조사
 
-![react-tooltip](./images/react-tooltip-component-using-floating-ui/react-tooltip.jpeg)
+![React Tooltip 라이브러리 소개 화면](./images/react-tooltip-component-using-floating-ui/react-tooltip.jpeg)
 
-<em><a href="https://react-tooltip.com" target="_blank" rel="noreferrer noopener" aria-label="react-tooltip">React Tooltip</a></em>
+_[React Tooltip](https://react-tooltip.com)_
 
 여러 라이브러리 중 하나인 [React Tooltip](https://react-tooltip.com) 라이브러리 내부를 살펴봤어요. React Tooltip 라이브러리에서는 툴팁 컴포넌트의 포지션을 설정하기 위해 [Floating UI](https://floating-ui.com) 라이브러리를 사용하고 있었어요. Floating UI 라이브러리는 툴팁이나 드롭다운과 같은 떠 있는 UI 요소의 위치를 제어할 수 있게 도와줘요.
 
@@ -55,9 +55,9 @@ const tooltipY = isMobileSize ? 41 : 0;
 
 ### 2-2. Floating UI 도입 결정
 
-![floating-ui](./images/react-tooltip-component-using-floating-ui/floating-ui.jpeg)
+![Floating UI 라이브러리 소개 이미지](./images/react-tooltip-component-using-floating-ui/floating-ui.jpeg)
 
-<em><a href="https://floating-ui.com" target="_blank" rel="noreferrer noopener" aria-label="floating-ui">Floating UI</a></em>
+_[Floating UI](https://floating-ui.com)_
 
 두 번째 방법인 Floating UI 라이브러리를 활용하는 방법을 선택했어요. 툴팁 라이브러리는 필요 이상으로 많은 기능을 포함하고 있다고 생각했고 기존처럼 모든 로직을 직접 작성하기에는 모바일 기기의 모든 예외 케이스에 대응하기 어렵고 유지보수 비용이 크다고 생각했어요. 
 
@@ -69,15 +69,15 @@ Floating UI 라이브러리의 공식 문서를 살펴봤을 때 어렵지 않�
 
 ### 3-1. 포지셔닝 정책 수립
 
-![positioning](./images/react-tooltip-component-using-floating-ui/positioning.jpeg)
+![위, 아래, 왼쪽, 오른쪽에 뜨는 툴팁 위치 예시](./images/react-tooltip-component-using-floating-ui/positioning.jpeg)
 
-<em>React Tooltip 라이브러리의 툴팁 포지셔닝 정책 예시</a></em>
+_React Tooltip 라이브러리의 툴팁 포지셔닝 정책 예시_
 
 React Tooltip 라이브러리에서는 12개의 포지션을 미리 설정한 후 사용하고 있어요. 같은 방식을 채택해서 툴팁 컴포넌트마다 개별적으로 포지션을 설정하지 않는 방향으로 개선했어요.
 
-![slack](./images/react-tooltip-component-using-floating-ui/slack.jpeg)
+![툴팁 위치 정책을 논의한 슬랙 대화](./images/react-tooltip-component-using-floating-ui/slack.jpeg)
 
-<em>툴팁 포지셔닝 정책 논의</a></em>
+_툴팁 포지셔닝 정책 논의_
 
 디자이너 분들에게 툴팁 디자인 시스템에 위의 포지셔닝 정책을 도입하는 걸 제안했어요. 기존처럼 페이지 별로 툴팁 포지션을 설정하는 방식보다 고정적인 위치가 있는 걸 선호하셨고 모바일 기기에도 유연하게 대응할 수 있는 툴팁 컴포넌트를 원하셔서 개발자와 디자이너의 요구 사항을 모두 충족할 수 있었어요. 이외에도 모바일 기기에서는 2초만 노출하고 숨기는 것과 같은 세부적인 정책도 함께 수립했어요.
 
@@ -93,9 +93,9 @@ Floating UI 라이브러리에서 제공하는 `useFloating` 훅과 `autoUpdate`
 
 ### 3-3. createPortal API 적용
 
-![portal](./images/react-tooltip-component-using-floating-ui/portal.jpeg)
+![React Portal로 컴포넌트를 DOM 트리의 다른 위치에 렌더링하는 구조](./images/react-tooltip-component-using-floating-ui/portal.jpeg)
 
-<em>사진 출처: <a href="https://techhub.iodigital.com/articles/what-are-react-portals" target="_blank" rel="noreferrer noopener" aria-label="react-portal">wtechhub.iodigital.com</a></em>
+_사진 출처: [techhub.iodigital.com](https://techhub.iodigital.com/articles/what-are-react-portals)_
 
 툴팁 컴포넌트를 렌더링할 때 [createPortal API](https://ko.react.dev/reference/react-dom/createPortal) 를 적용했어요. 툴팁 컴포넌트의 위치가 상위 컴포넌트 내부에 종속되지 않도록 하고 `body` 내부에 생성한 최상위 계층의 `div` 엘리먼트로 옮기기 위해 사용했어요. 이렇게 물리적인 위치를 변경하는 이유는 부모 컴포넌트의 CSS 영향을 받지 않기 위해서예요. 
 
@@ -183,9 +183,9 @@ function Tooltip({ children, content, placement = TOOLTIP_PLACEMENTS.BOTTOM }: T
 
 ## 5. 개선 효과
 
-![github](./images/react-tooltip-component-using-floating-ui/github.jpeg)
+![기존 툴팁을 새 컴포넌트로 대체한 PR](./images/react-tooltip-component-using-floating-ui/github.jpeg)
 
-<em>새로운 툴팁 컴포넌트 적용 PR</a></em>
+_새로운 툴팁 컴포넌트 적용 PR_
 
 이제 뷰포트 크기가 작아져도 툴팁 내용이 잘리지 않도록 노출할 수 있어요. 그리고 코드 복잡도가 감소하여 기존 코드를 대체했을 때 총 코드 500 라인 정도를 감소할 수 있었어요.
 
@@ -193,8 +193,8 @@ function Tooltip({ children, content, placement = TOOLTIP_PLACEMENTS.BOTTOM }: T
 
 기존 컴포넌트의 한계와 개발자 경험을 함께 개선한 좋은 사례라고 생각해요. 어려운 기술을 적용하지 않고도 생산성을 높여서 팀에게 도움이 될 수 있어서 좋았어요. 이번에 생성한 컴포넌트를 사용하다 보면 새로운 불편함을 느낄 수 있고 예상치 못한 버그를 만날 수도 있겠지만 그러한 사항을 개선해보는 경험도 좋을 거 같아요.
 
-![zep](./images/react-tooltip-component-using-floating-ui/zep.jpeg)
+![항해 플러스 프론트엔드 5기의 ZEP 학습 공간](./images/react-tooltip-component-using-floating-ui/zep.jpeg)
 
-<em>항해 플러스 프론트엔드 5기 학습 공간</em>
+_항해 플러스 프론트엔드 5기 학습 공간_
 
 최근 [항해 플러스 프론트엔드 5기](https://hanghae99.spartacodingclub.kr/plus/fe) 교육을 수강했어요. 매주 토요일마다 자율적으로 발표를 신청받아서 누구든 자유 주제로 발표할 수 있어요. 툴팁 컴포넌트 개선을 주제로 발표해서 이것 또한 좋은 경험이었다고 생각해요.
