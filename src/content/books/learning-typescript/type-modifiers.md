@@ -35,21 +35,6 @@ function greetComedian(name: unknown) {
 
 unknown 타입인 `name`에 접근할 수 있는 방법은 instanceof, typeof, 타입 어서션을 사용하는 것처럼 값의 타입이 제한된 경우이다.
 
-unknown에서 string으로 타입을 좁히기 위해 typeof를 사용한다.
-
-```ts
-function greetComedianSafety(name: unknown) {
-  if (typeof name == 'string') {
-    console.log(`Announcing ${name.toUpperCase()}!`); // OK
-  } else {
-    console.log("Well, I'm off.");
-  }
-}
-
-greetComedianSafety('Betty Whire'); // LOG: "Announcing BETTY WHIRE!"
-greetComedianSafety({}); // LOG: "Well, I'm off."
-```
-
 ## 9.2 타입 서술어
 
 제한된 검사로 instanceof, typeof와 같은 자바스크립트 구문을 사용해 타입을 좁히는 방법을 직접 사용할 때는 괜찮지만 로직을 함수로 감싸면 타입을 좁힐 수 없게 된다.
@@ -96,24 +81,6 @@ function logValueIfExists(value: number | string | null | undefined) {
 }
 ```
 
-타입 서술어는 false 조건에서 타입을 좁히기 때문에 타입 서술어가 입력된 타입 이상을 검사하는 경우 예상치 못한 결과를 얻을 수 있다.
-
-```ts
-function isLongString(input: string | undefined): input is string {
-  return !!(input && 7 <= input.length);
-}
-
-function workWithText(text: string | undefined) {
-  if (isLongString(text)) {
-    console.log('Long text: ', text.length); // text: string
-  } else {
-    console.log('Short text: ', text?.length); // ERROR: 'never' 형식에 'length' 속성이 없습니다.
-  }
-}
-```
-
-`isLongString` 타입 서술어는 `input` 매개변수가 undefined 또는 길이가 7보다 작은 string인 경우 false를 반환한다. else 문(false 조건)은 `text`를 undefined 타입으로 좁힌다.
-
 타입 서술어는 속성이나 값의 타입을 확인하는 것 이상을 수행해 잘못 사용하기 쉬우므로 가능하면 피하는 것이 좋다. 대부분은 간단한 타입 서술어만으로도 충분하다.
 
 ## 9.3 타입 연산자
@@ -141,26 +108,6 @@ getRating(ratings, 'not valid'); // 허용되지만 사용하면 안 됨
 ```
 
 타입 string은 `Ratings` 인터페이스에서 속성으로 허용되지 않는 값을 허용하고 `Ratings`는 string 키를 허용하는 인덱스 시그니처를 선언하지 않는다.
-
-다른 옵션은 허용되는 키를 위한 리터럴 유니언 타입을 사용하는 것이다. 컨테이너 값에 존재하는 키만 적절하게 제한하는 것이 더 정확하다.
-
-```ts
-interface Ratings {
-  audience: number;
-  critics: number;
-}
-
-function getRating(ratings: Ratings, key: 'audience' | 'critics'): number {
-  return ratings[key]; // OK
-}
-
-const ratings: Ratings = { audience: 66, critics: 84 };
-
-getRating(ratings, 'audience'); // OK
-getRating(ratings, 'not valid'); // ERROR: '"not valid"' 형식의 인수는 '"audience" | "critics"' 형식의 매개 변수에 할당될 수 없습니다.
-```
-
-인터페이스에 수십 개 이상의 멤버가 있다면 모두 입력하고 유지하기는 번거로울 수 있다.
 
 > **keyof**: 기존에 존재하는 타입을 사용하고 해당 타입에 허용되는 모든 키의 조합을 반환하는 연산자
 
@@ -234,8 +181,6 @@ JSON.parse(rawData) as ['grace', 'frankie'];
 
 ### 9.4.1 포착된 오류 타입 어서션
 
-try 블록의 코드가 예상과 다른 객체를 예기치 않게 발생할 수 있어서 catch 블록에서 포착된 오류가 어떤 타입인지 아는 것은 일반적으로 불가능하다. 자바스크립트의 모범 사례는 항상 Error 클래스의 인스턴스를 발생시키지만 일부 프로젝트에서는 문자열 리터럴 또는 다른 의외의 값을 발생시키기도 한다.
-
 Error 클래스의 인스턴스를 발생시킬 거라 틀림없이 확신하면 타입 어서션을 사용해 포착된 어서션을 오류로 처리할 수 있다.
 
 ```ts
@@ -255,8 +200,6 @@ try {
   console.warn(error instanceof Error ? error.message : error);
 }
 ```
-
-catch 블록에서 발생한 error가 Error 클래스의 인스턴스인지를 검사해 콘솔에 Error의 message를 출력할지 error 자체를 출력할지 여부를 확인한다.
 
 ### 9.4.2 non-null 어서션
 

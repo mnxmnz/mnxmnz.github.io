@@ -21,8 +21,6 @@ poet.name; // string
 poet.end; // ERROR
 ```
 
-`null`과 `undefined`를 제외한 모든 값은 그 값에 대한 실제 타입의 멤버 집합을 가지므로 타입스크립트는 모든 값의 타입을 확인하기 위해 객체 타입을 이해해야 한다.
-
 ### 4.1.1 객체 타입 선언
 
 객체 타입은 객체 리터럴과 유사하게 보이지만 필드 값 대신 타입을 사용해 설명한다.
@@ -44,24 +42,6 @@ poetLater = 'Sappho'; // ERROR
 ### 4.1.2 별칭 객체 타입
 
 타입 별칭을 사용하면 타입스크립트의 할당 가능성 오류 메시지를 조금 더 직접적으로 읽기 쉽게 만드는 이점이 있다.
-
-```ts
-type Poet = {
-  born: number;
-  name: string;
-};
-
-let poetLater: Poet;
-
-// OK
-poetLater = {
-  born: 1935,
-  name: 'Sara Teasdale',
-};
-
-// ERROR
-poetLater = 'Emily Dickinson';
-```
 
 ## 4.2 구조적 타이핑
 
@@ -93,8 +73,6 @@ let withLastName: WithLastName = hasBoth; // OK
 
 <aside>
 
-![타입스크립트 구조적 타입 시스템 설명](./images/study-structural-type-system.png)
-
 [타입스크립트 공식 문서](https://www.typescriptlang.org/ko/docs/handbook/typescript-in-5-minutes.html#%EA%B5%AC%EC%A1%B0%EC%A0%81-%ED%83%80%EC%9E%85-%EC%8B%9C%EC%8A%A4%ED%85%9C-structural-type-system)에서는 구조적 타이핑과 덕 타이핑을 구분하지 않는다.
 
 </aside>
@@ -118,16 +96,6 @@ const hasBoth: FirstAndLastNames = {
 const hasOnlyOne: FirstAndLastNames = {
   // ERROR
   first: 'Sappho',
-};
-```
-
-```ts
-type TimeRange = {
-  start: Date;
-};
-
-const hasStartString: TimeRange = {
-  start: '1879-02-13', // ERROR
 };
 ```
 
@@ -156,50 +124,9 @@ const extraProperty: Poet = {
 
 초과 속성 검사는 객체 타입으로 선언된 위치에서 생성되는 객체 리터럴에 대해서만 일어난다. 기존 객체 리터럴을 제공하면 초과 속성 검사를 우회한다.
 
-```ts
-type Poet = {
-  born: number;
-  name: string;
-};
-
-const existingObject = {
-  activity: 'walking',
-  born: 1935,
-  name: 'Mary Oliver',
-};
-
-const extraPropertyButOk: Poet = existingObject; // OK
-```
-
 ### 4.2.3 중첩된 객체 타입
 
 자바스크립트 객체는 다른 객체의 멤버로 중첩될 수 있으므로 타입스크립트의 객체 타입도 타입 시스템에서 중첩된 객체 타입을 나타낼 수 있어야 한다.
-
-```ts
-type Poem = {
-  author: {
-    firstName: string;
-    lastName: string;
-  };
-  name: string;
-};
-
-// OK
-const poemMatch: Poem = {
-  author: {
-    firstName: 'Sylvia',
-    lastName: 'Plath',
-  },
-  name: 'Lady Lazarus',
-};
-
-const poemMismatch: Poem = {
-  author: {
-    name: 'Sylvia Plath', // ERROR
-  },
-  name: 'Tulips',
-};
-```
 
 ### 4.2.4 선택적 속성
 
@@ -266,8 +193,6 @@ poem2.pages; // ERROR
 
 poem2.rhymes; // ERROR
 ```
-
-잠재적으로 존재하지 않는 객체의 멤버에 대한 접근을 제한하면 코드의 안전을 지킬 수 있다. 값이 여러 타입 중 하나일 경우 모든 타입에 존재하지 않는 속성이 객체에 존재할 거라 보장할 수 없다.
 
 리터럴 타입이나 원시 타입 모두 혹은 둘 중 하나로 이루어진 유니언 타입에서 모든 타입에 존재하지 않은 속성에 접근하기 위해 타입을 좁혀야 하는 것처럼 객체 타입 유니언도 타입을 좁혀야 한다.
 

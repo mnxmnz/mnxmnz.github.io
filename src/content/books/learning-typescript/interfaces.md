@@ -45,26 +45,6 @@ function read(page: Page) {
 }
 ```
 
-`readonly` 제한자는 타입 시스템에만 존재하며 인터페이스에서만 사용할 수 있다. `readonly` 제한자는 객체의 인터페이스를 선언하는 위치에서만 사용되고 실제 객체에는 적용되지 않는다.
-
-```ts
-interface Page {
-  readonly text: string;
-}
-
-function read(page: Page) {
-  // ...
-}
-
-const pageIsh = {
-  text: 'Hello, world!',
-};
-
-pageIsh.text += '!'; // OK
-
-read(pageIsh); // OK
-```
-
 `readonly` 인터페이스 멤버는 코드 영역에서 객체를 의도치 않게 수정하는 것을 막는 편리한 방법이다. 그러나 `readonly`는 타입 시스템 구성 요소일 뿐 컴파일된 자바스크립트 출력 코드에는 존재하지 않는다. `readonly`는 단지 타입스크립트 타입 검사기를 사용해 개발 중에 그 속성이 수정되지 못하도록 보호하는 역할을 한다.
 
 ### 7.2.3 함수와 메서드
@@ -73,23 +53,6 @@ read(pageIsh); // OK
 
 - **메서드 구문**: 인터페이스 멤버를 `member(): void`와 같이 객체 멤버로 호출되는 함수로 선언
 - **속성 구문**: 인터페이스의 멤버를 `member: () => void`와 같이 독립 함수와 동일하게 선언
-
-```ts
-interface HasBothFunctionTypes {
-  property: () => string;
-  method(): string;
-}
-
-const hasBoth: HasBothFunctionTypes = {
-  property: () => '',
-  method() {
-    return '';
-  },
-};
-
-hasBoth.property(); // OK
-hasBoth.method(); // OK
-```
 
 **메서드와 속성의 주요 차이점은 다음과 같다.**
 
@@ -101,15 +64,6 @@ hasBoth.method(); // OK
 
 - 기본 함수가 `this`를 참조할 수 있다는 것을 알고 있다면 메서드 함수를 사용한다. 일반적으로 클래스의 인스턴스에서 사용된다.
 - 반대의 경우는 속성 함수를 사용한다.
-
-<aside>
-
-**메서드와 속성의 차이**
-
-- 주로 속성을 사용하지만 둘의 차이점을 미리 알아두는 것이 좋다.
-- 차이점을 미리 알아두면 다른 사람이 작성한 코드를 읽을 때 도움이 된다.
-
-</aside>
 
 ### 7.2.4 호출 시그니처
 
@@ -127,32 +81,6 @@ const typedFunctionAlias: FunctionAlias = input => input.length; // OK
 
 // 타입: (input: string) => number
 const typedCallSignature: CallSignature = input => input.length; // OK
-```
-
-호출 시그니처는 사용자 정의 속성을 추가로 갖는 함수를 설명하는 데 사용할 수 있다. 타입스크립트는 함수 선언에 추가된 속성을 해당 함수 선언의 타입에 추가하는 것으로 인식한다.
-
-```ts
-interface FunctionWithCount {
-  count: number;
-  (): void;
-}
-
-let hasCallCount: FunctionWithCount;
-
-function keepsTrackOfCalls() {
-  keepsTrackOfCalls.count += 1;
-  console.log(`I've been called ${keepsTrackOfCalls.count} times!`);
-}
-
-keepsTrackOfCalls.count = 0;
-
-hasCallCount = keepsTrackOfCalls; // OK
-
-function doesNotHaveCount() {
-  console.log('No idea!');
-}
-
-hasCallCount = doesNotHaveCount; // ERROR: 'count' 속성이 '() => void' 형식에 없지만 'FunctionWithCount' 형식에서 필수입니다.
 ```
 
 ### 7.2.5 인덱스 시그니처
@@ -231,26 +159,6 @@ interface WithNumericName extends WithNullableName {
 
 타입스크립트의 인터페이스는 여러 개의 다른 인터페이스를 확장해서 선언할 수 있다. 파생 인터페이스 이름에 있는 `extends` 키워드 뒤에 쉼표로 인터페이스 이름을 구분해 사용하면 된다.
 
-```ts
-interface GivesNumber {
-  giveNumber(): number;
-}
-
-interface GiveString {
-  giveString(): string;
-}
-
-interface GivesBothAndEither extends GivesNumber, GiveString {
-  giveEither(): number | string;
-}
-
-function useGivesBoth(instance: GivesBothAndEither) {
-  instance.giveEither(); // 타입: number | string
-  instance.giveNumber(); // 타입: number
-  instance.giveString(); // 타입: string
-}
-```
-
 ## 7.4 인터페이스 병합
 
 두 개의 인터페이스가 동일한 이름으로 동일한 스코프에 선언된 경우, 선언된 모든 필드를 포함하는 더 큰 인터페이스가 코드에 추가된다.
@@ -286,33 +194,6 @@ interface Window {
 window.myEnvironmentVariable; // 타입: string
 ```
 
-<aside>
-
-**globalThis**
-
-```ts
-interface Window {
-  myEnvironmentVariable: string;
-}
-
-window.myEnvironmentVariable;
-// ERROR: 'Window & typeof globalThis' 형식에 'myEnvironmentVariable' 속성이 없습니다.
-```
-
-오류가 발생하는 이유는 브라우저 실행 환경과 노드 실행 환경의 `globalThis` 차이 때문이다.
-
-```ts
-// Browser
-globalThis === window; // true
-
-// Node.js
-globalThis === global; // true
-```
-
-- [자바스크립트에서 globalThis의 소름끼치는 폴리필](https://ui.toast.com/weekly-pick/ko_20190503)
-
-</aside>
-
 ### 7.4.1 이름이 충돌되는 멤버
 
 병합된 인터페이스는 타입이 다른 동일한 이름의 속성을 여러 번 선언할 수 없다.
@@ -340,11 +221,3 @@ interface MergedMethods {
   different(input: number): string; // OK
 }
 ```
-
-<aside>
-
-**Overloading VS Overriding**
-
-- [오버라이딩 오버로딩](https://www.zerocho.com/category/JavaScript/post/59c17a58f40d2800197c65d6)
-
-</aside>
