@@ -6,16 +6,17 @@ import bookFilter from '@/domains/book/bookFilter?url&no-inline';
 import BookList from '@/domains/book/BookList.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getBookCategories, getBookSummaries } from '@/queries/books';
+import { joinTitles } from '@/utils/title';
 
 const books = await getBookSummaries();
 const categories = await getBookCategories();
 ---
 
 <BaseLayout
-  description="개발 서적을 읽고 정리한 글 목록입니다."
+  description={`${joinTitles(books)} 등 개발 서적을 읽고 챕터별로 정리한 글 목록입니다.`}
   image={booksCover}
   section={SECTIONS.books}
-  title={SECTIONS.books.title}
+  title="Books: 개발 서적 정리"
 >
   <script is:inline slot="head" src={bookFilter}></script>
 

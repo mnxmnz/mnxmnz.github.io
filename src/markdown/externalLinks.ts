@@ -11,7 +11,7 @@ export const externalLinks = defineHastPlugin({
       }
 
       context.setProperty(node, 'target', '_blank');
-      context.setProperty(node, 'rel', 'nofollow');
+      context.setProperty(node, 'rel', 'noreferrer noopener');
     },
   },
   name: 'external-links',

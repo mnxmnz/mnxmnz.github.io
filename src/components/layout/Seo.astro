@@ -16,6 +16,7 @@ const {
   image = siteCover,
   article,
   schemas = [],
+  noindex = false,
 } = Astro.props;
 
 const url = toAbsoluteUrl(Astro.url.pathname);
@@ -31,7 +32,13 @@ const structuredData = JSON.stringify({
 <meta content={description} name="description" />
 <meta content={AUTHOR.name} name="author" />
 
-<link href={url} rel="canonical" />
+{noindex && <meta content="noindex" name="robots" />}
+{!noindex && (
+  <>
+    <meta content="max-image-preview:large" name="robots" />
+    <link href={url} rel="canonical" />
+  </>
+)}
 
 <meta content={SITE.title} property="og:site_name" />
 <meta content="ko_KR" property="og:locale" />
@@ -39,6 +46,9 @@ const structuredData = JSON.stringify({
 <meta content={shareTitle} property="og:title" />
 <meta content={description} property="og:description" />
 <meta content={imageUrl} property="og:image" />
+<meta content={String(image.width)} property="og:image:width" />
+<meta content={String(image.height)} property="og:image:height" />
+<meta content={shareTitle} property="og:image:alt" />
 
 {!article && <meta content="website" property="og:type" />}
 {article && (
