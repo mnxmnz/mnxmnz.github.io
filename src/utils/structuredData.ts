@@ -1,8 +1,15 @@
-import type { BlogPosting, Person, WebSite } from 'schema-dts';
+import type {
+  BlogPosting,
+  BreadcrumbList,
+  Person,
+  ProfilePage,
+  WebSite,
+} from 'schema-dts';
 
 import { toAbsoluteUrl } from './url';
 
 import { AUTHOR, SECTIONS, SITE } from '@/constants/site';
+import type { PageLink } from '@/types';
 
 type Article = Readonly<{
   path: string;
@@ -15,22 +22,40 @@ type Article = Readonly<{
 
 const LANGUAGE = 'ko-KR';
 
-function createAuthor(): Person {
+function createAuthor(): Exclude<Person, string> {
+  const url = toAbsoluteUrl(SECTIONS.about.href);
+
   return {
+    '@id': `${url}#person`,
     '@type': 'Person',
     name: AUTHOR.name,
-    url: toAbsoluteUrl(SECTIONS.about.href),
+    sameAs: [AUTHOR.githubUrl, AUTHOR.linkedInUrl],
+    url,
   };
 }
 
 export function createWebsiteSchema(): WebSite {
   return {
     '@type': 'WebSite',
+    alternateName: SITE.shortTitle,
     description: SITE.description,
     inLanguage: LANGUAGE,
     name: SITE.title,
     publisher: createAuthor(),
     url: toAbsoluteUrl('/'),
+  };
+}
+
+export function createProfileSchema(photoPath: string): ProfilePage {
+  return {
+    '@type': 'ProfilePage',
+    inLanguage: LANGUAGE,
+    mainEntity: {
+      ...createAuthor(),
+      image: toAbsoluteUrl(photoPath),
+      jobTitle: AUTHOR.jobTitle,
+    },
+    url: toAbsoluteUrl(SECTIONS.about.href),
   };
 }
 
@@ -53,5 +78,19 @@ export function createArticleSchema(article: Article): BlogPosting {
     author,
     inLanguage: LANGUAGE,
     publisher: author,
+  };
+}
+
+export function createBreadcrumbSchema(
+  links: readonly PageLink[],
+): BreadcrumbList {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: links.map(({ href, title }, index) => ({
+      '@type': 'ListItem',
+      item: toAbsoluteUrl(href),
+      name: title,
+      position: index + 1,
+    })),
   };
 }

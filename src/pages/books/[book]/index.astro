@@ -7,6 +7,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Book } from '@/queries/books';
 import { getBooks, getChapters, toBookLink } from '@/queries/books';
 import { getBookCategoryPath } from '@/utils/category';
+import { createBreadcrumbSchema } from '@/utils/structuredData';
+import { joinTitles } from '@/utils/title';
 
 type Props = { book: Book };
 
@@ -26,8 +28,9 @@ const chapterLinks = chapters.map(chapter => toBookLink(chapter));
 ---
 
 <BaseLayout
-  description={`${title} 책을 읽고 챕터별로 정리한 글 목록입니다.`}
+  description={`${title} 책을 읽고 챕터별로 정리한 글 ${chapters.length}편입니다. ${joinTitles(chapterLinks)}`}
   image={thumbnail}
+  schemas={[createBreadcrumbSchema([SECTIONS.books, toBookLink(book)])]}
   section={SECTIONS.books}
   title={title}
 >

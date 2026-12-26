@@ -32,4 +32,5 @@ export type SeoProps = Readonly<{
   image?: ImageMetadata;
   article?: Readonly<{ section: string; date: Date | undefined }>;
   schemas?: readonly object[];
+  noindex?: boolean;
 }>;

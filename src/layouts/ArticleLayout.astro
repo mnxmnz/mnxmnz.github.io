@@ -9,7 +9,10 @@ import Prose from '@/components/article/Prose.astro';
 import TableOfContents from '@/components/article/TableOfContents.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import type { PageLink } from '@/types';
-import { createArticleSchema } from '@/utils/structuredData';
+import {
+  createArticleSchema,
+  createBreadcrumbSchema,
+} from '@/utils/structuredData';
 
 type Props = {
   section: PageLink;
@@ -39,15 +42,18 @@ const {
   next,
 } = Astro.props;
 
+const path = Astro.url.pathname;
+
 const schemas = [
   createArticleSchema({
     date,
     description,
     imagePath: image.src,
-    path: Astro.url.pathname,
+    path,
     section: parent.title,
     title: seoTitle,
   }),
+  createBreadcrumbSchema([section, parent, { href: path, title }]),
 ];
 ---
 

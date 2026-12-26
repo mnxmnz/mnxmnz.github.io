@@ -5,12 +5,14 @@ import CareerList from '@/domains/about/CareerList.astro';
 import Introduction from '@/domains/about/Introduction.astro';
 import Profile from '@/domains/about/Profile.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { createProfileSchema } from '@/utils/structuredData';
 ---
 
 <BaseLayout
-  description="안녕하세요 개발자 김민지입니다."
+  description="프론트엔드 개발자 김민지를 소개합니다. 사용자 경험과 팀의 개발 경험을 개선하는 일에 관심이 많습니다. 경력과 연락처를 확인할 수 있습니다."
+  schemas={[createProfileSchema(profilePhoto.src)]}
   section={SECTIONS.about}
-  title={SECTIONS.about.title}
+  title="About: 프론트엔드 개발자"
 >
   <Profile photo={profilePhoto} />
   <Introduction />
