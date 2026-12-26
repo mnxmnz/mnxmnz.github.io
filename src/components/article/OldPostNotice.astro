@@ -1,0 +1,41 @@
+---
+import Clock from 'lucide-static/icons/clock.svg';
+
+type Props = { date?: Date | undefined };
+
+const { date } = Astro.props;
+
+const years =
+  date
+    ?.toTemporalInstant()
+    .toZonedDateTimeISO('UTC')
+    .toPlainDate()
+    .until(Temporal.Now.plainDateISO(), { largestUnit: 'year' }).years ?? 0;
+---
+
+{years >= 1 && (
+  <p>
+    <Clock aria-hidden="true" />
+    <span>작성한 지 {years}년이 지난 글이라 지금과 다를 수 있습니다.</span>
+  </p>
+)}
+
+<style>
+  p {
+    display: flex;
+    gap: var(--space-8);
+    margin-bottom: var(--space-24);
+    padding: var(--space-8) var(--space-12);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-subtle);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    text-wrap: balance;
+
+    :global(svg) {
+      flex: none;
+      width: 1em;
+      height: 1lh;
+    }
+  }
+</style>
