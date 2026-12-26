@@ -7,13 +7,13 @@ order: 3
 
 브라우저는 ECMAScript와 DOM, BOM, Canvas, XMLHttpRequest, fetch, requestAnimationFrame, SVG, Web Storage, Web Component, Web Worker 같은 **클라이언트 사이드 Web API**를 지원한다. Node.js는 클라이언트 사이드 Web API를 지원하지 않고 ECMAScript와 Node.js 고유의 API를 지원한다.
 
-![client-side-apis-ecmascript-node-js-host-apis](./images/client-side-apis-ecmascript-node-js-host-apis.png)
+![브라우저와 Node.js 환경이 ECMAScript를 공유하는 벤 다이어그램](./images/client-side-apis-ecmascript-node-js-host-apis.png)
 
 ## 3.2 웹 브라우저
 
 ### 3.2.1 개발자 도구
 
-![devtools](./images/devtools.png)
+![크롬 개발자 도구의 패널별 기능을 정리한 표](./images/devtools.png)
 
 ### 3.2.2 콘솔
 
@@ -27,4 +27,4 @@ order: 3
 
 에러가 발생한 코드 왼쪽의 라인 번호를 클릭해 브레이크포인트를 걸고 다시 버튼을 클릭하면 다음과 같이 디버깅 모드로 들어간다.
 
-![debugging](./images/debugging.png)
+![크롬 개발자 도구 Sources 패널에서 중단점으로 디버깅하는 화면](./images/debugging.png)

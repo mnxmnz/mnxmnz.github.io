@@ -16,9 +16,9 @@ thumbnail: './images/how-to-use-heatmaps-for-better-website-ux/thumbnail.jpeg'
 
 ### 1-1. 마이페이지 구조
 
-![my-page](./images/how-to-use-heatmaps-for-better-website-ux/my-page-as-is.jpeg)
+![온라인 강의 시청하기 버튼만 있는 수정 전 마이페이지 강의 목록](./images/how-to-use-heatmaps-for-better-website-ux/my-page-as-is.jpeg)
 
-<em>마이페이지 강의 목록</em>
+_마이페이지 강의 목록_
 
 현재 재직 중인 회사에서는 온라인 강의를 판매하는 B2C 서비스를 운영하고 있어요. 강의를 구매한 후 마이페이지에서 **온라인 강의 시청하기 버튼**을 클릭하면 **강의장으로 이동해서 학습**할 수 있어요. **제목**을 클릭하면 **교육과정 소개서 PDF 미리보기 링크**로 이동해요.
 
@@ -26,17 +26,17 @@ thumbnail: './images/how-to-use-heatmaps-for-better-website-ux/thumbnail.jpeg'
 
 ### 1-2. 히트맵이란?
 
-![heatmap-example](./images/how-to-use-heatmaps-for-better-website-ux/heatmap-example.jpeg)
+![클릭이 많은 영역을 붉게 표시한 히트맵 예시](./images/how-to-use-heatmaps-for-better-website-ux/heatmap-example.jpeg)
 
-<em>사진 출처: <a href="https://www.smartlook.com/heatmaps-guide" target="_blank" rel="noreferrer noopener" aria-label="heatmap-example">smartlook.com</a></em>
+_사진 출처: [smartlook.com](https://www.smartlook.com/heatmaps-guide)_
 
 히트맵이란 **페이지에서 가장 많은 활동이 발생하는 위치를 확인할 수 있는 지표**에요. 빨간색과 주황색 영역은 클릭이나 탭과 같은 사용자 상호 작용이 많이 발생하는 장소에요. 반대로 파란색과 녹색 영역은 상호작용이 적은 장소에요. 이를 통해 사용자가 오래 머무르는 섹션을 더 많이 활용하고 그렇지 않은 섹션을 개선할 수 있어요.
 
 ### 1-3. 히트맵으로 발견한 문제점
 
-![heatmap-as-is](./images/how-to-use-heatmaps-for-better-website-ux/heatmap-as-is.jpeg)
+![수정 전 마이페이지의 클릭 히트맵](./images/how-to-use-heatmaps-for-better-website-ux/heatmap-as-is.jpeg)
 
-<em>마이페이지 히트맵</em>
+_마이페이지 히트맵_
 
 한 달간의 마이페이지 히트맵은 위와 같아요. 자세한 데이터를 공개하기 어려워서 클릭 비율을 기준으로 분석했어요.
 
@@ -54,9 +54,9 @@ thumbnail: './images/how-to-use-heatmaps-for-better-website-ux/thumbnail.jpeg'
 
 ### 3-1. 예측할 수 있는 UX란?
 
-![10-usability-heuristics-for-user-interface-design](./images/how-to-use-heatmaps-for-better-website-ux/10-usability-heuristics-for-user-interface-design.jpeg)
+![닐슨의 사용성 휴리스틱 10가지](./images/how-to-use-heatmaps-for-better-website-ux/10-usability-heuristics-for-user-interface-design.jpeg)
 
-<em>사진 출처: <a href="https://www.nngroup.com/articles/ten-usability-heuristics" target="_blank" rel="noreferrer noopener" aria-label="ten-usability-heuristics">nngroup.com</a></em>
+_사진 출처: [nngroup.com](https://www.nngroup.com/articles/ten-usability-heuristics)_
 
 예측할 수 있는 사용자 경험이란 UX 디자인 원칙 중 하나인 **일관성**과 **표준 준수**에 기반한 내용이에요.
 
@@ -64,9 +64,9 @@ thumbnail: './images/how-to-use-heatmaps-for-better-website-ux/thumbnail.jpeg'
 
 ### 3-2. 마이페이지 수정
 
-![my-page-to-be](./images/how-to-use-heatmaps-for-better-website-ux/my-page-to-be.jpeg)
+![교육과정 소개서 확인하기 버튼을 추가한 마이페이지 강의 목록](./images/how-to-use-heatmaps-for-better-website-ux/my-page-to-be.jpeg)
 
-<em>새로 추가한 교육과정 소개서 확인하기 버튼</em>
+_새로 추가한 교육과정 소개서 확인하기 버튼_
 
 가설을 검증하기 위해 교육과정 소개서 확인하기 버튼을 새로 생성하고 강의 제목을 클릭하면 강의장으로 이동하도록 했어요. 이렇게 수정한 이유는 최소한의 변경 사항으로 가설을 검증하기 위함이에요.
 
@@ -74,9 +74,9 @@ thumbnail: './images/how-to-use-heatmaps-for-better-website-ux/thumbnail.jpeg'
 
 ## 4. 결과 분석
 
-![heatmap-to-be](./images/how-to-use-heatmaps-for-better-website-ux/heatmap-to-be.jpeg)
+![수정 후 마이페이지의 클릭 히트맵](./images/how-to-use-heatmaps-for-better-website-ux/heatmap-to-be.jpeg)
 
-<em>수정 후 마이페이지 히트맵</em>
+_수정 후 마이페이지 히트맵_
 
 수정한 후에 한 달 간의 히트맵을 다시 확인했어요. 교육과정 소개서 확인하기 버튼 이외에 추가적인 차이점은 없었어요.
 

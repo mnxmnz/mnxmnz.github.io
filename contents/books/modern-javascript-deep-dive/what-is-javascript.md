@@ -9,7 +9,7 @@ order: 2
 
 ## 2.2 자바스크립트의 표준화
 
-![history](./images/history.png)
+![ES5부터 ES11까지 ECMAScript 버전별 출시 연도와 특징을 정리한 표](./images/history.png)
 
 ## 2.3 자바스크립트 성장과 역사
 
@@ -43,7 +43,7 @@ CBD 방법론을 기반으로 하는 SPA가 대중화되면서 Angular, React, V
 
 자바스크립트는 일반적으로 프로그래밍 언어로서 기본 뼈대를 이루는 ECMAScript와 브라우저가 별도 지원하는 **클라이언트 사이드 Web API**, 즉 DOM, BOM, Canvas, XMLHttpRequest, fetch, requestAnimationFrame, SVG, Web Storage, Web Component, Web Worker 등을 아우르는 개념이다.
 
-![javascript-ecmascript](./images/javascript-ecmascript.png)
+![자바스크립트가 ECMAScript를 포함하는 관계도](./images/javascript-ecmascript.png)
 
 클라이언트 사이드 Web API는 ECMAScript와는 별도로 월드 와이드 웹 콘소시엄(W3C)에서 별도의 사양으로 관리하고 있다.
 
@@ -51,7 +51,7 @@ CBD 방법론을 기반으로 하는 SPA가 대중화되면서 Angular, React, V
 
 자바스크립트는 개발자가 별도의 컴파일 작업을 수행하지 않는 인터프리터 언어다.
 
-![interpreter-language-compiler-language](./images/interpreter-language-compiler-language.png)
+![컴파일러 언어와 인터프리터 언어를 비교한 표](./images/interpreter-language-compiler-language.png)
 
 자바스크립트는 명령형, 함수형, 프로토타입 기반 객체지향 프로그래밍을 지원하는 **멀티 패러다임 프로그래밍 언어**다.
 

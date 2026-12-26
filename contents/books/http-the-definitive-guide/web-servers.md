@@ -21,7 +21,7 @@ order: 5
 
 기본 웹 서버의 요청 단계는 다음과 같다.
 
-![web-server](./images/05/web-server.png)
+![커넥션을 맺고 트랜잭션을 로그로 남기기까지 웹 서버가 하는 일곱 가지 일](./images/05/web-server.png)
 
 ## 5.4 단계 1: 클라이언트 커넥션 수락
 
@@ -39,7 +39,7 @@ order: 5
 
 ident 프로토콜은 서버에게 어떤 사용자 이름이 HTTP 커넥션을 초기화했는지 찾아낼 수 있게 해준다. 일반 로그 포맷(Common Log Format)의 두 번째 필드는 각각 HTTP 요청의 ident 사용자 이름을 담고 있다.
 
-![ident](./images/05/ident.png)
+![웹 서버가 ident 프로토콜로 클라이언트 사용자 이름을 알아내는 과정](./images/05/ident.png)
 
 - 클라이언트가 ident 프로토콜을 지원하면 클라이언트는 ident 결과를 위해 TCP 포트 113번을 listen 한다.
 
@@ -54,7 +54,7 @@ ident 는 공공 인터넷에서는 다음과 같은 이유로 잘 동작하지 
 
 ## 5.5 단계 2: 요청 메시지 수신
 
-![request-message](./images/05/request-message.png)
+![서버가 네트워크에서 요청 메시지를 읽어 들이는 모습](./images/05/request-message.png)
 
 커넥션에 데이터가 도착하면 웹 서버는 네트워크 커넥션에서 그 데이터를 읽어 들이고 파싱하여 요청 메시지를 구성한다.
 
@@ -71,11 +71,11 @@ ident 는 공공 인터넷에서는 다음과 같은 이유로 잘 동작하지 
 
 일부 웹 서버는 요청 메시지를 쉽게 다를 수 있도록 내부의 자료 구조에 저장한다.
 
-![message](./images/05/message.png)
+![요청 메시지를 파싱해 내부 자료 구조로 저장한 모습](./images/05/message.png)
 
 ### 5.5.2 커넥션 입력/출력 처리 아키텍처
 
-![input-output-processor](./images/05/input-output-processor.png)
+![단일 스레드, 멀티스레드, 다중 I/O, 다중 멀티스레드 웹 서버 아키텍처 비교](./images/05/input-output-processor.png)
 
 단일 스레드 웹 서버
 
@@ -110,7 +110,7 @@ ident 는 공공 인터넷에서는 다음과 같은 이유로 잘 동작하지 
 
 ### 5.7.1 Docroot
 
-![docroot](./images/05/docroot.png)
+![요청 URI가 웹 서버의 Docroot 아래 파일 경로로 바뀌는 과정](./images/05/docroot.png)
 
 웹 서버 파일 시스템의 특별한 폴더를 웹 콘텐츠를 위해 예약해 둔다. 이 폴더는 문서 루트 혹은 docroot 로 불린다. 웹 서버는 요청 메시지에서 URI 를 가져와서 문서 루트 뒤에 붙인다.
 

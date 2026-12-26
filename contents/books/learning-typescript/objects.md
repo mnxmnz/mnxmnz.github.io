@@ -93,7 +93,7 @@ let withLastName: WithLastName = hasBoth; // OK
 
 <aside>
 
-![study-structural-type-system](./images/study-structural-type-system.png)
+![타입스크립트 구조적 타입 시스템 설명](./images/study-structural-type-system.png)
 
 [타입스크립트 공식 문서](https://www.typescriptlang.org/ko/docs/handbook/typescript-in-5-minutes.html#%EA%B5%AC%EC%A1%B0%EC%A0%81-%ED%83%80%EC%9E%85-%EC%8B%9C%EC%8A%A4%ED%85%9C-structural-type-system)에서는 구조적 타이핑과 덕 타이핑을 구분하지 않는다.
 

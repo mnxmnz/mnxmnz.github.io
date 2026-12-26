@@ -311,7 +311,7 @@ createDate(4, 1); // ERROR
 
 **실무에서 오버로드를 사용하는 케이스**
 
-![study-react-use-state](./images/study-react-use-state.png)
+![React useState의 함수 오버로드 타입 선언](./images/study-react-use-state.png)
 
 - 라이브러리와 같은 코어를 개발할 때 많이 사용한다.
 

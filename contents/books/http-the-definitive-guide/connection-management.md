@@ -9,7 +9,7 @@ order: 4
 
 URL 을 입력받은 브라우저는 다음과 같은 단계를 수행한다.
 
-![rendering-urls](./images/04/rendering-urls.png)
+![브라우저가 URL을 해석해 TCP 커넥션을 맺고 끊기까지의 일곱 단계](./images/04/rendering-urls.png)
 
 - 1단계~3단계: URL 을 통해 서버의 IP 주소와 포트 번호 확인
 - 4단계: 웹 서버가 TCP 커넥션 생성
@@ -24,7 +24,7 @@ TCP 는 충돌 없이 순서에 맞게 HTTP 데이터를 전달한다.
 
 TCP 는 IP 패킷이라고 불리는 작은 조각을 통해 데이터를 전송한다.
 
-![network-layer](./images/04/network-layer.png)
+![HTTP와 HTTPS의 네트워크 프로토콜 계층 비교](./images/04/network-layer.png)
 
 - HTTP: IP, TCP, HTTP 로 구성된 프로토콜 스택에서 최상위 계층
 - HTTPS: TLS 혹은 SSL 이라 불리기도 하며 HTTP 와 TCP 사이에 있는 암호화 계층
@@ -37,7 +37,7 @@ HTTP 가 메시지를 전송할 때 다음과 같은 단계를 수행한다.
 
 각 TCP 세그먼트는 하나의 IP 주소에서 다른 IP 주소로 IP 패킷에 담겨 전달된다. IP 패킷은 다음을 포함한다.
 
-![ip-packet](./images/04/ip-packet.png)
+![TCP 세그먼트를 담아 전송하는 IP 패킷의 구조](./images/04/ip-packet.png)
 
 - IP 패킷 헤더
   - 발신지, 목적지 IP 주소, 크기, 기타 플래그
@@ -63,7 +63,7 @@ HTTP 는 TCP 바로 위에 있는 계층이기 때문에 HTTP 트랜잭션의 �
 
 HTTP 의 주요 커넥션, 전송, 처리의 지연은 다음과 같다.
 
-![transaction-delays](./images/04/transaction-delays.png)
+![DNS 찾기부터 종료까지 HTTP 트랜잭션의 시간대별 지연](./images/04/transaction-delays.png)
 
 트랜잭션을 처리하는 시간은 TCP 커넥션을 설정하고 요청을 전송하고 응답 메시지를 보내는 것에 비하면 상당히 짧다. 대부분의 HTTP 지연은 TCP 네트워크 지연 때문에 발생한다.
 
@@ -100,7 +100,7 @@ Connection 헤더에는 다음 세 가지 종류의 토큰이 전달될 수 있�
 - 임시적인 토큰 값은 커넥션에 대한 비표준 옵션을 의미한다.
 - close 값은 커넥션 작업이 완료되면 종료되어야 함을 의미한다.
 
-![connection-header](./images/04/connection-header.png)
+![Connection 헤더가 있는 HTTP 응답이 프락시로 전달되는 모습](./images/04/connection-header.png)
 
 커넥션 토큰이 HTTP 헤더 필드 명을 가지고 있으면 해당 필드는 현재 커넥션만을 위한 정보이므로 다음 커넥션에 전달하면 안 된다. Connection 헤더에 있는 모든 헤더 필드는 메시지를 다른 곳으로 전달하는 시점에 삭제되어야 한다. Connection 헤더에는 홉별(hop-by-hop) 헤더 명을 기술하는데 이것을 ‘헤더 보호하기’라 한다. Connection 헤더에 명시된 헤더들이 전달되는 것을 방지하기 때문이다.
 
@@ -110,7 +110,7 @@ HTTP 애플리케이션이 Connection 헤더와 함께 메시지를 전달받으
 
 커넥션 관리가 제대로 이루어지지 않으면 TCP 성능이 매우 안 좋아질 수 있다.
 
-![transaction-processing-delay](./images/04/transaction-processing-delay.png)
+![트랜잭션 4개를 커넥션 하나씩 순서대로 처리할 때의 시간 흐름](./images/04/transaction-processing-delay.png)
 
 예를 들어 3개의 이미지가 있는 웹 페이지가 있다고 해보자. 브라우저가 이 페이지를 보여주려면 네 개의 HTTP 트랜잭션을 만들어야 한다. 하나는 해당 HTML 을 받기 위해 나머지 세 개는 첨부된 이미지를 받기 위한 것이다. 각 트랜잭션이 새로운 커넥션을 필요로 한다면 커넥션을 맺는데 발생하는 지연과 함께 느린 시작 지연이 발생할 것이다.
 
@@ -118,13 +118,13 @@ HTTP 애플리케이션이 Connection 헤더와 함께 메시지를 전달받으
 
 ## 4.4 병렬 커넥션
 
-![parallel-connection](./images/04/parallel-connection.png)
+![클라이언트가 커넥션 여러 개로 서버 두 대에서 동시에 내려받는 병렬 커넥션](./images/04/parallel-connection.png)
 
 HTTP 는 클라이언트가 여러 개의 커넥션을 맺음으로써 여러 개의 HTTP 트랜잭션을 병렬로 처리할 수 있게 한다.
 
 ### 4.4.1 병렬 커넥션은 페이지를 더 빠르게 내려받는다
 
-![parallel-connection-delay](./images/04/parallel-connection-delay.png)
+![병렬 커넥션으로 트랜잭션 2, 3, 4를 동시에 처리할 때의 시간 흐름](./images/04/parallel-connection-delay.png)
 
 단일 커넥션의 대역폭 제한과 커넥션이 동작하지 않고 있는 시간을 활용하면 객체가 여러 개 있는 웹 페이지를 더 빠르게 내려받을 수 있을 것이다. 하나의 커넥션으로 객체를 로드할 때의 대역폭 제한과 대기 시간을 줄일 수 있다면 더 빠르게 로드할 수 있을 것이다. 각 커넥션의 지연 시간을 겹치게 하면 총 지연 시간을 줄일 수 있고 클라이언트의 인터넷 대역폭을 한 개의 커넥션이 다 써버리는 것이 아니라면 나머지 객체를 내려받는 데에 남은 대역폭을 사용할 수 있다.
 
@@ -173,7 +173,7 @@ HTTP/1.1 을 지원하는 기기는 처리가 완료된 후에도 TCP 커넥션�
 
 ## 4.6 파이프라인 커넥션
 
-![pipeline-connection](./images/04/pipeline-connection.png)
+![순차, 지속, 파이프라인 지속 커넥션의 처리 시간 비교](./images/04/pipeline-connection.png)
 
 - HTTP 클라이언트는 커넥션이 지속 커넥션인지 확인하기 전까지는 파이프라인을 이어서는 안 된다.
 - HTTP 응답은 요청 순서와 같게 와야 한다. HTTP 메시지는 순번이 매겨져 있지 않아서 응답이 순서 없이 오면 순서에 맞게 정렬시킬 방법이 없다.

@@ -7,7 +7,7 @@ order: 4
 
 컴퓨터는 CPU를 사용해 연산하고, 메모리를 사용해 데이터를 기억한다. 메모리는 데이터를 저장할 수 있는 메모리 셀의 집합체다. 메모리 셀 하나의 크기는 1바이트(8비트)이며, 컴퓨터는 메모리 셀의 크기, 즉 1바이트 단위로 데이터를 저장하거나 읽어들인다.
 
-![memory](./images/memory.png)
+![메모리 주소와 메모리 셀의 구조](./images/memory.png)
 
 메모리 주소를 통해 값에 직접 접근하는 것은 치명적 오류를 발생시킬 가능성이 높은 매우 위험한 일이다. 만약 실수로 운영체제가 사용하고 있는 값을 변경하면 시스템을 멈추게 하는 치명적인 오류가 발생할 수도 있다. 따라서 자바스크립트는 직접적인 메모리 제어를 허용하지 않는다.
 
@@ -23,7 +23,7 @@ order: 4
 var result = 10 + 20;
 ```
 
-![variables](./images/variables.png)
+![연산 결과 30이 메모리에 저장되고 변수 result가 그 주소를 가리키는 모습](./images/variables.png)
 
 ## 4.2 식별자
 
@@ -40,7 +40,7 @@ var result = 10 + 20;
 - 선언 단계: 변수 이름을 등록해서 자바스크립트 엔진에 변수의 존재를 알린다.
 - 초기화 단계: 값을 저장하기 위한 메모리 공간을 확보하고 암묵적으로 `undefined`를 할당해 초기화한다.
 
-![variables-execution-context](./images/variables-execution-context.png)
+![변수 이름이 등록되는 실행 컨텍스트 설명](./images/variables-execution-context.png)
 
 `var` 키워드를 사용한 변수 선언은 선언 단계와 초기화 단계가 동시에 진행된다. `var score;`는 선언 단계를 통해 변수 이름 `score`를 등록하고, 초기화 단계를 통해 `score` 변수에 암묵적으로 `undefined`를 할당해 초기화한다.
 
@@ -58,16 +58,16 @@ var result = 10 + 20;
 
 자바스크립트 엔진은 변수 선언과 값의 할당을 하나의 문으로 단축 표현해도 변수 선언과 값의 할당을 2개의 문으로 나누어 각각 실행한다. **변수 선언은 소스코드가 순차적으로 실행되는 시점인 런타임 이전에 먼저 실행되지만 값의 할당은 소스코드가 순차적으로 실행되는 시점인 런타임에 실행된다.**
 
-![variable-allocations](./images/variable-allocations.png)
+![변수 선언과 값의 할당 전후 메모리 상태](./images/variable-allocations.png)
 
 이전 값 `undefined`가 저장되어 있던 메모리 공간을 지우고 그 메모리 공간에 할당 값 80을 새롭게 저장하는 것이 아니라 새로운 메모리 공간을 확보하고 그곳에 할당 값 80을 저장한다는 점에 주의하자.
 
 ## 4.6 값의 재할당
 
-![variable-reallocation](./images/variable-reallocation.png)
+![변수 선언, 할당, 재할당에 따른 메모리 상태 변화](./images/variable-reallocation.png)
 
 현재 `score` 변수의 값은 90이다. `score` 변수의 이전 값인 `undefined`와 80은 어떤 변수도 값으로 갖고 있지 않다. 다시 말해, 어떤 식별자와도 연결되어 있지 않다. 이것은 `undefined`와 80이 더 이상 필요하지 않다는 것을 의미한다. 아무도 사용하고 있지 않으니 필요하지 않은 것이다. 이러한 불필요한 값들은 가비지 콜렉터에 의해 메모리에서 자동 해제된다. 단, 메모리에서 언제 해제될지는 예측할 수 없다.
 
-![garbage-collector](./images/garbage-collector.png)
+![가비지 콜렉터 설명](./images/garbage-collector.png)
 
-![unmanaged-language-managed-language](./images/unmanaged-language-managed-language.png)
+![언매니지드 언어와 매니지드 언어의 차이 설명](./images/unmanaged-language-managed-language.png)

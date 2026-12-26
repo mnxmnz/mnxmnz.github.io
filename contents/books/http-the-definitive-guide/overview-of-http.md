@@ -21,7 +21,7 @@ HTTP는 신뢰성 있는 데이터 전송 프로토콜을 사용하기 때문에
 
 웹 서버는 모든 HTTP 객체 데이터에 MIME 타입을 붙인다. 웹 브라우저는 서버로부터 객체를 돌려받을 때, 다룰 수 있는 객체인지 MIME 타입을 통해 확인한다.
 
-![media-type-mime-type](./images/01/media-type-mime-type.png)
+![서버가 MIME 타입을 담은 Content-type 헤더와 함께 응답하는 모습](./images/01/media-type-mime-type.png)
 
 MIME 타입은 사선(/)으로 구분된 주 타입(primary object type)과 부 타입(specific subtype)으로 이루어진 문자열 라벨이다.
 
@@ -36,7 +36,7 @@ MIME 타입은 사선(/)으로 구분된 주 타입(primary object type)과 부 
 
 서버 리소스 이름은 통합 자원 식별자(Uniform Resource Identifier), 혹은 URI로 불린다. 정보 리소스를 고유하게 식별하고 위치를 지정할 수 있다.
 
-![uri](./images/01/uri.png)
+![URI가 HTTP 프로토콜, 서버, 리소스를 가리키는 방식](./images/01/uri.png)
 
 ### 1.3.3 URL
 
@@ -52,7 +52,7 @@ MIME 타입은 사선(/)으로 구분된 주 타입(primary object type)과 부 
 
 HTTP 트랜잭션은 요청 명령과 응답 결과로 구성되어 있다.
 
-![http-transaction](./images/01/http-transaction.png)
+![HTTP 요청 메시지와 응답 메시지로 이루어진 트랜잭션](./images/01/http-transaction.png)
 
 ### 1.4.1 메서드
 
@@ -83,7 +83,7 @@ HTTP는 각 숫자 상태 코드에 텍스트로 된 "사유 구절"도 함께 �
 
 ### 1.4.3 웹 페이지는 여러 객체로 이루어질 수 있다
 
-웹 브라우저는 시각적으로 풍부한 웹 페이지를 가져올 때 대량의 HTTP 트랜잭션을 수행한다. 페이지 레이아웃을 서술하는 HTML '뼈대'를 한 번의 트랜잭션으로 가져온 뒤, 첨부된 이미지, 그래픽 조각, 자바 애플릿 등을 가져오기 위해 추가로 HTTP 트랜잭션들을 수행한다.
+웹 브라우저는 시각적으로 풍부한 웹 페이지를 가져올 때 대량의 HTTP 트랜잭션을 수행한다. 페이지 레이아웃을 서술하는 HTML ‘뼈대’를 한 번의 트랜잭션으로 가져온 뒤, 첨부된 이미지, 그래픽 조각, 자바 애플릿 등을 가져오기 위해 추가로 HTTP 트랜잭션들을 수행한다.
 
 ## 1.5 메시지
 
@@ -95,7 +95,7 @@ HTTP 메시지는 다음의 세 부분으로 이루어진다.
 
 ### 1.5.1 간단한 메시지의 예
 
-![http-message](./images/01/http-message.png)
+![시작줄, 헤더, 본문으로 이루어진 HTTP 요청 메시지와 응답 메시지](./images/01/http-message.png)
 
 ## 1.6 TCP 커넥션
 
@@ -121,7 +121,7 @@ TCP는 다음을 제공한다.
 - **네트워크를 위한 링크 인터페이스**: 데이터 링크 계층
 - **물리적인 네트워크 하드웨어**: 물리 계층
 
-![osi-model-7-layers](./images/01/osi-model-7-layers.png)
+![물리 계층부터 애플리케이션 계층까지 OSI 7계층](./images/01/osi-model-7-layers.png)
 
 ### 1.6.2 접속, IP 주소 그리고 포트번호
 
@@ -141,7 +141,7 @@ http://www.netscape.com/index.html
 - 두 번째 URL은 도메인 이름 혹은 호스트 명이 있다. 호스트 명은 IP 주소에 대해 이해하기 쉬운 형태의 별명이다. 호스트 명은 DNS를 통해 IP로 변환할 수 있다.
 - 세 번째 URL은 포트번호가 없다. 포트번호가 없는 경우에는 기본값 80으로 가정한다.
 
-![connecting-to-the-server-through-a-web-browser](./images/01/connecting-to-the-server-through-a-web-browser.png)
+![브라우저가 URL로 서버에 접속해 응답을 받기까지의 과정](./images/01/connecting-to-the-server-through-a-web-browser.png)
 
 1. 웹 브라우저는 서버의 URL에서 호스트 명을 추출한다.
 2. 웹 브라우저는 서버의 호스트 명을 IP로 변환한다.

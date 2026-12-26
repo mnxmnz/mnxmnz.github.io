@@ -5,7 +5,7 @@ order: 9
 
 ## 9.1 top 타입
 
-![top-type-bottom-type](./images/top-type-bottom-type.png)
+![top 타입과 bottom 타입의 관계를 나타낸 집합 다이어그램](./images/top-type-bottom-type.png)
 
 top 타입은 시스템에서 가능한 모든 값을 나타낸다. 모든 타입은 top 타입에 할당할 수 있다.
 

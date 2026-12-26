@@ -11,7 +11,7 @@ order: 3
 
 ### 3.1.1 메시지는 원 서버 방향을 인바운드로 하여 송신된다
 
-![inbound-outbound](./images/03/inbound-outbound.png)
+![인바운드 요청과 아웃바운드 응답이 프락시 세 대를 거치는 흐름](./images/03/inbound-outbound.png)
 
 트랜잭션 방향
 
@@ -20,7 +20,7 @@ order: 3
 
 ### 3.1.2 다운스트림으로 흐르는 메시지
 
-![downstream](./images/03/downstream.png)
+![요청과 응답 메시지가 모두 다운스트림으로 흐르는 모습](./images/03/downstream.png)
 
 요청/응답에 관계없이 모든 메시지는 다운스트림으로 흐름
 

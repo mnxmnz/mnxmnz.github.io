@@ -8,13 +8,13 @@ thumbnail: './images/feconf-2022-review/thumbnail.jpeg'
 
 ## 들어가며
 
-![feconf](./images/feconf-2022-review/feconf-2022-photo.jpeg)
+![FEConf 2022 행사장 전광판](./images/feconf-2022-review/feconf-2022-photo.jpeg)
 
 프론트엔드 개발 컨퍼런스인 [FEConf 2022](https://2022.feconf.kr/) 참석 후기입니다. 운 좋게 티켓팅에 성공하여 평소 가보고 싶었던 컨퍼런스에 오프라인으로 참석할 수 있었습니다.
 
-![feconf-2022-track](./images/feconf-2022-review/feconf-2022-track.jpeg)
+![FEConf 2022 Track A와 Track B의 세션 시간표](./images/feconf-2022-review/feconf-2022-track.jpeg)
 
-<em>사진 출처: <a href="https://2022.feconf.kr" target="_blank" rel="noreferrer noopener" aria-label="feconf">2022.feconf.kr</a></em>
+_사진 출처: [2022.feconf.kr](https://2022.feconf.kr)_
 
 FEConf 2022는 10월 8일 토요일에 잠실 롯데타워에서 진행되었습니다. 정해진 시간대마다 A트랙과 B트랙의 세션 중 하나를 선택해서 듣는 방식이었습니다. [FEConf Korea 유튜브](https://www.youtube.com/@feconfkorea/videos)에서 발표 내용을 확인하실 수 있습니다.
 
@@ -26,7 +26,7 @@ FEConf 2022는 10월 8일 토요일에 잠실 롯데타워에서 진행되었습
 
 ### 1-1. ReScript?
 
-![feconf-2022-rescript-vs-javascript](./images/feconf-2022-review/feconf-2022-rescript-vs-javascript.jpeg)
+![ReScript 코드와 컴파일된 자바스크립트를 나란히 보여 주는 플레이그라운드 화면](./images/feconf-2022-review/feconf-2022-rescript-vs-javascript.jpeg)
 
 ReScript 는 **JavaScript 로 컴파일되는 강력한 타입 언어**입니다.
 
@@ -48,13 +48,13 @@ JavaScript 와 ReScript 의 차이점은 다음과 같습니다.
 
 타입 어노테이션 없이 모든 표현식의 타입을 **힌들리-밀너 타입 추론**으로 확인합니다.
 
-![feconf-2022-hindley-milner](./images/feconf-2022-review/feconf-2022-hindley-milner.jpeg)
+![ReScript가 연산자로 함수의 타입을 추론한 결과](./images/feconf-2022-review/feconf-2022-hindley-milner.jpeg)
 
-<em>사진 출처: <a href="https://youtu.be/208ZBisLuXw" target="_blank" rel="noreferrer noopener" aria-label="ReScript">ReScript 같이 해요</a></em>
+_사진 출처: [ReScript 같이 해요](https://youtu.be/208ZBisLuXw)_
 
 값의 형태가 맞는 레코드 타입 선언을 찾습니다. 예시를 통해 알아보겠습니다.
 
-![feconf-2022-record-type](./images/feconf-2022-review/feconf-2022-record-type.jpeg)
+![ReScript 레코드 타입의 필수 필드가 빠져 타입 에러가 난 화면](./images/feconf-2022-review/feconf-2022-record-type.jpeg)
 
 `int` 타입인 `age`, `string` 타입인 `name` 을 필드로 갖는 `person` 이라는 레코드 타입을 선언하고 `data` 에 `age` 필드만 작성하면 타입 에러가 발생합니다. `name` 필드가 선언되지 않았다는 에러입니다. 즉, 어노테이션 없이도 `data` 는 자동으로 `person` 이라는 타입으로 추론이 된 것입니다.
 
@@ -66,9 +66,9 @@ JavaScript 와 ReScript 의 차이점은 다음과 같습니다.
 
 ### 2-1. 모노레포란?
 
-![feconf-2022-monorepo-polyrepo](./images/feconf-2022-review/feconf-2022-monorepo-polyrepo.jpeg)
+![모노레포와 폴리레포의 구조 비교](./images/feconf-2022-review/feconf-2022-monorepo-polyrepo.jpeg)
 
-<em>사진 출처: <a href="https://monorepo.tools" target="_blank" rel="noreferrer noopener" aria-label="monorepo-polyrepo">monorepo.tools</a></em>
+_사진 출처: [monorepo.tools](https://monorepo.tools)_
 
 > 모노레포란 **잘 정의된 관계를 가진, 여러 개의 독립적인 프로젝트들이 있는 하나의 레포지토리**입니다.
 
@@ -96,57 +96,57 @@ JavaScript 와 ReScript 의 차이점은 다음과 같습니다.
 
 #### 2-3-1. Local computation caching
 
-![feconf-2022-local-computation-caching](./images/feconf-2022-review/feconf-2022-local-computation-caching.jpeg)
+![처음 실행한 명령의 결과를 저장해 두 번째 실행에 쓰는 로컬 캐싱 구조](./images/feconf-2022-review/feconf-2022-local-computation-caching.jpeg)
 
-<em>사진 출처: <a href="https://monorepo.tools" target="_blank" rel="noreferrer noopener" aria-label="local-computation-caching">monorepo.tools</a></em>
+_사진 출처: [monorepo.tools](https://monorepo.tools)_
 
 하나의 시스템에서 같은 것을 **두 번 빌드하거나 테스트하지 않습니다**.
 
 #### 2-3-2. Local task orchestration
 
-![feconf-2022-local-task-orchestration](./images/feconf-2022-review/feconf-2022-local-task-orchestration.jpeg)
+![의존 순서를 지키며 작업을 병렬로 실행하는 로컬 작업 오케스트레이션](./images/feconf-2022-review/feconf-2022-local-task-orchestration.jpeg)
 
-<em>사진 출처: <a href="https://monorepo.tools" target="_blank" rel="noreferrer noopener" aria-label="local-task-orchestration">monorepo.tools</a></em>
+_사진 출처: [monorepo.tools](https://monorepo.tools)_
 
 여러 작업을 **병렬로 실행**합니다.
 
 #### 2-3-3. Distributed computation caching
 
-![feconf-2022-distributed-computation-caching](./images/feconf-2022-review/feconf-2022-distributed-computation-caching.jpeg)
+![로컬과 CI가 실행 결과 캐시를 공유하는 분산 캐싱 구조](./images/feconf-2022-review/feconf-2022-distributed-computation-caching.jpeg)
 
-<em>사진 출처: <a href="https://monorepo.tools" target="_blank" rel="noreferrer noopener" aria-label="distributed-computation-caching">monorepo.tools</a></em>
+_사진 출처: [monorepo.tools](https://monorepo.tools)_
 
 서로 다른 환경에서도 **캐시를 공유**합니다.
 
 #### 2-3-4. Detecting affected projects / packages
 
-![feconf-2022-detecting-affected-projects-packages](./images/feconf-2022-review/feconf-2022-detecting-affected-projects-packages.jpeg)
+![코드 변경에 영향을 받는 패키지만 표시한 의존성 트리](./images/feconf-2022-review/feconf-2022-detecting-affected-projects-packages.jpeg)
 
-<em>사진 출처: <a href="https://monorepo.tools" target="_blank" rel="noreferrer noopener" aria-label="detecting-affected-projects-packages">monorepo.tools</a></em>
+_사진 출처: [monorepo.tools](https://monorepo.tools)_
 
 변경 사항의 영향을 받을 수 있는 항목을 결정하여 **영향을 받는 프로젝트만 빌드하거나 테스트**합니다.
 
 #### 2-3-5. Source code sharing
 
-![feconf-2022-source-code-sharing](./images/feconf-2022-review/feconf-2022-source-code-sharing.jpeg)
+![여러 팀이 소스 코드를 공유하는 구조](./images/feconf-2022-review/feconf-2022-source-code-sharing.jpeg)
 
-<em>사진 출처: <a href="https://monorepo.tools" target="_blank" rel="noreferrer noopener" aria-label="source-code-sharing">monorepo.tools</a></em>
+_사진 출처: [monorepo.tools](https://monorepo.tools)_
 
 **개별 소스 코드를 쉽게 공유**할 수 있습니다.
 
 #### 2-3-6. Code generation
 
-![feconf-2022-code-generation](./images/feconf-2022-review/feconf-2022-code-generation.jpeg)
+![코드 생성으로 모노레포의 폴더 구조를 만드는 과정](./images/feconf-2022-review/feconf-2022-code-generation.jpeg)
 
-<em>사진 출처: <a href="https://monorepo.tools" target="_blank" rel="noreferrer noopener" aria-label="code-generation">monorepo.tools</a></em>
+_사진 출처: [monorepo.tools](https://monorepo.tools)_
 
 **코드 생성을 위한 기본적인 지원**을 합니다.
 
 #### 2-3-7. Project constraints and visibility
 
-![feconf-2022-project-constrains-and-visibility](./images/feconf-2022-review/feconf-2022-project-constrains-and-visibility.jpeg)
+![팀마다 접근할 수 있는 프로젝트를 제한한 의존성 트리](./images/feconf-2022-review/feconf-2022-project-constrains-and-visibility.jpeg)
 
-<em>사진 출처: <a href="https://monorepo.tools" target="_blank" rel="noreferrer noopener" aria-label="project-constrains-and-visibility">monorepo.tools</a></em>
+_사진 출처: [monorepo.tools](https://monorepo.tools)_
 
 레포지토리 내에서 **종속성 관계를 제한하는 규칙을 정의**합니다. 일부 프로젝트를 팀 전용으로 표시하여 다른 프로젝트에 의존하지 않도록 설정할 수 있습니다. 사용된 기술(예: React 또는 Nest.js)을 기반으로 프로젝트를 표시하고 백엔드 프로젝트가 프론트엔드 프로젝트를 가져오지 않도록 설정할 수 있습니다.
 
@@ -156,9 +156,9 @@ JavaScript 와 ReScript 의 차이점은 다음과 같습니다.
 
 ### 3-1. UX 개발자
 
-![feconf-2022-ux-dev](./images/feconf-2022-review/feconf-2022-ux-dev.jpeg)
+![프로토타이핑을 중심으로 한 UX 개발자의 업무 영역](./images/feconf-2022-review/feconf-2022-ux-dev.jpeg)
 
-<em>사진 출처: <a href="https://youtu.be/GF_3kGzJpCA" target="_blank" rel="noreferrer noopener" aria-label="ux-dev">UX 개발자, 대형 서비스 빠르게 프로토타입하기</a></em>
+_사진 출처: [UX 개발자, 대형 서비스 빠르게 프로토타입하기](https://youtu.be/GF_3kGzJpCA)_
 
 UX 개발자의 역할은 다음과 같습니다.
 
@@ -168,9 +168,9 @@ UX 개발자의 역할은 다음과 같습니다.
 
 ### 3-2. 프로토타입
 
-![feconf-2022-about-prototype](./images/feconf-2022-review/feconf-2022-about-prototype.jpeg)
+![프리토타입, 디자인 프로토타입, 개발 프로토타입의 복잡도 비교](./images/feconf-2022-review/feconf-2022-about-prototype.jpeg)
 
-<em>사진 출처: <a href="https://youtu.be/GF_3kGzJpCA" target="_blank" rel="noreferrer noopener" aria-label="about-prototype">UX 개발자, 대형 서비스 빠르게 프로토타입하기</a></em>
+_사진 출처: [UX 개발자, 대형 서비스 빠르게 프로토타입하기](https://youtu.be/GF_3kGzJpCA)_
 
 프로토타입은 **새로운 컴퓨터 시스템이나 소프트웨어의 설계 또는 성능, 구현 가능성, 운용 가능성을 평가하거나 요구 사항을 좀 더 잘 이해하고 결정하기 위하여 전체적인 기능을 간략한 형태로 구현한 시제품**입니다.
 
@@ -182,9 +182,9 @@ UX 개발자의 역할은 다음과 같습니다.
 
 ### 3-3. UX 개발 프로토타입
 
-![feconf-2022-ux-prototype](./images/feconf-2022-review/feconf-2022-ux-prototype.jpeg)
+![목업, 컴포넌트, 실제 환경으로 나눈 UX 개발 프로토타입의 종류](./images/feconf-2022-review/feconf-2022-ux-prototype.jpeg)
 
-<em>사진 출처: <a href="https://youtu.be/GF_3kGzJpCA" target="_blank" rel="noreferrer noopener" aria-label="ux-prototype">UX 개발자, 대형 서비스 빠르게 프로토타입하기</a></em>
+_사진 출처: [UX 개발자, 대형 서비스 빠르게 프로토타입하기](https://youtu.be/GF_3kGzJpCA)_
 
 UX 개발 프로토타입의 목업 환경, 컴포넌트 환경, 실제 환경에 대해 알아보겠습니다.
 

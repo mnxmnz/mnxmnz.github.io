@@ -92,7 +92,7 @@ Number.isNaN(10); // -> false
 Number.isNaN(1 + undefined); // -> true
 ```
 
-![object-is](./images/object-is.png)
+![Object.is 메서드와 일치 비교 연산자의 차이 설명](./images/object-is.png)
 
 ```js
 -0 === +0; // -> true
@@ -114,7 +114,7 @@ Object.is(NaN, NaN); // -> true
 
 ## 7.4 삼항 조건 연산자
 
-![ternary-operator](./images/ternary-operator.png)
+![삼항 조건 연산자의 평가 결과가 정해지는 흐름](./images/ternary-operator.png)
 
 ```js
 var x = 2;
@@ -167,7 +167,7 @@ false && false; // -> false
 !'Hello'; // -> false
 ```
 
-![de-morgan](./images/de-morgan.png)
+![드 모르간의 법칙 설명과 예제](./images/de-morgan.png)
 
 ## 7.6 쉼표 연산자
 
@@ -251,7 +251,7 @@ num **= 2; // -> 25
 
 ## 7.10 그 외의 연산자
 
-![other-operators](./images/other-operators.png)
+![옵셔널 체이닝, null 병합, delete, new, instanceof, in 연산자를 정리한 표](./images/other-operators.png)
 
 ## 7.11 연산자의 부수 효과
 
@@ -280,9 +280,9 @@ console.log(o); // {}
 
 연산자 우선순위가 가장 높은 그룹 연산자를 사용하여 우선순위를 명시적으로 조절하는 것을 권장한다.
 
-![operators-priority-01](./images/operators-priority-01.png)
+![연산자 우선순위 1위부터 10위까지 정리한 표](./images/operators-priority-01.png)
 
-![operators-priority-02](./images/operators-priority-02.png)
+![연산자 우선순위 11위부터 16위까지 정리한 표](./images/operators-priority-02.png)
 
 ```js
 // 그룹 연산자를 사용하여 우선순위를 명시적으로 조절
@@ -291,4 +291,4 @@ console.log(o); // {}
 
 ## 7.13 연산자 결합 순서
 
-![operators-combination](./images/operators-combination.png)
+![좌항에서 우항, 우항에서 좌항으로 결합하는 연산자를 정리한 표](./images/operators-combination.png)
