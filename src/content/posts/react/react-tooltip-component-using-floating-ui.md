@@ -83,7 +83,7 @@ _툴팁 포지셔닝 정책 논의_
 
 ### 3-2. Floating UI 훅 및 미들웨어
 
-Floating UI 라이브러리에서 제공하는 `useFloating` 훅과 `autoUpdate`, `offset`, `flip`, `shift` 미들웨어를 적용했어요.
+Floating UI 라이브러리에서 제공하는 `useFloating` 훅과 `autoUpdate` 함수, `offset`, `flip`, `shift` 미들웨어를 적용했어요.
 
 - useFloating: 타겟 요소와 툴팁 요소의 위치 계산
 - autoUpdate: 스크롤이나 리사이즈 등으로 위치가 바뀔 때 툴팁 위치를 자동으로 다시 계산
@@ -106,6 +106,14 @@ _사진 출처: [techhub.iodigital.com](https://techhub.iodigital.com/articles/w
 - `role`: 스크린 리더에게 해당 요소가 툴팁이라는 것을 알리도록 설정
 - `aria-describedby`: 툴팁의 내용이 어떤 요소를 설명하는지 연결
 - `aria-hidden`: 툴팁이 보이지 않을 때 스크린 리더가 해당 내용을 읽지 않도록 설정
+
+처음 공개한 코드에는 접근성 오류가 세 가지 있어서 수정했어요.
+
+- 툴팁을 표시하는 대상에도 `role="tooltip"` 을 설정해서 스크린 리더에게 잘못된 역할을 알리고 있었어요. 툴팁 요소에만 남기고 제거했어요.
+- 모든 툴팁의 `id` 가 같아서 한 페이지에 툴팁이 여러 개 있으면 모두 첫 번째 툴팁의 설명과 연결됐어요. `useId` 로 툴팁마다 고유한 값을 생성하도록 변경했어요.
+- 키보드로 대상에 초점을 이동해도 툴팁이 열리지 않았어요. `onFocus` 와 `onBlur` 를 추가하고 초점이 있을 때 `Esc` 키로 닫을 수 있게 했어요.
+
+아직 남은 한계도 있어요. 마우스로 연 툴팁은 `Esc` 키로 닫을 수 없고, 툴팁 내용 위로 마우스를 옮기면 툴팁이 닫혀요. [WCAG 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) 기준을 충족하려면 두 가지 모두 개선이 필요해요.
 
 ### 3-5. 관리 포인트 최소화
 
@@ -133,9 +141,13 @@ React Tooltip 라이브러리에서는 툴팁 컴포넌트와 툴팁을 표시�
 ```tsx
 function Tooltip({ children, content, placement = TOOLTIP_PLACEMENTS.BOTTOM }: TooltipProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const tooltipId = useId();
 
-  const handleMouseEnter = () => setIsOpen(true);
-  const handleMouseLeave = () => setIsOpen(false);
+  const handleOpen = () => setIsOpen(true);
+  const handleClose = () => setIsOpen(false);
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Escape') handleClose();
+  };
 
   const { refs, floatingStyles } = useFloating({
     placement,
@@ -154,11 +166,13 @@ function Tooltip({ children, content, placement = TOOLTIP_PLACEMENTS.BOTTOM }: T
     <>
       <span
         ref={refs.setReference}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
+        onMouseEnter={handleOpen}
+        onMouseLeave={handleClose}
+        onFocus={handleOpen}
+        onBlur={handleClose}
+        onKeyDown={handleKeyDown}
         className={styles.wrapper}
-        aria-describedby="tooltip"
-        role="tooltip"
+        aria-describedby={tooltipId}
         tabIndex={0}
       >
         {children}
@@ -170,7 +184,7 @@ function Tooltip({ children, content, placement = TOOLTIP_PLACEMENTS.BOTTOM }: T
           data-placement={placement}
           className={`${styles.tooltip} ${isOpen ? styles.show : ''}`}
           role="tooltip"
-          id="tooltip"
+          id={tooltipId}
           aria-hidden={!isOpen}
         >
           <div>{content}</div>
