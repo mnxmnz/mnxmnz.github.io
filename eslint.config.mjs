@@ -13,6 +13,15 @@ import globals from 'globals';
 import { configs as tseslint } from 'typescript-eslint';
 
 const LAYERS = {
+  build: [
+    'components',
+    'domains',
+    'layouts',
+    'markdown',
+    'pages',
+    'queries',
+    'utils',
+  ],
   components: ['domains', 'layouts', 'markdown', 'pages', 'queries'],
   domains: ['layouts', 'markdown', 'pages', 'queries'],
   layouts: ['markdown', 'pages', 'queries'],
@@ -250,7 +259,7 @@ export default defineConfig(
   },
   {
     extends: [node.configs['flat/recommended-module']],
-    files: ['*.config.{mjs,ts}', 'src/markdown/**/*.ts'],
+    files: ['*.config.{mjs,ts}', 'src/{build,markdown}/**/*.ts'],
     settings: { n: { version: '>=26.0.0' } },
   },
 );

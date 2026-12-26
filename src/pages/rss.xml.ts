@@ -2,9 +2,8 @@ import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
 
 import { SITE } from '@/constants/site';
-import { renderPostHtml } from '@/queries/feed';
+import { renderFeedContent } from '@/queries/feed';
 import { getPosts, toPostLink } from '@/queries/posts';
-import { sanitizeFeedHtml } from '@/utils/sanitizeFeedHtml';
 import { toAbsoluteUrl } from '@/utils/url';
 
 export const GET: APIRoute = async () => {
@@ -16,7 +15,7 @@ export const GET: APIRoute = async () => {
       const link = toAbsoluteUrl(toPostLink(post).href);
 
       return {
-        content: sanitizeFeedHtml(await renderPostHtml(post), link),
+        content: await renderFeedContent(post, link),
         description: summary,
         link,
         pubDate: date,

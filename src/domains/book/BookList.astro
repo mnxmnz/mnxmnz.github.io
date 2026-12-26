@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 
 import { slug } from 'github-slugger';
 
+import bookFilter from './bookFilter?url&no-inline';
+
 import Card from '@/components/Card.astro';
 import CategoryFilter from '@/components/CategoryFilter.astro';
 import Eyebrow from '@/components/Eyebrow.astro';
@@ -19,6 +21,8 @@ const { books, categories } = Astro.props;
 ---
 
 <div id="books">
+  <script is:inline src={bookFilter}></script>
+
   <CategoryFilter allHref={SECTIONS.books.href} categories={categories} />
 
   <ul>

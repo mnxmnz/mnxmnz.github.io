@@ -1,6 +1,8 @@
 import { getImage } from 'astro:assets';
 
 import type { ImageMetadata } from 'astro';
+import type { Transformer } from 'sanitize-html';
+import sanitizeHtml from 'sanitize-html';
 import { defineHastPlugin, markdownToHtml } from 'satteri';
 
 type PostSource = Readonly<{
@@ -13,10 +15,40 @@ const IMAGES = import.meta.glob<ImageMetadata>(
   { eager: true, import: 'default' },
 );
 
-export async function renderPostHtml({
-  body = '',
-  filePath = '',
-}: PostSource): Promise<string> {
+function sanitizeFeedHtml(html: string, pageUrl: string): string {
+  const toAbsolute =
+    (attribute: string): Transformer =>
+    (tagName, attribs) => {
+      const path = attribs[attribute];
+
+      if (typeof path !== 'string') {
+        return { attribs, tagName };
+      }
+
+      const url = new URL(path, pageUrl);
+
+      return { attribs: { ...attribs, [attribute]: url.href }, tagName };
+    };
+
+  return sanitizeHtml(html, {
+    allowedAttributes: {
+      a: ['href'],
+      img: ['src', 'alt', 'width', 'height'],
+    },
+    allowedTags: [
+      ...sanitizeHtml.defaults.allowedTags.filter(tag => tag !== 'span'),
+      'details',
+      'img',
+      'summary',
+    ],
+    transformTags: { a: toAbsolute('href'), img: toAbsolute('src') },
+  });
+}
+
+export async function renderFeedContent(
+  { body = '', filePath = '' }: PostSource,
+  pageUrl: string,
+): Promise<string> {
   const images = defineHastPlugin({
     element: {
       filter: ['img'],
@@ -46,5 +78,5 @@ export async function renderPostHtml({
     hastPlugins: [images],
   });
 
-  return html;
+  return sanitizeFeedHtml(html, pageUrl);
 }

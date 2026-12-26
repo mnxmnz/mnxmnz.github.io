@@ -1,0 +1,17 @@
+---
+import Meta from './Meta.astro';
+
+type Props = {
+  date?: Date | undefined;
+  readingTime: number;
+};
+
+const { date, readingTime } = Astro.props;
+
+const isoDate = date?.toISOString().slice(0, 'YYYY-MM-DD'.length) ?? '';
+---
+
+<Meta>
+  {isoDate && <time datetime={isoDate}>{isoDate.replaceAll('-', '.')}</time>}
+  <span>{readingTime} min read</span>
+</Meta>
