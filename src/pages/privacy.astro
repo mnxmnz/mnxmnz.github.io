@@ -6,7 +6,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  description="김민지 블로그의 정보 수집 항목, 이용 목적, 보관 기간, 수집 거부 방법을 안내합니다."
+  description="김민지 블로그의 개인정보 수집 항목과 보관 기간 및 거부 방법을 안내합니다."
   noindex
   title="개인정보처리방침"
 >
@@ -14,38 +14,29 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     <PageTitle>개인정보처리방침</PageTitle>
 
     <Prose>
-      <p>
-        이 블로그는 방문 현황 파악과 의견 접수에 필요한 최소한의 정보만
-        수집합니다. 회원가입, 댓글, 광고는 운영하지 않습니다.
-      </p>
-
       <h2>방문 분석</h2>
       <p>
         글과 화면을 개선하기 위해 Google Analytics로 방문 현황을 분석합니다.
-        수집한 정보는 광고에 이용하지 않습니다.
       </p>
       <table>
         <tbody>
           <tr>
             <th scope="row">수집 항목</th>
             <td>
-              방문한 페이지, 유입 경로, 스크롤, 외부 링크 클릭, 대략적인 지역,
-              언어, 기기 및 브라우저 정보
+              방문한 페이지와 유입 경로, 방문 일시와 체류 시간, 스크롤과 외부
+              링크 클릭 여부, 국가와 도시 (IP 주소로 추정), 기기 모델과
+              운영체제, 브라우저와 언어 설정 및 화면 해상도
             </td>
           </tr>
           <tr>
             <th scope="row">쿠키</th>
-            <td>
-              _ga (방문자 구분), _ga_* (방문 상태 유지). 유효 기간은 최대
-              2년입니다.
-            </td>
+            <td>방문자 구분용 _ga와 방문 상태 유지용 _ga_* (최대 2년)</td>
           </tr>
           <tr>
             <th scope="row">보관 기간</th>
             <td>
-              방문 기록은 2개월, 방문자 구분 정보는 마지막 방문일부터 14개월간
-              보관합니다. 이후 자동 삭제되며, 방문자를 구분할 수 없는 통계만
-              유지됩니다.
+              방문 기록은 2개월, 방문자 구분 정보는 마지막 방문일부터 14개월 후
+              자동 삭제
             </td>
           </tr>
           <tr>
@@ -62,60 +53,37 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
               )
             </td>
           </tr>
+          <tr>
+            <th scope="row">거부 방법</th>
+            <td>
+              브라우저 설정에서 쿠키 차단 또는&nbsp;
+              <a
+                href="https://tools.google.com/dlpage/gaoptout?hl=ko"
+                rel="noreferrer noopener"
+                target="_blank"
+              >
+                Google Analytics 차단 부가 기능
+              </a>
+              &nbsp;설치
+            </td>
+          </tr>
         </tbody>
       </table>
 
       <h2>의견 접수</h2>
       <p>
-        의견은&nbsp;
         <a href={FEEDBACK_URL} rel="noreferrer noopener" target="_blank">
           Google Forms 설문
         </a>
-        으로 접수하며, 제출 시 작성한 내용과 이메일 주소가 기록됩니다. 기록된
-        정보는 의견 확인과 블로그 개선에만 이용하고, 요청 시 삭제합니다.
+        을 제출하면 작성한 내용과 이메일 주소가 기록됩니다. 의견 확인과 블로그
+        개선에만 이용하며 삭제 요청 시까지 보관합니다.
       </p>
-
-      <h2>접속 기록</h2>
-      <p>
-        이 블로그의 호스팅 서비스인 GitHub Pages는 보안을 위해 방문자의 IP
-        주소를 기록합니다. 해당 기록은&nbsp;
-        <a
-          href="https://docs.github.com/ko/site-policy/privacy-policies/github-general-privacy-statement"
-          rel="noreferrer noopener"
-          target="_blank"
-        >
-          GitHub 개인정보처리방침
-        </a>
-        에 따라 관리됩니다.
-      </p>
-
-      <h2>수집 거부</h2>
-      <p>
-        다음 방법으로 방문 분석을 거부할 수 있습니다. 거부하더라도 블로그
-        이용에는 제한이 없습니다.
-      </p>
-      <ul>
-        <li>브라우저 설정에서 쿠키 차단</li>
-        <li>
-          <a
-            href="https://tools.google.com/dlpage/gaoptout?hl=ko"
-            rel="noreferrer noopener"
-            target="_blank"
-          >
-            Google Analytics 차단 부가 기능
-          </a>
-          &nbsp;설치
-        </li>
-      </ul>
 
       <h2>문의</h2>
-      <p>개인정보 관련 문의와 열람 및 삭제 요청은 아래 이메일로 접수합니다.</p>
-      <ul>
-        <li>운영자: {AUTHOR.name}</li>
-        <li>
-          이메일:&nbsp;<a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>
-        </li>
-      </ul>
+      <p>
+        개인정보 관련 문의와 열람 및 삭제 요청은 운영자 {AUTHOR.name}의 이메일(
+        <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>)로 접수합니다.
+      </p>
       <p>시행일: 2026년 12월 26일</p>
     </Prose>
   </article>
