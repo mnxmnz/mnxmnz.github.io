@@ -27,20 +27,6 @@ new WithMethod().myMethod === new WithMethod().myMethod; // true
 
 값이 함수인 속성을 선언하는 방식도 있다. 이렇게 하면 클래스의 인스턴스당 새로운 함수가 생성되며 항상 클래스 인스턴스를 가리켜야 하는 화살표 함수에서 this 스코프를 사용하면 클래스 인스턴스당 새로운 함수를 생성하는 시간과 메모리 비용 측면에서 유용할 수 있다.
 
-```ts
-class WithProperty {
-  myProperty: () => {
-    // ERROR: 속성 'myProperty'은(는) 이니셜라이저가 없고 생성자에 할당되어 있지 않습니다.
-    // ...
-  };
-}
-
-new WithMethod().myProperty === new WithMethod().myProperty;
-// ERROR: 'WithMethod' 형식에 'myProperty' 속성이 없습니다.
-```
-
-함수 속성에는 클래스 메서드와 독립 함수의 동일한 구문을 사용해 매개변수와 반환 타입을 지정할 수 있다. 함수 속성은 클래스 멤버로 할당된 값이고 그 값은 함수이다.
-
 ### 8.2.2 초기화 검사
 
 엄격한 컴파일러 설정이 활성화된 상태에서 타입스크립트는 undefined 타입으로 선언된 각 속성이 생성자에서 할당되었는지 확인한다. 이와 같은 엄격한 초기화 검사는 클래스 속성에 값을 할당하지 않는 실수를 예방할 수 있어 유용하다.
@@ -57,8 +43,6 @@ class WithValue {
   }
 }
 ```
-
-엄격한 초기화 검사가 없다면 비록 타입 시스템이 undefined 값에 접근할 수 없다고 말할지라도 클래스 인스턴스는 undefined 값에 접근할 수 있다.
 
 ### 8.2.3 선택적 속성
 
@@ -127,24 +111,6 @@ class Slacker implements Learner {
 }
 ```
 
-인터페이스를 구현하는 것으로 클래스를 만들어도 클래스가 사용되는 방식은 변경되지 않는다. 클래스가 이미 인터페이스와 일치하는 경우 타입스크립트의 타입 검사기는 인터페이스의 인스턴스가 필요한 곳에서 해당 인스턴스를 사용할 수 있도록 허용한다. 타입스크립트는 인터페이스에서 클래스의 메서드 또는 속성 타입을 유추하지 않는다.
-
-```ts
-interface Learner {
-  name: string;
-  study(hours: number): void;
-}
-
-class Student implements Learner {
-  name;
-  // ERROR: 'name' 멤버에는 암시적으로 'any' 형식이 포함됩니다.
-
-  study(hours) {
-    // ERROR: 'hours' 매개 변수에는 암시적으로 'any' 형식이 포함됩니다.
-  }
-}
-```
-
 인터페이스를 구현하는 것은 순전히 안정성 검사를 위해서이다. 모든 인터페이스 멤버를 클래스 정의로 복사하지 않는다. 대신 인터페이스를 구현하면 클래스 인터페이스가 사용되는 곳에서 나중에 타입 검사기로 신호를 보내고 클래스 정의에서 표면적인 타입 오류가 발생한다.
 
 ## 8.5 클래스 확장
@@ -200,29 +166,6 @@ class FailingAnnouncer extends GradeAnnouner {
 }
 ```
 
-자바스크립트 규칙에 따르면 하위 클래스의 생성자는 this 또는 super에 접근하기 전에 반드시 기본 클래스의 생성자를 호출해야 한다. 타입스크립트는 super()를 호출하기 전에 this 또는 super에 접근하려고 하는 경우 타입 오류를 보고한다.
-
-```ts
-class GradesTally {
-  grades: number[] = [];
-
-  addGrades(...grades: number[]) {
-    this.grades.push(...grades);
-    return this.grades.length;
-  }
-}
-
-class ContinuedGradesTally extends GradesTally {
-  constructor(previousGrades: number[]) {
-    this.grades = [...previousGrades]; // ERROR: 파생 클래스의 생성자에서 'this'에 액세스하기 전에 'super'를 호출해야 합니다.
-
-    super();
-
-    console.log('Starting with length', this.grades.length); // OK
-  }
-}
-```
-
 ## 8.6 추상 클래스
 
 추상화하려는 클래스 이름과 메서드 앞에 타입스크립트의 abstract 키워드를 추가한다. 이러한 추상화 메서드 선언은 추상화 기본 클래스에서 메서드의 본문을 제공하는 것을 건너뛰고 대신 인터페이스와 동일한 방식으로 선언된다.
@@ -252,15 +195,6 @@ class Absence extends School {
 
 구현이 존재한다고 가정할 수 있는 일부 메서드에 대한 정의가 없기 때문에 추상 클래스를 직접 인스턴스화할 수 없다. 추상 클래스가 아닌 클래스만 인스턴스화할 수 있다.
 
-```ts
-let school: School;
-
-school = new Preschool('Sunnyside Daycare'); // OK
-
-school = new School('somewhere else');
-// ERROR: 추상 클래스의 인스턴스를 만들 수 없습니다.
-```
-
 ## 8.7 멤버 접근성
 
 자바스크립트에서는 클래스 멤버 이름 앞에 `#`을 추가해 private 클래스 멤버임을 나타낸다. private 클래스 멤버는 해당 클래스 인스턴스에서만 접근할 수 있다. 자바스크립트 런타임은 클래스 외부 코드 영역에서 private 메서드나 속성에 접근하려고 하면 오류를 발생시킴으로써 프라이버시를 강화한다.
@@ -272,26 +206,3 @@ school = new School('somewhere else');
 - private: 클래스 내부에서만 접근 가능
 
 타입스크립트의 멤버 접근성은 타입 시스템에서만 존재하는 반면 자바스크립트의 private 선언은 런타임에도 존재한다는 점이 주요 차이점이다. protected 또는 private으로 선언된 타입스크립트 클래스 멤버는 명시적으로 또는 암묵적으로 public으로 선언된 것처럼 동일한 자바스크립트 코드로 컴파일된다. 인터페이스와 타입 애너테이션처럼 접근성 키워드는 자바스크립트로 컴파일될 때 제거된다. 자바스크립트 런타임에서는 # private 필드만 진정한 private이다.
-
-접근성 제한자는 readonly와 함께 표시할 수 있다. readonly와 명시적 접근성 키워드로 멤버를 선언하려면 접근성 키워드를 먼저 적어야 한다.
-
-```ts
-class TwoKeywords {
-  private readonly name: string;
-
-  constructor() {
-    this.name = 'Anne Sullivan'; // OK
-  }
-
-  log() {
-    console.log(this.name); // OK
-  }
-}
-
-const two = new TwoKeywords();
-
-two.name = 'Savitribai Phule';
-// ERROR
-// 'name' 속성은 private이며 'TwoKeywords' 클래스 내에서만 액세스할 수 있습니다.
-// 읽기 전용 속성이므로 'name'에 할당할 수 없습니다.
-```

@@ -13,8 +13,6 @@ function sing(song: string) {
 }
 ```
 
-코드를 유효한 타입스크립트 구문으로 만들기 위해 함수 매개변수에 적절한 타입 애너테이션을 추가할 필요는 없다. 타입스크립트는 타입 오류로 오류를 계속 알리지만 이미 시작된 자바스크립트는 계속 실행된다.
-
 ### 5.1.1 필수 매개변수
 
 타입스크립트는 함수에 선언된 모든 매개변수가 필수라고 가정한다.
@@ -30,8 +28,6 @@ singTwo('I Will Survive', 'Higher Love'); // OK
 
 singTwo('Go Your Own Way', 'The CHain', 'Dreams'); // ERROR
 ```
-
-함수에 필수 매개변수를 제공하도록 강제하면 예상되는 모든 인숫값을 함수 내에 존재하도록 만들어 타입 안정성을 강화하는 데 도움이 된다. 모든 인숫값이 존재하는지 확인하지 못하면 이전 `singTwo` 함수가 `undefined`를 로그로 남기거나 인수를 무시하는 것과 같이 코드에서 예기치 못한 동작이 발생한다.
 
 ### 5.1.2 선택적 매개변수
 
@@ -55,21 +51,6 @@ announceSong('Chandelier', 'Sia'); // OK
 
 선택적 매개변수는 `| undefined`를 포함하는 유니언 타입 매개변수와는 다르다. `?`으로 표시된 선택적 매개변수가 아닌 매개변수는 값이 명시적으로 `undefined`일지라도 항상 제공되어야 한다.
 
-```ts
-function announceSongBy(song: string, singer: string | undefined) {
-  console.log(`Song: ${song}`);
-
-  if (singer) {
-    console.log(`Singer: ${singer}`);
-  }
-}
-
-announceSongBy('Greensleeves'); // ERROR
-
-announceSongBy('Greensleeves', undefined); // OK
-announceSongBy('Chandelier', 'Sia'); // OK
-```
-
 <aside>
 
 **선택적 매개변수 대신 `| undefined`를 포함하는 유니언 타입 매개변수 사용하면 유용한 상황?**
@@ -85,16 +66,6 @@ function announceSinger(singer?: string, song: string) {
   // ...
 }
 ```
-
-<aside>
-
-**선택적 매개변수는 반드시 마지막에 작성하는 이유**
-
-- 선택적 매개변수를 첫 번째 매개변수로 선언하고 그 뒤에 여러 개의 필수 매개변수를 선언하면
-- 함수를 사용할 때 첫 번째로 넘긴 값이 맨 처음에 작성한 옵셔널 매개변수인지
-- 아니면 두 번째로 선언한 필수 매개변수인지 명확하게 판단할 수 없다.
-
-</aside>
 
 <aside>
 
@@ -177,12 +148,6 @@ function singSongsRecursive(songs: string[], count = 0): number {
 ```
 
 ```ts
-const singSongsRecursive2 = (songs: string[], count = 0): number => {
-  return songs.length ? singSongsRecursive2(songs.slice(1), count + 1) : count;
-};
-```
-
-```ts
 function getSongRecordingDate(song: string): Date | undefined {
   switch (song) {
     case 'Strange Fruit':
@@ -250,18 +215,6 @@ function logSong(song: string | undefined): void {
 ```
 
 함수 타입 선언 시 void 반환 타입은 매우 유용하다. 함수 타입을 선언할 때 void를 사용하면 함수에서 반환되는 모든 값은 무시된다.
-
-```ts
-let songLogger: (song: string) => void;
-
-songLogger = song => {
-  console.log(`${song}`);
-};
-
-songLogger('Heart of Glass'); // OK
-```
-
-void 타입은 자바스크립트가 아닌 함수의 반환 타입을 선언하는 데 사용하는 타입스크립트 키워드이다. void 타입은 함수의 반환값이 자체적으로 반환될 수 있는 값도 아니고 사용하기 위한 것도 아니라는 표시이다.
 
 ### 5.4.2 never 반환 타입
 

@@ -73,22 +73,6 @@ values.push('');
 values[0] = 0;
 ```
 
-### 6.1.4 다차원 배열
-
-2차원 배열 또는 배열의 배열은 두 개의 `[]`(대괄호)를 갖는다.
-
-```ts
-let arrayOfArraysOfNumbers: number[][];
-
-arrayOfArraysOfNumbers = [
-  [1, 2, 3],
-  [2, 4, 6],
-  [3, 6, 9],
-];
-```
-
-다차원 배열 타입은 배열 타입에 새로운 개념을 도입한 게 아니다. 2차원 배열은 원래의 타입을 가지며 끝에 []가 있고 그 뒤에 []를 추가한다고 생각하면 쉽다.
-
 ## 6.2 배열 멤버
 
 타입스크립트는 배열의 멤버를 찾아서 해당 배열의 타입 요소를 되돌려주는 전형적인 인덱스 기반 접근 방식을 이해하는 언어이다.
@@ -98,15 +82,6 @@ const defenders = ['Clarenza', 'Dina'];
 
 // string
 const defender = defenders[0];
-```
-
-유니언 타입으로 된 배열의 멤버는 그 자체로 동일한 유니언 타입니다.
-
-```ts
-const soldiersOrDates = ['Deborah Sampson', new Date(1782, 6, 3)];
-
-// string | Date
-const soldierOrDate = soldiersOrDates[0];
 ```
 
 ### 6.2.1 주의 사항: 불안정한 멤버
@@ -124,14 +99,6 @@ withElements(["It's", 'over']);
 타입스크립트는 검색된 배열의 멤버가 존재하는지 의도적으로 확인하지 않는다.
 
 타입스크립트에는 배열 조회를 더 제한하고 타입을 안전하게 만드는 noUncheckedIndexedAccess 플래그가 있지만 이 플래그는 매우 엄격해서 대부분의 프로젝트에서 사용하지 않는다.
-
-<aside>
-
-**noUncheckedIndexedAccess 옵션을 default로 사용하지 않는 이유**
-
-- [noUncheckedIndexedAccess should be enabled by default in strict mode](https://github.com/microsoft/TypeScript/issues/49169)
-
-</aside>
 
 ## 6.3 스프레드와 나머지 매개변수
 
@@ -205,16 +172,6 @@ const pairLoose = [false, 123];
 const pairTupleLoose: [boolean, number] = pairLoose; // ERROR
 ```
 
-튜플 타입의 튜플에 얼마나 많은 멤버가 있는지 알고 있기 때문에 길이가 다른 튜플은 서로 할당할 수 없다.
-
-```ts
-const tupleThree: [boolean, number, string] = [false, 1583, 'Nzinga'];
-
-const tupleTwoExact: [boolean, number] = [tupleThree[0], tupleThree[1]];
-
-const tupleTwoExtra: [boolean, number] = tupleThree; // ERROR
-```
-
 #### 나머지 매개변수로서의 튜플
 
 튜플은 구체적인 길이와 요소 타입 정보를 가지는 배열로 간주되므로 함수에 전달할 인수를 저장하는 데 특히 유용하다. 타입스크립트는 `...` 나머지 매개변수로 전달된 튜플에 정확한 타입 검사를 제공할 수 있다.
@@ -237,24 +194,6 @@ const pairTupleCorrect: [string, number] = ['Amage', 1];
 logPair(...pairTupleCorrect); // OK
 ```
 
-나머지 매개변수 튜플을 사용하고 싶다면 여러 번 함수를 호출하는 인수 목록을 배열에 저장해 함께 사용할 수 있다.
-
-```ts
-function logTrio(name: string, value: [number, boolean]) {
-  console.log(`${name} has ${value[0]} (${value[1]})`);
-}
-
-const trios: [string, [number, boolean]][] = [
-  ['Amanitore', [1, true]],
-  ['Amanitores', [2, false]],
-  ['Ann E. Dunwoody', [3, false]],
-];
-
-trios.forEach(trio => logTrio(...trio)); // OK
-
-trios.forEach(logTrio); // ERROR
-```
-
 ### 6.4.2 튜플 추론
 
 타입스크립트는 생성된 배열을 튜플이 아닌 가변 길이의 배열로 취급한다.
@@ -273,14 +212,3 @@ const [firstChar, size] = firstCharAndSize('Gudit');
 #### 명시적 튜플 타입
 
 함수에 대한 반환 타입 애너테이션처럼 튜플 타입도 타입 애너테이션에 사용할 수 있다.
-
-```ts
-// 반환 타입: [string, number]
-function firstCharAndSizeExplicit(input: string): [string, number] {
-  return [input[0], input.length];
-}
-
-// firstChar 타입: string | number
-// size 타입: string | number
-const [firstChar, size] = firstCharAndSize('Cathay Williams');
-```
