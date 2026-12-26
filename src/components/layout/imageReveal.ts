@@ -1,6 +1,8 @@
 const BLUR_DIVISOR = 32;
 
-const TIMING = { duration: 400, easing: 'ease-out' };
+const TIMING = { duration: 200, easing: 'ease-out' };
+
+const NOTICEABLE_WAIT_MS = 100;
 
 function reveal(image: HTMLElement): void {
   const { borderRadius } = getComputedStyle(image);
@@ -20,11 +22,18 @@ const { matches: prefersReducedMotion } = matchMedia(
   '(prefers-reduced-motion: reduce)',
 );
 
+const startedAt = performance.now();
+
+const isPreviewNoticed = (): boolean =>
+  !document.hidden && performance.now() - startedAt > NOTICEABLE_WAIT_MS;
+
 if (!prefersReducedMotion) {
   for (const image of document.images) {
     if (!image.complete) {
       image.addEventListener('load', () => {
-        reveal(image);
+        if (isPreviewNoticed()) {
+          reveal(image);
+        }
       });
     }
   }
