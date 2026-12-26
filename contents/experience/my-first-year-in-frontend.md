@@ -14,25 +14,25 @@ thumbnail: './images/my-first-year-in-frontend/thumbnail.jpeg'
 
 ### 1-1. 첫 담당 서비스
 
-![mylight-and-zerobase](./images/my-first-year-in-frontend/my-first-year-in-frontend-mylight-zerobase-service.jpeg)
+![가벼운학습지와 제로베이스 로고](./images/my-first-year-in-frontend/my-first-year-in-frontend-mylight-zerobase-service.jpeg)
 
-<em>가벼운학습지와 제로베이스</em>
+_가벼운학습지와 제로베이스_
 
 첫 팀에서는 두 개의 파트에서 총 세 개의 서비스를 운영하고 있었어요. 그중에서 [제로베이스](https://zero-base.co.kr) 와 [가벼운학습지](https://mylight.co.kr) 두 개의 서비스를 운영하는 파트에 배정됐어요. 가벼운학습지는 어학과 취미 영역에서 영상과 학습지 교재를 교육용 콘텐츠로 제공하고 제로베이스는 디지털 스킬 분야에서 제2의 온라인 대학 역할을 할 수 있는 취업 연계 부트캠프 서비스를 제공해요.
 
 ### 1-2. 첫 PR
 
-![my-first-pr](./images/my-first-year-in-frontend/my-first-year-in-frontend-my-first-pr.jpeg)
+![첫 PR에 달린 동료들의 승인 리뷰](./images/my-first-year-in-frontend/my-first-year-in-frontend-my-first-pr.jpeg)
 
-<em>첫 PR 리뷰</em>
+_첫 PR 리뷰_
 
 첫 PR 은 로컬 환경에서 프로젝트를 세팅하며 README 파일을 수정한 거였어요. 간단한 수정 사항임에도 팀원분들께서 따뜻한 리뷰를 많이 남겨주셨어요.
 
 ### 1-3. 첫 운영 이슈
 
-![edit-email](./images/my-first-year-in-frontend/my-first-year-in-frontend-edit-email.jpeg)
+![고객센터 이메일이 적힌 가벼운학습지 푸터](./images/my-first-year-in-frontend/my-first-year-in-frontend-edit-email.jpeg)
 
-<em>가벼운학습지 Footer</em>
+_가벼운학습지 Footer_
 
 README 파일 수정 이후에는 조금씩 서비스 운영 이슈에 참여했어요. 처음에는 홈페이지 하단의 이메일 텍스트를 변경하는 간단한 이슈부터 진행했어요. 점차 도메인 지식이 필요한 운영 이슈를 담당하며 서비스에 익숙해질 수 있었어요.
 
@@ -42,9 +42,9 @@ README 파일 수정 이후에는 조금씩 서비스 운영 이슈에 참여했
 
 ### 1-5. 첫 핫픽스
 
-![fix-text-and-link](./images/my-first-year-in-frontend/my-first-year-in-frontend-text.jpeg)
+![제로베이스 상단 메뉴](./images/my-first-year-in-frontend/my-first-year-in-frontend-text.jpeg)
 
-<em>제로베이스 상단 GNB</em>
+_제로베이스 상단 GNB_
 
 성수기인 연말에는 마케팅 관련 급건 작업에 참여했어요. 당일 요구사항 파악 후 즉시 변경하여 배포하는 핫픽스를 경험할 수 있었어요. 링크 변경과 같은 작은 수정 사항이어도 작업한 후 바로 프로덕션 환경에 배포하는 과정 자체가 긴장되었어요.
 
@@ -70,9 +70,9 @@ README 파일 수정 이후에는 조금씩 서비스 운영 이슈에 참여했
 
 ### 2-3. Vue 기반 프로젝트 Next.js 기반으로 이관
 
-![fastcampus](./images/my-first-year-in-frontend/my-first-year-in-frontend-fastcampus.jpeg)
+![패스트캠퍼스 로고](./images/my-first-year-in-frontend/my-first-year-in-frontend-fastcampus.jpeg)
 
-<em>패스트캠퍼스</em>
+_패스트캠퍼스_
 
 같은 팀의 다른 파트에서 [패스트캠퍼스](https://fastcampus.co.kr/) 서비스를 운영하고 있었는데 한 달 동안 해당 파트 업무에 참여했어요. 패스트캠퍼스는 AI 와 Data Science 분야를 중심으로 직장인의 역량 향상을 위한 교육 콘텐츠를 제공해요.
 
@@ -82,9 +82,9 @@ README 파일 수정 이후에는 조금씩 서비스 운영 이슈에 참여했
 
 ### 2-4. 시험 결과 페이지 디버깅
 
-![exam-result](./images/my-first-year-in-frontend/my-first-year-in-frontend-exam-result.jpeg)
+![패스트캠퍼스 시험 결과 페이지의 응시 정보](./images/my-first-year-in-frontend/my-first-year-in-frontend-exam-result.jpeg)
 
-<em>패스트캠퍼스 LMS 시험 결과 페이지</em>
+_패스트캠퍼스 LMS 시험 결과 페이지_
 
 처음으로 버그를 깊게 파고들어 원인을 파악하는 경험을 했어요. 시험을 응시한 후 시험 결과 페이지에 접속하면 모든 내용이 정상적으로 보이지만, 이후 시험 목록 페이지에서 시험 결과 페이지에 접근하면 특정 내용만 보이지 않는 이슈였어요.
 
@@ -102,9 +102,9 @@ README 파일 수정 이후에는 조금씩 서비스 운영 이슈에 참여했
 
 ### 3-2. 카테고리 UI 개선
 
-![3depth-category](./images/my-first-year-in-frontend/my-first-year-in-frontend-3depth-category.jpeg)
+![세부 과정이 펼쳐진 제로베이스 카테고리 메뉴](./images/my-first-year-in-frontend/my-first-year-in-frontend-3depth-category.jpeg)
 
-<em>제로베이스 카테고리 목록</em>
+_제로베이스 카테고리 목록_
 
 운영 이슈를 진행하며 제로베이스의 GNB 카테고리 메뉴를 기존 2 depth 에서 3 depth 로 확장하는 작업에 참여했어요. 그리고 GNB 영역에 메뉴가 많아져서 화면보다 길어졌을 때 사용자가 마우스로 드래그를 할 수 없어서 이러한 사용성을 개선하기 위해 가로 스크롤이 가능한 공통 커스텀 훅을 추가하여 적용했어요. 
 
@@ -126,9 +126,9 @@ Next.js 스터디를 마친 후에는 [MDN HTTP 문서](https://developer.mozill
 
 ### 4-2. 메인 페이지 개편 및 강의 찜하기 기능 도입
 
-![best5](./images/my-first-year-in-frontend/my-first-year-in-frontend-best5.jpeg)
+![패스트캠퍼스 메인 페이지의 실시간 BEST 인기 강의 영역](./images/my-first-year-in-frontend/my-first-year-in-frontend-best5.jpeg)
 
-<em>실시간 BEST 인기 강의 영역</em>
+_실시간 BEST 인기 강의 영역_
 
 6월에는 BX/UX 개편 작업에 참여했어요. 새로운 기능을 개발할 때는 기획서와 피그마를 꼼꼼히 검토하여 놓치는 부분이 없도록 신경 썼어요.
 
@@ -146,9 +146,9 @@ Next.js 스터디를 마친 후에는 [MDN HTTP 문서](https://developer.mozill
 
 ### 4-4. 스켈레톤 UI 도입
 
-![skeleton](./images/my-first-year-in-frontend/my-first-year-in-frontend-skeleton.jpeg)
+![콘텐츠를 불러오는 동안 보이는 스켈레톤 UI](./images/my-first-year-in-frontend/my-first-year-in-frontend-skeleton.jpeg)
 
-<em>스켈레톤 UI</em>
+_스켈레톤 UI_
 
 메인 페이지를 개편하면서 실시간 BEST 인기 강의와 같은 여러 새로운 섹션에 스켈레톤 UI 를 도입했어요. 이외에도 로딩 시간이 긴 영역에 대해 스켈레톤 UI 를 적용하면서 CLS 지표도 함께 개선할 수 있었어요.
 
@@ -156,9 +156,9 @@ Next.js 스터디를 마친 후에는 [MDN HTTP 문서](https://developer.mozill
 
 ### 5-1. 상세 페이지 UI 생성 자동화 기능 도입
 
-![curriculum](./images/my-first-year-in-frontend/my-first-year-in-frontend-curriculum.jpeg)
+![패스트캠퍼스 강의 상세 페이지의 커리큘럼 목록](./images/my-first-year-in-frontend/my-first-year-in-frontend-curriculum.jpeg)
 
-<em>강의 상세페이지 커리큘럼</em>
+_강의 상세페이지 커리큘럼_
 
 다음 프로젝트로 백오피스에서 입력한 데이터를 기반으로 강의 상세 페이지의 UI 를 자동으로 생성하는 작업에 참여했어요. 그동안은 백오피스를 통해 상세 페이지의 영역을 하나씩 직접 생성해야 했어요. 이러한 작업을 빠르게 할 수 있도록 진행한 프로젝트예요.
 
@@ -166,9 +166,9 @@ Next.js 스터디를 마친 후에는 [MDN HTTP 문서](https://developer.mozill
 
 ### 5-2. 강의 미리보기 도입
 
-![preview](./images/my-first-year-in-frontend/my-first-year-in-frontend-preview.jpeg)
+![패스트캠퍼스 강의 미리보기 창](./images/my-first-year-in-frontend/my-first-year-in-frontend-preview.jpeg)
 
-<em>강의 미리보기</em>
+_강의 미리보기_
 
 상세 페이지에서 강의를 구매하기 전에 일부를 먼저 확인할 수 있는 미리보기 기능도 도입했어요.
 
@@ -176,9 +176,9 @@ Next.js 스터디를 마친 후에는 [MDN HTTP 문서](https://developer.mozill
 
 ### 6-1. 커뮤니티 기능 도입
 
-![community](./images/my-first-year-in-frontend/my-first-year-in-frontend-community.jpeg)
+![패스트캠퍼스 커뮤니티의 질문과 답변 화면](./images/my-first-year-in-frontend/my-first-year-in-frontend-community.jpeg)
 
-<em>커뮤니티 기능 도입</em>
+_커뮤니티 기능 도입_
 
 연말에는 [커뮤니티](https://fastcampus.co.kr/community) 기능을 오픈했어요. 강의에 대한 질문을 작성하면 강사/조교/회원에게 답변받을 수 있어요. 게시글이나 답변을 작성하면 경험치를 받고 매주 경험치 순으로 주간 활동 랭킹을 측정해요.
 

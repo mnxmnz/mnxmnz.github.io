@@ -18,9 +18,9 @@ React 의 Hook 함수 중 하나인 useRef 에 대해 정리했습니다. useRef
 
 ## 1. useRef가 무엇인가요?
 
-![react-use-ref-1](./images/what-is-use-ref/react-use-ref-1.jpeg)
+![useRef에 넘긴 초깃값이 ref 객체의 current 프로퍼티에 담기는 구조](./images/what-is-use-ref/react-use-ref-1.jpeg)
 
-<em>사진 출처: <a href="https://livebook.manning.com/book/react-hooks-in-action/chapter-6/v-3/35" target="_blank" rel="noreferrer noopener" aria-label="use-ref">livebook.manning.com</a></em>
+_사진 출처: [livebook.manning.com](https://livebook.manning.com/book/react-hooks-in-action/chapter-6/v-3/35)_
 
 > useRef 는 `.current` 프로퍼티로 전달된 인자(initialValue)로 초기화된 변경 가능한 `ref` 객체를 반환합니다. 반환된 객체는 컴포넌트의 전 생애주기를 통해 유지됩니다. 본질적으로 useRef 는 **`.current` 프로퍼티에 변경 가능한 값을 담고 있는 상자**와 같습니다.
 
@@ -30,9 +30,9 @@ React 공식 문서에 적혀 있는 useRef 정의입니다. useRef 사용 예�
 
 ### 2-1. 특정 DOM 선택하기
 
-![react-use-ref-2](./images/what-is-use-ref/react-use-ref-2.jpeg)
+![html, head, body 요소로 이루어진 DOM 트리](./images/what-is-use-ref/react-use-ref-2.jpeg)
 
-<em>사진 출처: <a href="https://learnjavascriptfast.com/chapter-7-the-javascript-document-object-model/2/" target="_blank" rel="noreferrer noopener" aria-label="document-object-model">learnjavascriptfast.com</a></em>
+_사진 출처: [learnjavascriptfast.com](https://learnjavascriptfast.com/chapter-7-the-javascript-document-object-model/2/)_
 
 JavaScript 를 사용할 때는, 특정 DOM 을 선택해야 하는 상황에 `getElementById`, `querySelector` 같은 DOM Selector 함수를 사용해서 DOM 을 선택합니다.
 
@@ -169,7 +169,7 @@ export default App;
 
 초기화 버튼을 클릭했을 때 이름 input 에 포커스가 잡힙니다.
 
-![react-use-ref-3](./images/what-is-use-ref/react-use-ref-3.jpeg)
+![초기화 버튼을 누르면 이름 입력란에 포커스가 가는 실행 결과](./images/what-is-use-ref/react-use-ref-3.jpeg)
 
 ## 4. useRef로 컴포넌트 안의 변수 만드는 방법 
 
@@ -302,7 +302,7 @@ export default App;
 
 `id` 값으로 `nextId.current` 를 사용합니다.
 
-![react-use-ref-4](./images/what-is-use-ref/react-use-ref-4.gif)
+![계정명과 이메일을 등록하면 사용자 목록에 추가되는 실행 결과](./images/what-is-use-ref/react-use-ref-4.gif)
 
 ## 5. 리렌더링 방지하는 방법
 
@@ -424,7 +424,7 @@ export default App;
 
 처음 컴포넌트를 불러왔을 때, 등록 버튼을 눌렀을 때 2번만 렌더링 되는 것을 확인할 수 있습니다.
 
-![react-use-ref-5](./images/what-is-use-ref/react-use-ref-5.jpeg)
+![콘솔에 Render가 두 번만 찍힌 실행 결과](./images/what-is-use-ref/react-use-ref-5.jpeg)
 
 ## 마치며
 

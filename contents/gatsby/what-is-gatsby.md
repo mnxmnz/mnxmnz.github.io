@@ -12,9 +12,9 @@ Gatsby 에 대해 처음 공부하면서 새롭게 알게 된 점을 정리했�
 
 ## 0. 먼저 JAM Stack에 대해 알아보기
 
-![jamstack](./images/what-is-gatsby/jamstack.jpeg)
+![JavaScript, APIs, Markup으로 이루어진 JAM Stack 기술](./images/what-is-gatsby/jamstack.jpeg)
 
-<em>사진 출처: <a href="https://velog.io/@kysung95/개발상식-JAM-스택이란" target="_blank" rel="noreferrer noopener" aria-label="jamstack">velog.io</a></em>
+_사진 출처: [velog.io](https://velog.io/@kysung95/개발상식-JAM-스택이란)_
 
 **Gatsby** 는 **JAM Stack 을 활용한 정적 사이트 생성기**입니다. Gatsby 를 시작하기 전에 꼭 알아야 할 필수 개념인 JAM Stack 에 대해 먼저 알아보겠습니다.
 
@@ -30,9 +30,9 @@ JAM Stack 은 어떻게 이런 이점을 가질 수 있는지 홈페이지에 �
 
 ### 0-1. JAM Stack 동작 원리
 
-![traditional-web-jamstack](./images/what-is-gatsby/traditional-web-jamstack.jpeg)
+![전통적인 웹과 JAM Stack의 구조 비교](./images/what-is-gatsby/traditional-web-jamstack.jpeg)
 
-<em>사진 출처: <a href="https://jamstack.org" target="_blank" rel="noreferrer noopener" aria-label="traditional-web-jamstack">jamstack.org</a></em>
+_사진 출처: [jamstack.org](https://jamstack.org)_
 
 기존 웹 사이트의 방식은 대부분 서버의 데이터베이스 또는 CMS(Content Management System)에서 추출한 데이터를 프론트엔드에 뿌려주는 방식입니다. 사진에서 보이는 것과 같이 클라이언트에 데이터를 보여주기 위해서 많은 절차를 거쳐야만 해서 구조가 복잡합니다. 하지만 JAM Stack 을 사용한 방식은 기존 웹 사이트의 방식과 다르게 절차가 간단합니다.
 
@@ -42,25 +42,25 @@ JAM Stack 은 어떻게 이런 이점을 가질 수 있는지 홈페이지에 �
 
 > 기존 방식보다 더 **빠르게 웹 사이트를 제공**할 수 있습니다.
 
-![jamstack-advantage-01](./images/what-is-gatsby/jamstack-advantage-01.jpeg)
+![미리 만든 페이지를 CDN으로 브라우저에 전달하는 구조](./images/what-is-gatsby/jamstack-advantage-01.jpeg)
 
-<em>사진 출처: <a href="https://www.bottlehs.com/etc/jamstack-이란" target="_blank" rel="noreferrer noopener" aria-label="jamstack-advantage">bottlehs.com</a></em>
+_사진 출처: [bottlehs.com](https://www.bottlehs.com/etc/jamstack-이란)_
 
 JAM Stack 은 렌더링할 화면들을 모두 Pre-Render 하여 제공해서 그만큼 사용자에게 화면을 보여주기 위해 준비하는 시간을 단축할 수 있습니다.
 
 > **안전한 웹 사이트**를 제공할 수 있습니다.
 
-![jamstack-advantage-02](./images/what-is-gatsby/jamstack-advantage-02.jpeg)
+![미리 만든 페이지와 분리된 API로 공격을 막는 구조](./images/what-is-gatsby/jamstack-advantage-02.jpeg)
 
-<em>사진 출처: <a href="https://www.bottlehs.com/etc/jamstack-이란" target="_blank" rel="noreferrer noopener" aria-label="jamstack-advantage">bottlehs.com</a></em>
+_사진 출처: [bottlehs.com](https://www.bottlehs.com/etc/jamstack-이란)_
 
 JAM Stack 은 API 를 통해 정적 사이트를 생성합니다. 여기서 사용되는 API 는 JAM Stack 을 활용한 각 프레임워크에서의 마이크로 서비스로서, 사이트 생성을 위한 프로세스가 추상화되어 있으므로 그만큼 공격 노출 범위가 감소하게 됩니다.
 
 > **스케일링하기 쉬운 웹 사이트**를 제공할 수 있습니다.
 
-![jamstack-advantage-03](./images/what-is-gatsby/jamstack-advantage-03.jpeg)
+![미리 만든 페이지와 CDN으로 비용을 낮추는 구조](./images/what-is-gatsby/jamstack-advantage-03.jpeg)
 
-<em>사진 출처: <a href="https://www.bottlehs.com/etc/jamstack-이란" target="_blank" rel="noreferrer noopener" aria-label="jamstack-advantage">bottlehs.com</a></em>
+_사진 출처: [bottlehs.com](https://www.bottlehs.com/etc/jamstack-이란)_
 
 정적 웹 사이트에서의 스케일링은 더 많은 지역에서 홈페이지를 제공할 수 있게 하는 의미인데, 미리 빌드 된 파일 제공을 담당하는 CDN 서버를 구축하면 비용을 줄일 수 있습니다.
 
@@ -68,7 +68,7 @@ JAM Stack 은 API 를 통해 정적 사이트를 생성합니다. 여기서 사�
 
 ### 1-1. 정적 사이트 생성
 
-![npm](./images/what-is-gatsby/npm.jpeg)
+![next, gatsby, nuxt, jekyll의 npm 다운로드 수 추이](./images/what-is-gatsby/npm.jpeg)
 
 위 사진은 최근 1년간 대표적인 JAM Stack 기반 프레임워크 4가지의 다운로드 횟수를 나타낸 것입니다. Next.js 다운로드 수가 제일 많고, 다음으로 Gatsby 다운로드 수가 많은 것을 볼 수 있습니다.
 
@@ -88,9 +88,9 @@ JavaScript 가 실행되면 빈 HTML 페이지 안에 마크업을 추가해주�
 
 ## 2. Gatsby 개념 소개
 
-![gatsby-data-sources-build-deploy](./images/what-is-gatsby/gatsby-data-sources-build-deploy.jpeg)
+![데이터 소스, 빌드, 배포로 이어지는 Gatsby의 동작 과정](./images/what-is-gatsby/gatsby-data-sources-build-deploy.jpeg)
 
-<em>사진 출처: <a href="https://dev.to/sakethkowtha/how-gatsby-works-580f" target="_blank" rel="noreferrer noopener" aria-label="gatsby-data-sources-build-deploy">dev.to</a></em>
+_사진 출처: [dev.to](https://dev.to/sakethkowtha/how-gatsby-works-580f)_
 
 위 그림에서 확인할 수 있는 Data Sources, Build, Deploy 세 개의 단계로 살펴보겠습니다.
 
@@ -138,7 +138,7 @@ yarn global add gatsby-cli
 
 - 추가적인 설정을 사용하지 않고 기본 설정만 체크했습니다.
 
-![gatsby-new](./images/what-is-gatsby/gatsby-new.jpeg)
+![gatsby new 명령의 실행 화면](./images/what-is-gatsby/gatsby-new.jpeg)
 
 `Installing Gatsby...` 가 끝나면 위에서 설정한 프로젝트 이름으로 폴더가 생성됩니다. Gatsby 서버를 실행하면 기본 템플릿 화면을 확인할 수 있습니다.
 
@@ -150,7 +150,7 @@ cd "[site-name]"
 yarn start
 ```
 
-![gatsby-template](./images/what-is-gatsby/gatsby-template.jpeg)
+![Gatsby 기본 템플릿의 첫 화면](./images/what-is-gatsby/gatsby-template.jpeg)
 
 ### 3-2. Default Starter 설정
 
@@ -176,7 +176,7 @@ gatsby develop
 
 gatsby develop 명령어를 실행하면 프로젝트의 루트 디렉터리로 이동하여 개발 서버를 시작합니다.
 
-![gatsby-yarn-develop](./images/what-is-gatsby/gatsby-yarn-develop.jpeg)
+![Gatsby Default Starter의 첫 화면](./images/what-is-gatsby/gatsby-yarn-develop.jpeg)
 
 ### 3-3. Blog starter 설정
 
@@ -196,7 +196,7 @@ gatsby develop
 
 > Gatsby 서버를 실행하면 Blog 템플릿 화면을 확인할 수 있습니다.
 
-![gatsby-starter-blog](./images/what-is-gatsby/gatsby-starter-blog.jpeg)
+![Gatsby Starter Blog의 첫 화면](./images/what-is-gatsby/gatsby-starter-blog.jpeg)
 
 > http://localhost:8000/___graphql 에 접속하면 graphql 을 확인할 수 있습니다.
 
