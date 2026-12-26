@@ -11,8 +11,6 @@ URL은 브라우저가 정보를 찾는데 필요한 리소스의 위치를 가�
 
 URL은 URI라고 불리는 더 일반화된 부류의 부분 집합이다. URI는 두 가지 주요 부분 집합인 URL과 URN으로 구성된 종합적인 개념이다. URN은 현재 그 리소스가 어디에 존재하든 상관없이 그 이름만으로 리소스를 식별하는데 비해 URL은 리소스가 어디 있는지 설명해서 리소스를 식별한다.
 
-HTTP 명세에서는 URI를 더 일반화된 개념의 리소스 식별자로 사용한다. 하지만 실제 HTTP 애플리케이션은 URL을 URI의 한 부분으로 취급한다.
-
 ![URL의 스킴, 호스트, 경로가 각각 가리키는 대상](./images/02/resource.png)
 
 `http://www.joes-hardware.com/seasonal/index-fall.html`
@@ -38,16 +36,6 @@ URL은 HTTP 프로토콜이 아닌 다른 프로토콜도 사용할 수 있다.
 - 이메일 주소: `mailto:president@whitehouse.gov`
 - FTP 서버의 파일: `ftp://ftp.lots-o-book.com/pub/complete-price-list.xls`
 - 스트리밍을 제공하기 위해 비디오 서버에 호스팅하고 있는 영화: `rtsp://www.joes-hardware.com:554/interview/cto_video`
-
-### 2.1.1 URL이 있기 전 암흑의 시대
-
-웹과 URL이 있기 전에 사람들은 네트워크상에 산재해 있는 데이터에 접근하기 위해서 애플리케이션마다 다르게 가지고 있는 분류 방식을 사용했다.
-
-URL을 사용하면 애플리케이션에서 하나의 인터페이스를 통해 일관된 방식으로 많은 리소스에 접근할 수 있다.
-
-URL은 브라우저가 더 영리하게 리소스에 접근하고 그것을 다루게 함으로써 온라인 세상을 단순화시킨다.
-
-URL은 브라우저에게 정보를 찾는데 필요한 모든 것을 제공하며 원하는 리소스가 어디에 위치하고 어떻게 가져오는지 정의한다.
 
 ## 2.2 URL 문법
 
@@ -87,16 +75,3 @@ URL의 호스트와 포트 컴포넌트는 그 두 가지 정보를 제공한다
 
 - 호스트 컴포넌트: 접근하려고 하는 리소스를 가지고 있는 인터넷상의 호스트 장비를 가리킴
 - 포트 컴포넌트: 서버가 열어놓은 네트워크 포트를 가리킴
-
-### 2.2.3 사용자 이름과 비밀번호
-
-```
-ftp://ftp.prep.ai.mit.edu/pub/gnu
-ftp://anonymous@ftp.prep.ai.mit.edu/pub/gnu
-ftp://anonymous:my_passwd@ftp.prep.ai.mit.edu/pub/gnu
-http://joe:joespasswd@www.joes-hardware.com/sales_info.txt
-```
-
-- 첫 번째 예: 사용자 이름이나 비밀번호 컴포넌트 없이 표준 스킴, 호스트, 경로만 있다. 애플리케이션이 FTP와 같이 사용자 이름과 비밀번호를 요구하는 URL 스킴을 사용하는데 그 값이 삽입되어 있지 않을 경우 기본 사용자 이름과 비밀번호 값을 넣는다. 기본 사용자 이름값으로 `anonymous`를, 비밀번호는 브라우저마다 가지고 있는 기본값을 사용한다. (IE는 `IEUser`를, 크롬은 `chrome@example.com`을 넣는다.)
-- 두 번째 예: 사용자 이름이 `anonymous`로 되어 있다. 호스트 컴포넌트와 나란히 기술되어 있는 사용자 이름은 단순한 이메일 주소처럼 보이기도 한다. `@` 문자는 URL로부터 사용자 이름과 비밀번호 컴포넌트를 분리한다.
-- 세 번째 예: 사용자 이름 `anonymous`과 비밀번호(`my_passwd`)를 `:` 문자로 분리하여 모두 기술했다.
