@@ -255,7 +255,6 @@ export default defineConfig(
   {
     files: [
       'src/components/layout/BaseHead.astro',
-      'src/domains/book/BookList.astro',
       'src/layouts/BaseLayout.astro',
     ],
     rules: { 'astro/no-unsafe-inline-scripts': 'off' },
