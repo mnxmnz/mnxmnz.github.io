@@ -12,6 +12,7 @@
 html {
   font-size: 62.5%;
   overflow: hidden scroll;
+  overflow-anchor: none;
   scroll-padding-top: calc(var(--layout-header) + var(--space-40));
   -webkit-tap-highlight-color: transparent;
 }
@@ -75,22 +76,17 @@ svg {
 }
 
 details {
-  interpolate-size: allow-keywords;
-  transition: padding-bottom var(--collapse-transition);
-
   &::details-content {
-    height: 0;
-    overflow-y: clip;
     opacity: 0;
-    transition:
-      height var(--collapse-transition),
-      opacity var(--collapse-transition),
-      content-visibility var(--collapse-transition) allow-discrete;
+    transition: opacity var(--collapse-transition);
   }
 
-  &[open]::details-content {
-    height: auto;
+  &[open]:not([data-collapse='closing'])::details-content {
     opacity: 1;
+  }
+
+  &[data-collapse] {
+    overflow: clip;
   }
 }
 
