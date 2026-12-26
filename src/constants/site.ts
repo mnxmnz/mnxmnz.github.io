@@ -23,6 +23,11 @@ const today = Temporal.Now.plainDateISO();
 
 export const COPYRIGHT = `© 2021-${today.year} ${AUTHOR.name}`;
 
+export const LICENSE = {
+  href: 'https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko',
+  title: 'CC BY-NC-ND 4.0',
+};
+
 export const RSS_PATH = '/rss.xml';
 
 export const FEEDBACK_URL = 'https://forms.gle/TVvPQHE5yJrZhtzF9';
