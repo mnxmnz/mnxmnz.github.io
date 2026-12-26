@@ -14,8 +14,6 @@ order: 3
 
 타입 오류가 존재하더라도 코드 생성(컴파일)은 가능하다.
 
-코드에 오류가 있을 때 “컴파일에 문제가 있다”고 말하는 경우를 보았을 것이다. 그러나 이는 기술적으로 틀린 말이다. 엄밀히 말하면 오직 코드 생성만이 ‘컴파일’이라고 할 수 있기 때문이다. 작성한 타입스크립트가 유효한 자바스크립트라면 타입스크립트 컴파일러는 컴파일을 해낸다. 그러므로 코드에 오류가 있을 때 “타입 체크에 문제가 있다”고 말하는 것이 더 정확한 표현이다.
-
 ## 런타임에는 타입 체크가 불가능합니다
 
 ```ts
@@ -97,34 +95,6 @@ function calculateArea(shape: Shape) {
 
 `Shape` 타입은 태그된 유니온의 한 예시이다.
 
-타입과 값을 둘 다 사용하는 기법도 있다. 타입을 클래스로 만드는 것이다.
-
-```ts
-class Square {
-  constructor(public width: number) {}
-}
-
-class Rectangle extends Square {
-  constructor(public width: number, public height: number) {
-    super(width);
-  }
-}
-
-type Shape = Square | Rectangle;
-
-function calculateArea(shape: Shape) {
-  if (shape instanceof Rectangle) {
-    shape;
-    return shape.width * shape.height;
-  } else {
-    shape;
-    return shape.width * shape.width;
-  }
-}
-```
-
-인터페이스는 타입으로만 사용 가능하지만, `Rectangle` 을 클래스로 선언하면 타입과 값으로 모두 사용할 수 있으므로 오류가 없다.
-
 ## 런타임 타입은 선언된 타입과 다를 수 있습니다
 
 타입스크립트에서는 런타임 타입과 선언된 타입이 맞지 않을 수 있다.
@@ -132,18 +102,6 @@ function calculateArea(shape: Shape) {
 ## 타입스크립트 타입으로는 함수를 오버로드할 수 없습니다
 
 타입스크립트에서는 타입과 런타임의 동작이 무관하기 때문에, 함수 오버로딩은 불가능하다.
-
-```ts
-function add(a: number, b: number) {
-  // ERROR: 중복된 함수 구현입니다.
-  return a + b;
-}
-
-function add(a: number, b: number) {
-  // ERROR: 중복된 함수 구현입니다.
-  return a + b;
-}
-```
 
 타입스크립트가 함수 오버로딩 기능을 지원하기는 하지만, 온전히 타입 수준에서만 동작한다. 하나의 함수에 대해 여러 개의 선언문을 작성할 수 있지만, 구현체는 오직 하나뿐이다.
 
@@ -169,24 +127,3 @@ const twelve = add('1', '2'); // string
 
 - 타입스크립트 컴파일러는 ‘빌드타임’ 오버헤드가 있다.
 - 제너레이터 함수가 ES5 타깃으로 컴파일되려면, 타입스크립트 컴파일러는 호환성을 위한 특정 헬퍼 코드를 추가할 것이다. 이런 경우가 제너레이터의 호환성을 위한 오버헤드 또는 성능을 위한 네이티브 구현체 선택의 문제이다.
-
-<aside>
-
-```ts
-{
-  // number로 값을 narrowing하는 잘못된 방법
-  // as number 가 자바스크립트로 컴파일하면 사라져서 의도하지 않은 동작이 될 수 있음
-  function asNumber(val: number | string): number {
-    return val as number;
-  }
-}
-{
-  // 런타임시에 값을 정제하는 방법
-  // 이런 방식이 좋은지 의문이 듦
-  function asNumber(val: number | string): number {
-    return typeof val === 'string' ? Number(val) : val;
-  }
-}
-```
-
-</aside>

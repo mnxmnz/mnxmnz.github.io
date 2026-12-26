@@ -44,12 +44,6 @@ const people = ['alice', 'bob', 'jan'].map(name => {
 const people = ['alice', 'bob', 'jan'].map((name): Person => ({ name })); // Person[]
 ```
 
-다음과 같이 작성해서 원하는 타입을 직접 명시하고 타입스크립트가 할당문의 유효성을 검사하게 할 수 있다.
-
-```ts
-const people: Person[] = ['alice', 'bob', 'jan'].map((name): Person => ({ name }));
-```
-
 타입 단언이 필요한 경우는 다음과 같다. 타입 단언은 타입 체커가 추론한 타입보다 직접 판단한 타입이 더 정확할 때 의미있다.
 
 ```ts

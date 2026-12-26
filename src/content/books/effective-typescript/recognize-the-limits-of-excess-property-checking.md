@@ -49,8 +49,6 @@ const o2: Options = new HTMLAnchorElement();
 
 `document` 와 `HTMLAnchorElement` 의 인스턴스 모두 `string` 타입인 `title` 속성을 가지고 있기 때문에 할당문은 정상이다.
 
-잉여 속성 체크를 이용하면 기본적으로 타입 시스템의 구조적 본질을 해치지 않으면서도 객체 리터럴에 알 수 없는 속성을 허용하지 않음으로써, 앞에서 다룬 `Room` 이나 `Options` 예제 같은 문제점을 방지할 수 있다.
-
 `document` 나 `new HTMLAnchorElement` 는 객체 리터럴이 아니기 때문에 잉여 속성 체크가 되지 않는다. 그러나 `{ title, darkmode }` 객체는 체크가 된다.
 
 ```ts
@@ -82,21 +80,7 @@ const o: Options = intermediate; // OK
 const o = { darkmode: true, title: 'Ski Free' } as Options; // OK
 ```
 
-잉여 속성 체크는 구조적 타이핑 시스템에서 허용되는 속성 이름의 오타 같은 실수를 잡는 데 효과적인 방법이다. 선택적 필드를 포함하는 `Options` 같은 타입에 특히 유용한 반면, 적용 범위도 매우 제한적이며 오직 객체 리터럴에만 적용된다. 이러한 한계점을 인지하고 잉여 속성 체크와 일반적인 타입 체크를 구분한다면, 두 가지 모두의 개념을 잡는 데에 도움이 될 것이다.
-
 - 관련 자료: [타입스크립트 잉여 속성 검사 원리 이해하기](https://inpa.tistory.com/entry/TS-%F0%9F%93%98-%ED%83%80%EC%9E%85%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EA%B0%9D%EC%B2%B4-%ED%83%80%EC%9E%85-%EC%B2%B4%ED%82%B9-%EC%9B%90%EB%A6%AC-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0)
-
-<aside>
-
-잉여 속성 체크 도입 이유
-
-잉여 속성 체크 라는 개념을 도입해서 오히려 타입스크립트가 의도한 대로 동작하지 않는 것은 아닌지?
-
-- 도입한 히스토리를 알면 이해할 수 있을 거 같다. (관련 이슈나 릴리즈 노트 찾아보기)
-- 타입을 좁힌 후 어려움을 겪음 → 넓힘
-- 타입에 자유도가 높아서 어려움을 겪음 → 좁힘
-
-</aside>
 
 ## 요약
 
