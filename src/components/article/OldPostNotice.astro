@@ -11,7 +11,7 @@ const oneYearAgo = Temporal.Now.zonedDateTimeISO().subtract({ years: 1 });
 {date && date.getTime() <= oneYearAgo.epochMilliseconds && (
   <p>
     <Clock aria-hidden="true" />
-    <span>작성한 지 1년 이상 지난 글이라 지금과 다를 수 있습니다.</span>
+    <span>작성한 지 일 년 이상 지난 글이라 지금과 다를 수 있습니다.</span>
   </p>
 )}
 
