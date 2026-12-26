@@ -1,9 +1,9 @@
-import { reducedMotion } from '@/utils/reducedMotion';
-
 const ACTIVE_LINE = 120;
 const CLICK_LOCK_MS = 700;
 const LIST_PADDING = 24;
 const BOTTOM_TOLERANCE = 4;
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function moveToHeading(heading: Element): void {
   if (reducedMotion.matches) {

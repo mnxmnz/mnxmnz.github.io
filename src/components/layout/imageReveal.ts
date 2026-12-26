@@ -1,5 +1,3 @@
-import { reducedMotion } from '@/utils/reducedMotion';
-
 const BLUR_DIVISOR = 32;
 
 const TIMING = { duration: 400, easing: 'ease-out' };
@@ -18,7 +16,7 @@ function reveal(image: HTMLElement): void {
   );
 }
 
-if (!reducedMotion.matches) {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (const image of document.images) {
     if (!image.complete) {
       image.addEventListener('load', () => {

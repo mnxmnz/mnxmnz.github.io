@@ -1,7 +1,20 @@
 ---
-import { CAREERS } from './careers';
-
 import SectionHeading from '@/components/SectionHeading.astro';
+
+const careers = [
+  {
+    company: '비바리퍼블리카',
+    endDate: '현재',
+    role: 'Frontend Developer',
+    startDate: '2025.09',
+  },
+  {
+    company: '데이원컴퍼니',
+    endDate: '2025.08',
+    role: 'Frontend Developer',
+    startDate: '2023.11',
+  },
+];
 ---
 
 <section>
@@ -10,7 +23,7 @@ import SectionHeading from '@/components/SectionHeading.astro';
   </SectionHeading>
 
   <ul>
-    {CAREERS.map(({ company, role, startDate, endDate }) => (
+    {careers.map(({ company, role, startDate, endDate }) => (
       <li class="career">
         <div>
           <h3>{company}</h3>

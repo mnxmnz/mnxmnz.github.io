@@ -2,7 +2,6 @@
 import booksCover from '@/assets/covers/books.png';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { SECTIONS } from '@/constants/site';
-import bookFilter from '@/domains/book/bookFilter?url&no-inline';
 import BookList from '@/domains/book/BookList.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getBookCategories, getBookSummaries } from '@/queries/books';
@@ -18,8 +17,6 @@ const categories = await getBookCategories();
   section={SECTIONS.books}
   title="Books: 개발 서적 정리"
 >
-  <script is:inline slot="head" src={bookFilter}></script>
-
   <SectionHeading>
     <h1>Books</h1>
   </SectionHeading>
