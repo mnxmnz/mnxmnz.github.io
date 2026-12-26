@@ -11,8 +11,6 @@
 
 html {
   font-size: 62.5%;
-
-  /* 짧은 화면에서도 스크롤바 자리를 남겨야 화면이 옆으로 밀리지 않는다. */
   overflow: hidden scroll;
   scroll-padding-top: calc(var(--layout-header) + var(--space-40));
   -webkit-tap-highlight-color: transparent;

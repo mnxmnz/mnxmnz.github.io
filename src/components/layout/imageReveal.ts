@@ -16,7 +16,11 @@ function reveal(image: HTMLElement): void {
   );
 }
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const { matches: prefersReducedMotion } = matchMedia(
+  '(prefers-reduced-motion: reduce)',
+);
+
+if (!prefersReducedMotion) {
   for (const image of document.images) {
     if (!image.complete) {
       image.addEventListener('load', () => {
