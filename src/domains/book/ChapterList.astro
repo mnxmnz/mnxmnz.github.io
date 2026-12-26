@@ -1,0 +1,37 @@
+---
+import type { PageLink } from '@/types';
+
+type Props = { chapters: PageLink[] };
+
+const { chapters } = Astro.props;
+---
+
+<ol>
+  {chapters.map(({ href, title }) => (
+    <li>
+      <a href={href}>{title}</a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  a {
+    display: block;
+    padding: var(--space-16) 0;
+    border-bottom: 0.1rem solid var(--color-border-subtle);
+    font-weight: 500;
+
+    &:hover {
+      color: var(--color-accent-default);
+    }
+  }
+
+  li:first-child a {
+    padding-top: 0;
+  }
+
+  li:last-child a {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+</style>

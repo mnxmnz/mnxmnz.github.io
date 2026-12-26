@@ -1,0 +1,96 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+import Wordmark from '@/assets/icons/wordmark.svg';
+import { SECTIONS } from '@/constants/site';
+import type { PageLink } from '@/types';
+
+type Props = { section: PageLink | undefined };
+
+const { section } = Astro.props;
+
+const menu = [SECTIONS.posts, SECTIONS.books, SECTIONS.about];
+---
+
+<header>
+  <nav aria-label="주요 메뉴" class="container">
+    <a aria-label="mnz 홈으로 이동" class="logo" href="/">
+      <Wordmark aria-hidden="true" />
+    </a>
+
+    <div class="menu">
+      {menu.map(({ title, href }) => (
+        <a
+          aria-current={
+            (href === Astro.url.pathname && 'page') || href === section?.href
+          }
+          class="item"
+          href={href}
+        >
+          {title}
+        </a>
+      ))}
+
+      <ThemeToggle />
+    </div>
+  </nav>
+</header>
+
+<style>
+  header {
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: var(--color-surface-glass);
+    backdrop-filter: blur(1rem);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--layout-header);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    color: var(--color-accent-default);
+
+    :global(svg) {
+      height: 1.5rem;
+    }
+  }
+
+  .menu {
+    --item-padding: var(--space-12);
+
+    display: flex;
+    align-items: center;
+    margin-right: calc(-1 * var(--item-padding));
+
+    @media (width <= 600px) {
+      --item-padding: var(--space-8);
+    }
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    padding: 0 var(--item-padding);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-md);
+
+    &:hover,
+    &:not([aria-current='false']) {
+      color: var(--color-text-primary);
+    }
+
+    &:not([aria-current='false']) {
+      font-weight: 500;
+    }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import ArticleMeta from '@/components/article/ArticleMeta.astro';
+import Card from '@/components/Card.astro';
+import Eyebrow from '@/components/Eyebrow.astro';
+import type { PostSummary } from '@/types';
+
+type Props = {
+  posts: PostSummary[];
+  showCategory?: boolean;
+};
+
+const { posts, showCategory = false } = Astro.props;
+---
+
+<ul>
+  {posts.map(({ href, title, category, summary, date, readingTime }) => (
+    <Card href={href} title={title}>
+      {showCategory && <Eyebrow slot="eyebrow">{category}</Eyebrow>}
+
+      <p>{summary}</p>
+      <ArticleMeta date={date} readingTime={readingTime} />
+    </Card>
+  ))}
+</ul>
+
+<style>
+  p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin-bottom: var(--space-16);
+    overflow: hidden;
+  }
+</style>

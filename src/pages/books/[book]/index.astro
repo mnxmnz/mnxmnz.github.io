@@ -1,0 +1,42 @@
+---
+import Meta from '@/components/Meta.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { SECTIONS } from '@/constants/site';
+import ChapterList from '@/domains/book/ChapterList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { Book } from '@/queries/books';
+import { getBooks, getChapters, toBookLink } from '@/queries/books';
+import { getBookCategoryPath } from '@/utils/category';
+
+type Props = { book: Book };
+
+type Path = { params: { book: string }; props: Props };
+
+export async function getStaticPaths(): Promise<Path[]> {
+  const books = await getBooks();
+
+  return books.map(book => ({ params: { book: book.id }, props: { book } }));
+}
+
+const { book } = Astro.props;
+const { title, category, thumbnail } = book.data;
+
+const chapters = await getChapters(book.id);
+const chapterLinks = chapters.map(chapter => toBookLink(chapter));
+---
+
+<BaseLayout
+  description={`${title} 책을 읽고 챕터별로 정리한 글 목록입니다.`}
+  image={thumbnail}
+  section={SECTIONS.books}
+  title={title}
+>
+  <PageHeader
+    parent={{ href: getBookCategoryPath(category), title: category }}
+    title={title}
+  >
+    <Meta>{chapters.length}편</Meta>
+  </PageHeader>
+
+  <ChapterList chapters={chapterLinks} />
+</BaseLayout>
