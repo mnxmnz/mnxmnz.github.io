@@ -1,35 +1,18 @@
 ---
 import Clock from 'lucide-static/icons/clock.svg';
 
-import elapsedYears from './elapsedYears?url&inline';
-
 type Props = { date?: Date | undefined };
 
 const { date } = Astro.props;
 
-const written = date
-  ?.toTemporalInstant()
-  .toZonedDateTimeISO('UTC')
-  .toPlainDate();
-
-const years =
-  written?.until(Temporal.Now.plainDateISO(), { largestUnit: 'year' }).years ??
-  0;
+const oneYearAgo = Temporal.Now.zonedDateTimeISO().subtract({ years: 1 });
 ---
 
-{written && (
-  <>
-    <script is:inline src={elapsedYears}></script>
-
-    <p hidden={years < 1}>
-      <Clock aria-hidden="true" />
-      <span>
-        작성한 지 <span>{years}</span>
-        <elapsed-years data-date={written.toString()}></elapsed-years>년이 지난
-        글이라 지금과 다를 수 있습니다.
-      </span>
-    </p>
-  </>
+{date && date.getTime() <= oneYearAgo.epochMilliseconds && (
+  <p>
+    <Clock aria-hidden="true" />
+    <span>작성한 지 1년 이상 지난 글이라 지금과 다를 수 있습니다.</span>
+  </p>
 )}
 
 <style>
@@ -43,10 +26,6 @@ const years =
     color: var(--color-text-secondary);
     font-size: var(--font-size-sm);
     text-wrap: balance;
-
-    &[hidden] {
-      display: none;
-    }
 
     :global(svg) {
       flex: none;
