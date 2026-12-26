@@ -61,31 +61,6 @@ var person = {
 console.log(person); // {firstName: "Ung-mo", last-name: "Lee"}
 ```
 
-자바스크립트 엔진은 따옴표를 생략한 `last-name`을 - 연산자가 있는 표현식으로 해석한다.
-
-```js
-var person = {
-  firstName: 'Ung-mo',
-  last-name: 'Lee' // SyntaxError: Unexpected token -
-};
-```
-
-문자열 또는 문자열로 평가할 수 있는 표현식을 사용해 프로퍼티 키를 동적으로 생성할 수도 있다. 이 경우에는 프로퍼티 키로 사용할 표현식을 대괄호([...])로 묶어야 한다.
-
-```js
-var obj = {};
-var key = 'hello';
-
-// ES5: 프로퍼티 키 동적 생성
-obj[key] = 'world';
-// ES6: 계산된 프로퍼티 이름
-// var obj = { [key]: 'world' };
-
-console.log(obj); // {hello: "world"}
-```
-
-빈 문자열을 프로퍼티 키로 사용해도 에러가 발생하지는 않는다. 하지만 키로서의 의미를 갖지 못하므로 권장하지 않는다.
-
 프로퍼티 키에 문자열이나 심벌 값 외의 값을 사용하면 암묵적으로 타입 변환을 통해 문자열이 된다. 예를 들어, 프로퍼티 키로 숫자 리터럴을 사용하면 따옴표는 붙지 않지만 내부적으로는 문자열로 변환된다.
 
 ```js
@@ -97,8 +72,6 @@ var foo = {
 
 console.log(foo); // {0: 1, 1: 2, 2: 3}
 ```
-
-`var`, `function`과 같은 예약어를 프로퍼티 키로 사용해도 에러가 발생하지 않는다. 하지만 예상치 못한 에러가 발생할 여지가 있으므로 권장하지 않는다.
 
 이미 존재하는 프로퍼티 키를 중복 선언하면 나중에 선언한 프로퍼티가 먼저 선언한 프로퍼티를 덮어쓴다. 이때 에러가 발생하지 않는다는 점에 주의하자.
 
@@ -135,8 +108,6 @@ var person = {
 console.log(person[name]); // ReferenceError: name is not defined
 ```
 
-위 예제에서 ReferenceError가 발생한 이유는 대괄호 연산자 내의 따옴표로 감싸지 않은 이름, 즉 식별자 name을 평가하기 위해 선언된 name을 찾았지만 찾지 못했기 때문이다.
-
 **객체에 존재하지 않는 프로퍼티에 접근하면 undefined를 반환한다.** 이때 ReferenceError가 발생하지 않는데 주의하자.
 
 ```js
@@ -167,10 +138,6 @@ person.'1';   // -> SyntaxError: Unexpected string
 person[1];    // -> 10 : person[1] -> person['1']
 person['1'];  // -> 10
 ```
-
-`person.last-name`을 실행할 때 자바스크립트 엔진은 먼저 `person.last`를 평가한다. `person` 객체에는 프로퍼티 키가 `last`인 프로퍼티가 없기 때문에 `person.last`는 `undefined`로 평가된다. 따라서 `person.last-name`은 `undefined - name`과 같다. 다음으로 자바스크립트 엔진은 `name`이라는 식별자를 찾는다. 이때 `name`은 프로퍼티 키가 아니라 식별자로 해석되는 것에 주의하자.
-
-Node.js 환경에서는 현재 어디에도 `name`이라는 식별자(변수, 함수 등의 이름) 선언이 없으므로 "ReferenceError: name is not defined"라는 에러가 발생한다. 그런데 브라우저 환경에서는 `name`이라는 전역 변수가 암묵적으로 존재한다. 전역 변수 `name`은 창의 이름을 가리키며, 기본값은 빈 문자열이다. 따라서 `person.last-name`은 `undefined - ''`과 같으므로 `NaN`이 된다.
 
 ## 10.6 프로퍼티 값 갱신
 
@@ -242,21 +209,6 @@ console.log(obj); // {x: 1, y: 2}
 문자열 또는 문자열로 타입 변환할 수 있는 값으로 평가되는 표현식을 사용해 프로퍼티 키를 동적으로 생성할 수도 있다. 단, 프로퍼티 키로 사용할 표현식을 대괄호([...])로 묶어야 한다. 이를 계산된 프로퍼티 이름이라 한다.
 
 ```js
-// ES5
-var prefix = 'prop';
-var i = 0;
-
-var obj = {};
-
-// 계산된 프로퍼티 이름으로 프로퍼티 키 동적 생성
-obj[prefix + '-' + ++i] = i;
-obj[prefix + '-' + ++i] = i;
-obj[prefix + '-' + ++i] = i;
-
-console.log(obj); // {prop-1: 1, prop-2: 2, prop-3: 3}
-```
-
-```js
 // ES6
 const prefix = 'prop';
 let i = 0;
@@ -272,18 +224,6 @@ console.log(obj); // {prop-1: 1, prop-2: 2, prop-3: 3}
 ```
 
 ### 10.9.3 메서드 축약 표현
-
-```js
-// ES5
-var obj = {
-  name: 'Lee',
-  sayHi: function () {
-    console.log('Hi! ' + this.name);
-  },
-};
-
-obj.sayHi(); // Hi! Lee
-```
 
 ```js
 // ES6

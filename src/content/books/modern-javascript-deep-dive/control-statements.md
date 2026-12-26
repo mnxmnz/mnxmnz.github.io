@@ -62,43 +62,6 @@ console.log(monthName); // Invalid month
 
 `default` 문에는 `break` 문을 생략하는 것이 일반적이다.
 
-`break` 문을 생략한 폴스루가 유용한 경우도 있다. 다음 예제와 같이 폴스루를 활용해 여러 개의 `case` 문을 하나의 조건으로 사용할 수도 있다.
-
-```js
-var year = 2000; // 2000년은 윤년으로 2월이 29일이다.
-var month = 2;
-var days = 0;
-
-switch (month) {
-  case 1:
-  case 3:
-  case 5:
-  case 7:
-  case 8:
-  case 10:
-  case 12:
-    days = 31;
-    break;
-  case 4:
-  case 6:
-  case 9:
-  case 11:
-    days = 30;
-    break;
-  case 2:
-    // 윤년 계산 알고리즘
-    // 1. 연도가 4로 나누어떨어지는 해(2000, 2004, 2008, 2012, 2016, 2020...)는 윤년이다.
-    // 2. 연도가 4로 나누어떨어지더라도 연도가 100으로 나누어떨어지는 해(2000, 2100, 2200...)는 평년이다.
-    // 3. 연도가 400으로 나누어떨어지는 해(2000, 2400, 2800...)는 윤년이다.
-    days = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 29 : 28;
-    break;
-  default:
-    console.log('Invalid month');
-}
-
-console.log(days); // 29
-```
-
 ## 8.3 반복문
 
 ### 8.3.1 for 문
@@ -144,19 +107,6 @@ do {
 foo: console.log('foo');
 ```
 
-레이블 문은 프로그램의 실행 순서를 제어하는 데 사용한다. `switch` 문의 `case` 문과 `default` 문도 레이블 문이다.
-
-```js
-// foo라는 식별자가 붙은 레이블 블록문
-foo: {
-  console.log(1);
-  break foo; // foo 레이블 블록문을 탈출한다.
-  console.log(2);
-}
-
-console.log('Done!');
-```
-
 중첩된 `for` 문의 내부 `for` 문에서 `break` 문을 실행하면 내부 `for` 문을 탈출하여 외부 `for` 문으로 진입한다. 이때 내부 `for` 문이 아닌 외부 `for` 문을 탈출하려면 레이블 문을 사용한다.
 
 ```js
@@ -193,28 +143,4 @@ console.log(count); // 3
 // 참고로 String.prototype.match 메서드를 사용해도 같은 동작을 한다.
 const regexp = new RegExp(search, 'g');
 console.log(string.match(regexp).length); // 3
-```
-
-```js
-// continue 문을 사용하지 않으면 if 문 내에 코드를 작성해야 한다.
-for (var i = 0; i < string.length; i++) {
-  // 'l'이면 카운트를 증가시킨다.
-  if (string[i] === search) {
-    count++;
-    // code
-    // code
-    // code
-  }
-}
-
-// continue 문을 사용하면 if 문 밖에 코드를 작성할 수 있다.
-for (var i = 0; i < string.length; i++) {
-  // 'l'이 아니면 카운트를 증가시키지 않는다.
-  if (string[i] !== search) continue;
-
-  count++;
-  // code
-  // code
-  // code
-}
 ```

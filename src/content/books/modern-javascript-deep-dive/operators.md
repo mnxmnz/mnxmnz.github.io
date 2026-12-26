@@ -53,8 +53,6 @@ console.log(x); // 1
 1 + undefined; // -> NaN
 ```
 
-개발자의 의도와는 상관없이 자바스크립트 엔진에 의해 암묵적으로 타입이 자동 변환되기도 한다. 위 예제에서 `1 + true`를 연산하면 자바스크립트 엔진은 암묵적으로 불리언 타입의 값인 `true`를 숫자 타입인 1로 타입을 강제로 변환한 후 연산을 수행한다. 이를 **암묵적 타입 변환** 또는 **타입 강제 변환**이라고 한다.
-
 ## 7.2 할당 연산자
 
 ```js
@@ -92,16 +90,6 @@ Number.isNaN(10); // -> false
 Number.isNaN(1 + undefined); // -> true
 ```
 
-![Object.is 메서드와 일치 비교 연산자의 차이 설명](./images/object-is.png)
-
-```js
--0 === +0; // -> true
-Object.is(-0, +0); // -> false
-
-NaN === NaN; // -> false
-Object.is(NaN, NaN); // -> true
-```
-
 ### 7.3.2 대소 관계 비교 연산자
 
 ```js
@@ -115,15 +103,6 @@ Object.is(NaN, NaN); // -> true
 ## 7.4 삼항 조건 연산자
 
 ![삼항 조건 연산자의 평가 결과가 정해지는 흐름](./images/ternary-operator.png)
-
-```js
-var x = 2;
-
-// 2 % 2는 0이고 0은 false로 암묵적 타입 변환된다.
-var result = x % 2 ? '홀수' : '짝수';
-
-console.log(result); // 짝수
-```
 
 ```js
 var x = 10;
@@ -159,12 +138,6 @@ false && false; // -> false
 // 논리 부정(!) 연산자
 !true; // -> false
 !false; // -> true
-```
-
-```js
-// 암묵적 타입 변환
-!0; // -> true
-!'Hello'; // -> false
 ```
 
 ![드 모르간의 법칙 설명과 예제](./images/de-morgan.png)
@@ -240,15 +213,6 @@ typeof undeclared; // -> undefined
 (-5) ** 2; // -> 25
 ```
 
-```js
-var num = 5;
-num **= 2; // -> 25
-```
-
-```js
-2 * 5 ** 2; // -> 50
-```
-
 ## 7.10 그 외의 연산자
 
 ![옵셔널 체이닝, null 병합, delete, new, instanceof, in 연산자를 정리한 표](./images/other-operators.png)
@@ -280,15 +244,7 @@ console.log(o); // {}
 
 연산자 우선순위가 가장 높은 그룹 연산자를 사용하여 우선순위를 명시적으로 조절하는 것을 권장한다.
 
-![연산자 우선순위 1위부터 10위까지 정리한 표](./images/operators-priority-01.png)
-
-![연산자 우선순위 11위부터 16위까지 정리한 표](./images/operators-priority-02.png)
-
 ```js
 // 그룹 연산자를 사용하여 우선순위를 명시적으로 조절
 10 * (2 + 3); // -> 50
 ```
-
-## 7.13 연산자 결합 순서
-
-![좌항에서 우항, 우항에서 좌항으로 결합하는 연산자를 정리한 표](./images/operators-combination.png)

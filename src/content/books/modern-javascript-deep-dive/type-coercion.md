@@ -35,10 +35,6 @@ console.log(typeof x, x); // number 10
 
 자신이 작성한 코드에서 암묵적 타입 변환이 발생하는지, 발생한다면 어떤 타입의 어떤 값으로 변환되는지, 그리고 타입 변환된 값으로 표현식이 어떻게 평가될 것인지 예측 가능해야 한다. 만약 타입 변환 결과를 예측하지 못하거나 예측이 결과와 일치하지 않는다면 오류를 생산할 가능성이 높아진다.
 
-때로는 명시적 타입 변환보다 암묵적 타입 변환이 가독성 측면에서 더 좋을 수도 있다. 예를 들어, 자바스크립트 문법을 잘 이해하고 있는 개발자에게는 `(10).toString()` 보다 `10 + ''`이 더욱 간결하고 이해하기 쉽다.
-
-중요한 것은 코드를 예측할 수 있어야 한다는 것이다. 동료가 작성한 코드를 정확히 이해할 수 있어야 하고 자신이 작성한 코드도 동료가 쉽게 이해할 수 있어야 한다.
-
 ## 9.2 암묵적 타입 변환
 
 프로그래밍 언어에 따라 에러를 발생시키기도 하지만 자바스크립트는 가급적 에러를 발생시키지 않도록 암묵적 타입 변환을 통해 표현식을 평가한다.
@@ -124,114 +120,6 @@ Falsy 값 외의 모든 값은 모두 `true`로 평가되는 Truthy 값이다.
 
 ![표준 빌트인 생성자 함수와 빌트인 메서드 설명](./images/built-in.png)
 
-### 9.3.1 문자열 타입으로 변환
-
-```js
-// 1. String 생성자 함수를 new 연산자 없이 호출하는 방법
-// 숫자 타입 => 문자열 타입
-String(1); // -> "1"
-String(NaN); // -> "NaN"
-String(Infinity); // -> "Infinity"
-// 불리언 타입 => 문자열 타입
-String(true); // -> "true"
-String(false); // -> "false"
-
-// 2. Object.prototype.toString 메서드를 사용하는 방법
-// 숫자 타입 => 문자열 타입
-(1).toString(); // -> "1"
-NaN.toString(); // -> "NaN"
-Infinity.toString(); // -> "Infinity"
-// 불리언 타입 => 문자열 타입
-true.toString(); // -> "true"
-false.toString(); // -> "false"
-
-// 3. 문자열 연결 연산자를 이용하는 방법
-// 숫자 타입 => 문자열 타입
-1 + ''; // -> "1"
-NaN + ''; // -> "NaN"
-Infinity + ''; // -> "Infinity"
-// 불리언 타입 => 문자열 타입
-true + ''; // -> "true"
-false + ''; // -> "false"
-```
-
-### 9.3.2 숫자 타입으로 변환
-
-```js
-// 1. Number 생성자 함수를 new 연산자 없이 호출하는 방법
-// 문자열 타입 => 숫자 타입
-Number('0'); // -> 0
-Number('-1'); // -> -1
-Number('10.53'); // -> 10.53
-// 불리언 타입 => 숫자 타입
-Number(true); // -> 1
-Number(false); // -> 0
-
-// 2. parseInt, parseFloat 함수를 사용하는 방법(문자열만 변환 가능)
-// 문자열 타입 => 숫자 타입
-parseInt('0'); // -> 0
-parseInt('-1'); // -> -1
-parseFloat('10.53'); // -> 10.53
-
-// 3. + 단항 산술 연산자를 이용하는 방법
-// 문자열 타입 => 숫자 타입
-+'0'; // -> 0
-+'-1'; // -> -1
-+'10.53'; // -> 10.53
-// 불리언 타입 => 숫자 타입
-+true; // -> 1
-+false; // -> 0
-
-// 4. * 산술 연산자를 이용하는 방법
-// 문자열 타입 => 숫자 타입
-'0' * 1; // -> 0
-'-1' * 1; // -> -1
-'10.53' * 1; // -> 10.53
-// 불리언 타입 => 숫자 타입
-true * 1; // -> 1
-false * 1; // -> 0
-```
-
-### 9.3.3 불리언 타입으로 변환
-
-```js
-// 1. Boolean 생성자 함수를 new 연산자 없이 호출하는 방법
-// 문자열 타입 => 불리언 타입
-Boolean('x'); // -> true
-Boolean(''); // -> false
-Boolean('false'); // -> true
-// 숫자 타입 => 불리언 타입
-Boolean(0); // -> false
-Boolean(1); // -> true
-Boolean(NaN); // -> false
-Boolean(Infinity); // -> true
-// null 타입 => 불리언 타입
-Boolean(null); // -> false
-// undefined 타입 => 불리언 타입
-Boolean(undefined); // -> false
-// 객체 타입 => 불리언 타입
-Boolean({}); // -> true
-Boolean([]); // -> true
-
-// 2. ! 부정 논리 연산자를 두번 사용하는 방법
-// 문자열 타입 => 불리언 타입
-!!'x'; // -> true
-!!''; // -> false
-!!'false'; // -> true
-// 숫자 타입 => 불리언 타입
-!!0; // -> false
-!!1; // -> true
-!!NaN; // -> false
-!!Infinity; // -> true
-// null 타입 => 불리언 타입
-!!null; // -> false
-// undefined 타입 => 불리언 타입
-!!undefined; // -> false
-// 객체 타입 => 불리언 타입
-!!{}; // -> true
-!![]; // -> true
-```
-
 ## 9.4 단축 평가
 
 ### 9.4.1 논리 연산자를 사용한 단축 평가
@@ -248,18 +136,6 @@ Boolean([]); // -> true
 
 ![논리 연산자의 단축 평가 표현식과 평가 결과를 정리한 표](./images/short-circuit-evaluation.png)
 
-```js
-// 논리합(||) 연산자
-'Cat' || 'Dog'; // -> "Cat"
-false || 'Dog'; // -> "Dog"
-'Cat' || false; // -> "Cat"
-
-// 논리곱(&&) 연산자
-'Cat' && 'Dog'; // -> "Dog"
-false && 'Dog'; // -> false
-'Cat' && false; // -> false
-```
-
 ### 9.4.2 옵셔널 체이닝 연산자
 
 ```js
@@ -268,28 +144,6 @@ var elem = null;
 // elem이 null 또는 undefined이면 undefined를 반환하고, 그렇지 않으면 우항의 프로퍼티 참조를 이어간다.
 var value = elem?.value;
 console.log(value); // undefined
-```
-
-옵셔널 체이닝 연산자 ?.가 도입되기 이전에는 논리 연산자 &&를 사용한 단축 평가를 통해 변수가 `null` 또는 `undefined`인지 확인했다.
-
-```js
-var elem = null;
-
-// elem이 Falsy 값이면 elem으로 평가되고 elem이 Truthy 값이면 elem.value로 평가된다.
-var value = elem && elem.value;
-console.log(value); // null
-```
-
-논리 연산자 &&는 좌항 피연산자가 `false`로 평가되는 Falsy 값(`false`, `undefined`, `null`, 0, -0, `NaN`, `''`)이면 좌항 피연산자를 그대로 반환한다. 좌항 피연산자가 Falsy 값인 0이나 `''`인 경우도 마찬가지다. 하지만 0이나 `''`은 객체로 평가될 때도 있다.
-
-```js
-var str = '';
-
-// 문자열의 길이(length)를 참조한다.
-var length = str && str.length;
-
-// 문자열의 길이(length)를 참조하지 못한다.
-console.log(length); // ''
 ```
 
 옵셔널 체이닝 연산자 ?.는 좌항 피연산자가 `false`로 평가되는 Falsy 값(`false`, `undefined`, `null`, 0, -0, `NaN`, `''`)이라도 `null` 또는 `undefined`가 아니면 우항의 프로퍼티 참조를 이어간다.
@@ -311,14 +165,6 @@ console.log(length); // 0
 // 좌항의 피연산자가 null 또는 undefined이면 우항의 피연산자를 반환하고,
 // 그렇지 않으면 좌항의 피연산자를 반환한다.
 var foo = null ?? 'default string';
-console.log(foo); // "default string"
-```
-
-`null` 병합 연산자 ??가 도입되기 이전에는 논리 연산자 ||를 사용한 단축 평가를 통해 변수에 기본값을 설정했다. 논리 연산자 ||를 사용한 단축 평가의 경우 좌항의 피연산자가 `false`로 평가되는 Falsy 값(`false`, `undefined`, `null`, 0, -0, `NaN`, `''`)이면 우항의 피연산자를 반환한다. 만약 Falsy 값인 0이나 `''`도 기본값으로서 유효하다면 예기치 않은 동작이 발생할 수 있다.
-
-```js
-// Falsy 값인 0이나 ''도 기본값으로서 유효하다면 예기치 않은 동작이 발생할 수 있다.
-var foo = '' || 'default string';
 console.log(foo); // "default string"
 ```
 
