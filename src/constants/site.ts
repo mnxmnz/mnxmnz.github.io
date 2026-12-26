@@ -1,6 +1,5 @@
 export const SITE = {
-  description:
-    '프론트엔드 개발자 김민지의 블로그입니다. React, TypeScript, 웹팩, 배포, UX를 다루며 배우고 경험한 것을 기록합니다.',
+  description: '개발자 김민지의 블로그입니다. 배우고 경험한 것을 기록합니다.',
   shortTitle: 'mnz',
   title: '김민지 블로그',
 };
@@ -8,7 +7,7 @@ export const SITE = {
 export const AUTHOR = {
   email: 'minzidev@gmail.com',
   githubUrl: 'https://github.com/mnxmnz',
-  jobTitle: 'Frontend Developer',
+  jobTitle: '개발자',
   linkedInUrl: 'https://www.linkedin.com/in/dev-mnxmnz',
   name: '김민지',
 };
