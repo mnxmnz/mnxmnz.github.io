@@ -16,6 +16,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build --force",
+    "postbuild": "html-validate dist",
     "preview": "astro preview",
     "lint": "run-p lint:*",
     "lint:types": "astro check --minimumFailingSeverity hint",
@@ -46,6 +47,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@double-great/stylelint-a11y": "3.8.4",
     "@eslint/js": "10.0.1",
     "@stylistic/eslint-plugin": "6.1.1",
     "@types/lodash-es": "4.17.12",
@@ -62,6 +64,7 @@
     "eslint-plugin-sonarjs": "4.2.3",
     "eslint-plugin-unicorn": "81.0.2",
     "globals": "17.15.1",
+    "html-validate": "11.30.0",
     "knip": "6.58.0",
     "npm-run-all2": "9.1.0",
     "postcss": "8.5.35",

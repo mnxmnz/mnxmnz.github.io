@@ -14,6 +14,7 @@ html {
 
   /* 짧은 화면에서도 스크롤바 자리를 남겨야 화면이 옆으로 밀리지 않는다. */
   overflow: hidden scroll;
+  scroll-padding-top: calc(var(--layout-header) + var(--space-40));
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -73,27 +74,21 @@ svg {
 
 details {
   interpolate-size: allow-keywords;
+  transition: padding-bottom var(--collapse-transition);
 
   &::details-content {
     height: 0;
     overflow-y: clip;
     opacity: 0;
+    transition:
+      height var(--collapse-transition),
+      opacity var(--collapse-transition),
+      content-visibility var(--collapse-transition) allow-discrete;
   }
 
   &[open]::details-content {
     height: auto;
     opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    transition: padding-bottom var(--collapse-transition);
-
-    &::details-content {
-      transition:
-        height var(--collapse-transition),
-        opacity var(--collapse-transition),
-        content-visibility var(--collapse-transition) allow-discrete;
-    }
   }
 }
 

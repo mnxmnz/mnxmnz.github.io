@@ -29,7 +29,8 @@ const { parent, title } = Astro.props;
   a {
     color: var(--color-accent-default);
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       text-decoration: underline;
       text-underline-offset: 0.3rem;
     }

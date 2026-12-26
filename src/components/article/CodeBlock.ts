@@ -1,12 +1,8 @@
 const RESET_MS = 1800;
 
-const LABELS = {
-  copied: '복사 완료',
-  failed: '복사 실패',
-  idle: '코드 복사',
-};
+const MESSAGES = { copied: '복사 완료', failed: '복사 실패', idle: '' };
 
-type CopyStatus = keyof typeof LABELS;
+type CopyStatus = keyof typeof MESSAGES;
 
 async function copyText(text: string): Promise<CopyStatus> {
   try {
@@ -19,8 +15,13 @@ async function copyText(text: string): Promise<CopyStatus> {
 }
 
 function showStatus(button: HTMLButtonElement, status: CopyStatus): void {
+  const message = document.querySelector('#copy-status');
+
   button.dataset['status'] = status;
-  button.ariaLabel = LABELS[status];
+
+  if (message) {
+    message.textContent = MESSAGES[status];
+  }
 }
 
 class CodeBlock extends HTMLElement {

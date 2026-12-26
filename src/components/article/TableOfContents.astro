@@ -14,23 +14,25 @@ const items = headings.filter(({ depth }) => depth >= 2 && depth <= MAX_DEPTH);
 ---
 
 {items.length >= 2 && (
-  <table-of-contents>
-    <details>
-      <summary>
-        <List aria-hidden="true" />
-        <span>목차</span>
-        <ChevronDown aria-hidden="true" />
-      </summary>
+  <nav aria-label="목차">
+    <table-of-contents>
+      <details>
+        <summary>
+          <List aria-hidden="true" />
+          <span>목차</span>
+          <ChevronDown aria-hidden="true" />
+        </summary>
 
-      <nav aria-label="목차">
+        <div class="list">
+          <TableOfContentsList headings={items} />
+        </div>
+      </details>
+
+      <div class="sidebar">
         <TableOfContentsList headings={items} />
-      </nav>
-    </details>
-
-    <nav aria-label="목차" class="sidebar">
-      <TableOfContentsList headings={items} />
-    </nav>
-  </table-of-contents>
+      </div>
+    </table-of-contents>
+  </nav>
 )}
 
 <script src="./TableOfContents.ts"></script>
@@ -73,7 +75,7 @@ const items = headings.filter(({ depth }) => depth >= 2 && depth <= MAX_DEPTH);
       display: none;
     }
 
-    nav {
+    .list {
       max-height: 32rem;
       overflow-y: auto;
       overscroll-behavior: none;

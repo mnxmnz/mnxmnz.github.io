@@ -71,6 +71,11 @@
   --transition: 0.2s ease;
   --collapse-transition: 0.3s ease-out;
 
+  @media (prefers-reduced-motion: reduce) {
+    --transition: 0s;
+    --collapse-transition: 0s;
+  }
+
   @media (width <= 600px) {
     --font-size-h1: 2.6rem;
     --font-size-h2: 2rem;
