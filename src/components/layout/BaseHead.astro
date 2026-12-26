@@ -5,8 +5,6 @@ import '@/styles/fonts.css';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
 
-import initialTheme from './initialTheme?url&no-inline';
-
 import { RSS_PATH, SITE } from '@/constants/site';
 ---
 
@@ -37,4 +35,24 @@ import { RSS_PATH, SITE } from '@/constants/site';
   type="application/rss+xml"
 />
 
-<script is:inline src={initialTheme}></script>
+<script is:inline>
+  {
+    const readSavedTheme = () => {
+      try {
+        return localStorage.getItem('theme');
+      } catch {
+        return 'system';
+      }
+    };
+
+    const themes = ['dark', 'light'];
+    const saved = readSavedTheme();
+    const theme =
+      themes.find(name => name === saved) ??
+      themes.find(
+        name => matchMedia(`(prefers-color-scheme: ${name})`).matches,
+      );
+
+    Object.assign(document.documentElement.dataset, { theme });
+  }
+</script>

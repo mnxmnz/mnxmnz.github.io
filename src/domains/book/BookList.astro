@@ -1,54 +1,40 @@
 ---
 import { Image } from 'astro:assets';
 
-import { slug } from 'github-slugger';
-
-import bookFilter from './bookFilter?url&no-inline';
-
 import Card from '@/components/Card.astro';
-import CategoryFilter from '@/components/CategoryFilter.astro';
 import Eyebrow from '@/components/Eyebrow.astro';
 import Meta from '@/components/Meta.astro';
-import { SECTIONS } from '@/constants/site';
-import type { BookSummary, PageLink } from '@/types';
+import type { BookSummary } from '@/types';
 
 type Props = {
   books: BookSummary[];
-  categories: PageLink[];
+  showCategory?: boolean;
 };
 
-const { books, categories } = Astro.props;
+const { books, showCategory = false } = Astro.props;
 ---
 
-<div id="books">
-  <script is:inline src={bookFilter}></script>
+<ul>
+  {books.map(({ href, title, category, cover, chapterCount }) => (
+    <Card href={href} title={title}>
+      {showCategory && <Eyebrow slot="eyebrow">{category}</Eyebrow>}
 
-  <CategoryFilter allHref={SECTIONS.books.href} categories={categories} />
+      <Image
+        alt=""
+        class="cover"
+        fit="cover"
+        height={100}
+        layout="fixed"
+        priority
+        slot="media"
+        src={cover}
+        width={80}
+      />
 
-  <ul>
-    {books.map(({ href, title, category, cover, chapterCount }) => (
-      <Card data-category={slug(category)} href={href} title={title}>
-        <Eyebrow slot="eyebrow">{category}</Eyebrow>
-
-        <Image
-          alt=""
-          class="cover"
-          fit="cover"
-          height={100}
-          layout="fixed"
-          priority
-          slot="media"
-          src={cover}
-          width={80}
-        />
-
-        <Meta>{chapterCount}편</Meta>
-      </Card>
-    ))}
-  </ul>
-
-  <book-filter></book-filter>
-</div>
+      <Meta>{chapterCount}편</Meta>
+    </Card>
+  ))}
+</ul>
 
 <style>
   ul :global(.cover) {

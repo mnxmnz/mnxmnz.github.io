@@ -5,7 +5,7 @@ export function getPostCategoryPath(category: string): string {
 }
 
 export function getBookCategoryPath(category: string): string {
-  return `/books/?category=${slug(category)}`;
+  return `/books/${slug(category)}/`;
 }
 
 export function getCategories(
