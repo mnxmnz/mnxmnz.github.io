@@ -3,6 +3,7 @@ import type { ImageMetadata, MarkdownHeading } from 'astro';
 
 import BaseLayout from './BaseLayout.astro';
 
+import OldPostNotice from '@/components/article/OldPostNotice.astro';
 import PreviousNextNav from '@/components/article/PreviousNextNav.astro';
 import Prose from '@/components/article/Prose.astro';
 import TableOfContents from '@/components/article/TableOfContents.astro';
@@ -70,6 +71,8 @@ const schemas = [
     <PageHeader parent={parent} title={title}>
       <ArticleMeta date={date} readingTime={readingTime} />
     </PageHeader>
+
+    <OldPostNotice date={date} />
 
     <TableOfContents headings={headings} />
 
