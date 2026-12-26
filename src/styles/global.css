@@ -60,6 +60,8 @@ button {
 }
 
 img {
+  background-size: cover;
+  background-position: center;
   user-select: none;
   -webkit-user-drag: none;
 }

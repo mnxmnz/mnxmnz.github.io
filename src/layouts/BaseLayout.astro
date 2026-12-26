@@ -3,6 +3,8 @@ import BaseHead from '@/components/layout/BaseHead.astro';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
 import Hotjar from '@/components/layout/Hotjar.astro';
+import ImageReveal from '@/components/layout/ImageReveal.astro';
+import prepareFont from '@/components/layout/prepareFont?url&no-inline';
 import Seo from '@/components/layout/Seo.astro';
 import type { PageLink, SeoProps } from '@/types';
 
@@ -21,6 +23,8 @@ const { section, ...seo } = Astro.props;
   </head>
 
   <body>
+    <script is:inline src={prepareFont}></script>
+
     <Header section={section} />
 
     <main class="container">
@@ -28,6 +32,7 @@ const { section, ...seo } = Astro.props;
     </main>
 
     <Footer />
+    <ImageReveal />
   </body>
 </html>
 
