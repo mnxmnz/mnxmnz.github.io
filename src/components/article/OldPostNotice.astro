@@ -27,6 +27,10 @@ const oneYearAgo = Temporal.Now.zonedDateTimeISO().subtract({ years: 1 });
     font-size: var(--font-size-sm);
     text-wrap: balance;
 
+    @media (width < 1220px) {
+      margin-top: calc(-1 * var(--space-16));
+    }
+
     :global(svg) {
       flex: none;
       width: 1em;
