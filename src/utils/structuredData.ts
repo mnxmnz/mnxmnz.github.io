@@ -71,7 +71,6 @@ export function createArticleSchema(article: Article): BlogPosting {
     mainEntityOfPage: url,
     url,
     ...(article.date && {
-      dateModified: article.date.toISOString(),
       datePublished: article.date.toISOString(),
     }),
     articleSection: article.section,
