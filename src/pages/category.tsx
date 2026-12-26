@@ -3,7 +3,7 @@ import React from 'react';
 
 import { Label } from '@/components/Label/Label.style';
 
-// 카테고리 목록은 홈으로 합쳤다. 예전 주소로 들어오면 홈으로 보낸다.
+// 예전 /category 주소로 들어온 방문자를 홈으로 보낸다.
 function CategoryPage() {
   return (
     <Label as="h1">

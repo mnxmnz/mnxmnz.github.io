@@ -48,7 +48,6 @@ export const NavWrap = styled.nav`
     }
   }
 
-  /* 아이콘 안쪽 여백만큼 당겨서 제목 끝과 줄을 맞춘다. */
   a[rel='prev'] svg {
     margin-left: -0.3em;
   }

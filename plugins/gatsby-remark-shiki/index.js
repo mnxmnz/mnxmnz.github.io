@@ -1,6 +1,5 @@
 'use strict';
 
-// 색은 GlobalStyle의 --color-code-* 변수를 쓴다. 겹치면 더 자세한 이름이 이긴다.
 const SCOPES = {
   punctuation: [
     'punctuation',
@@ -86,11 +85,7 @@ const findCode = node =>
     ? [node]
     : (node.children ?? []).flatMap(child => findCode(child));
 
-/**
- * 빌드할 때 코드 블록에 색을 입힌다.
- *
- * @param {{ markdownAST: MarkdownNode, reporter: import('gatsby').Reporter }} args
- */
+/** @param {{ markdownAST: MarkdownNode, reporter: import('gatsby').Reporter }} args */
 const highlightCode = async ({ markdownAST, reporter }) => {
   const { bundledLanguages, codeToHtml } = await import('shiki');
 
