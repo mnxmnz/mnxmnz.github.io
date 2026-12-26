@@ -40,22 +40,6 @@ function fetchPagesCB() {
 
 - 이러한 코드에 오류 처리를 포함하거나 `Promise.all` 같은 일반적인 코드로 확장하는 것은 쉽지 않다.
 
-입력된 프로미스들 중 첫 번째가 처리될 때 완료되는 `Promise.race` 도 타입 추론과 잘 맞는다. `Promise.race` 를 사용하여 프로미스에 타임아웃을 추가하는 방법은 흔하게 사용되는 패턴이다.
-
-```ts
-function timeout(millis: number): Promise<never> {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => reject('timeout'), millis);
-  });
-}
-
-async function fetchWithTimeout(url: string, ms: number) {
-  return Promise.race([fetch(url), timeout(ms)]);
-}
-```
-
-- 타입 구문이 없어도 `fetchWithTimeout` 의 반환 타입은 `Promise<Response>` 로 추론된다. 추론이 동작하는 이유는 다음과 같다. `Promise.race` 의 반환 타입은 입력 타입의 유니온이고 이번 경우는 `Promise<Response | never>` 가 된다. 그러나 `never` 와 유니온은 아무런 효과가 없으므로 결과가 `Promise<Response>` 로 간단해진다. 프로미스를 사용하면 타입스크립트의 모든 타입 추론이 제대로 동작한다.
-
 프로미스를 직접 생성할 때, 특히 `setTimeout` 과 같은 콜백 API 를 래핑할 경우가 있다. 선택의 여지가 있다면 일반적으로는 프로미스를 생성하기보다는 `async/await` 를 사용해야 한다. 그 이유는 다음과 같다.
 
 - 일반적으로 더 간결하고 직관적인 코드가 된다.
@@ -126,17 +110,6 @@ async function getUser(userId: string) {
 ```
 
 - `requestStatus` 가 'success' 로 끝나는 것이 명백해졌다. 콜백이나 프로미스를 사용하면 실수로 반동기 코드를 작성할 수 있지만, `async` 를 사용하면 항상 비동기 코드를 작성하는 셈이다.
-
-`async` 함수에서 프로미스를 반환하면 또 다른 프로미스로 래핑되지 않는다. 반환 타입은 `Promise<Promise<T>>` 가 아닌 `Promise<T>` 가 된다. 타입스크립트를 사용하면 타입 정보가 명확히 드러나기 때문에 비동기 코드의 개념을 잡는 데 도움이 된다.
-
-```ts
-async function getJSON(url: string) {
-  const response = await fetch(url);
-  const jsonPromise = response.json(); // 타입: is Promise<any>
-
-  return jsonPromise;
-}
-```
 
 ## 요약
 

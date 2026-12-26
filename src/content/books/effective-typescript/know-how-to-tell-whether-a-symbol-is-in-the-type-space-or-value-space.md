@@ -84,56 +84,6 @@ in 연산자
 
 </aside>
 
-<aside>
-
-this 활용해서 타입 지정하는 방법
-
-```ts
-class Calculator {
-  protected value: number;
-
-  constructor(initialValue: number = 0) {
-    this.value = initialValue;
-  }
-
-  // 'this' 타입을 반환하여 메서드 체이닝을 지원합니다.
-  add(operand: number): this {
-    this.value += operand;
-    return this;
-  }
-
-  multiply(operand: number): this {
-    this.value *= operand;
-    return this;
-  }
-
-  // 현재 계산된 값을 반환합니다.
-  getValue(): number {
-    return this.value;
-  }
-}
-
-// 'Calculator'의 서브클래스에서 'polymorphic this'를 활용한 예시
-class ScientificCalculator extends Calculator {
-  // 'Calculator'의 메서드를 확장합니다.
-  sin(): this {
-    this.value = Math.sin(this.value);
-    return this;
-  }
-}
-
-// 'ScientificCalculator' 인스턴스를 생성하고 메서드 체이닝을 사용합니다.
-const calc = new ScientificCalculator(0)
-  .add(1)
-  .multiply(2)
-  .sin() // 'ScientificCalculator'에만 있는 메서드
-  .getValue();
-
-console.log(calc); // 계산된 값 출력
-```
-
-</aside>
-
 ## 요약
 
 - 타입스크립트 코드를 읽을 때 타입인지 값인지 구분하는 방법을 터득해야 한다. 타입스크립트 플레이그라운드를 활용해 개념을 잡는 것이 좋다.

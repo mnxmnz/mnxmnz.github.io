@@ -93,12 +93,6 @@ function calculateLengthL1(v: Vector3D) {
 
 <aside>
 
-- [Syntactic Sugar](https://www.zerocho.com/category/JavaScript/post/5816c858ca15d50015d924ae)
-
-</aside>
-
-<aside>
-
 덕타이핑의 장점은?
 
 - 테스트 로직이나 특정 무언가를 모킹하는 것을 만들 때 수월하다.
