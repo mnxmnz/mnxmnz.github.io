@@ -3,7 +3,7 @@ title: 'Gatsby는 처음이라 :: 개념부터 프로젝트 시작까지'
 date: '2021-05-24'
 category: 'Gatsby'
 summary: 'Gatsby란 무엇인지, 어떠한 장점이 있는지 전반적인 개념에 대해 알아본 후 튜토리얼을 통해 Gatsby 개발을 시작하는 방법에 대해 정리했습니다.'
-thumbnail: './images/what-is-gatsby/thumbnail.jpeg'
+thumbnail: './images/what-is-gatsby/thumbnail.png'
 ---
 
 ## 들어가며

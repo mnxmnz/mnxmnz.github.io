@@ -3,7 +3,7 @@ title: 'useRef는 처음이라 :: 개념부터 활용 예시까지'
 date: '2021-05-14'
 category: 'React'
 summary: 'React useRef 개념과 대표적인 3가지 활용 방법을 예제와 함께 정리했습니다. 특정 DOM 선택하기, 컴포넌트 안의 변수 만들기, 리렌더링 방지하기'
-thumbnail: './images/what-is-use-ref/thumbnail.jpeg'
+thumbnail: './images/what-is-use-ref/thumbnail.png'
 ---
 
 ## 들어가며

@@ -3,7 +3,7 @@ title: '프론트엔드 개발 일 년 차 회고'
 date: '2024-12-23'
 category: 'Experience'
 summary: '프론트엔드 개발자로서 첫 일 년 동안의 경험을 시간순으로 정리했어요. 간단한 텍스트 수정 업무부터 새로운 기능을 도입하는 큰 프로젝트 업무까지 참여하며 배운 점과 아쉬운 점을 담았어요.'
-thumbnail: './images/my-first-year-in-frontend/thumbnail.jpeg'
+thumbnail: './images/my-first-year-in-frontend/thumbnail.png'
 ---
 
 ## 들어가며

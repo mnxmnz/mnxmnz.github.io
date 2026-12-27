@@ -3,7 +3,7 @@ title: '오픈소스는 처음이라 :: MDN 문서 번역'
 date: '2023-02-21'
 category: 'Open Source'
 summary: 'MDN Web Docs 번역해서 오픈소스에 기여하는 방법입니다. 번역에 필요한 가이드 문서와 파일 생성 방법에 대해 소개합니다.'
-thumbnail: './images/contribute-to-the-translated-content-of-mdn-web-docs/thumbnail.jpeg'
+thumbnail: './images/contribute-to-the-translated-content-of-mdn-web-docs/thumbnail.png'
 ---
 
 ## 들어가며

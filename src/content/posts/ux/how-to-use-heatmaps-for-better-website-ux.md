@@ -3,7 +3,7 @@ title: '예측할 수 있는 UX로 비효율적인 페이지 이동 줄이기'
 date: '2025-08-02'
 category: 'UX'
 summary: '간단한 수정 사항으로 비효율적인 페이지 이동을 개선하고 이를 히트맵과 레코딩 기반으로 분석한 결과를 소개해요.'
-thumbnail: './images/how-to-use-heatmaps-for-better-website-ux/thumbnail.jpeg'
+thumbnail: './images/how-to-use-heatmaps-for-better-website-ux/thumbnail.png'
 ---
 
 ## 들어가며

@@ -3,7 +3,7 @@ title: '오픈소스 컨트리뷰션 아카데미 지원부터 발대식까지'
 date: '2023-07-09'
 category: 'Open Source'
 summary: '2023 오픈소스 컨트리뷰션 아카데미의 Backend.AI 프로젝트에 멘티로 참여하게 되었습니다. 오픈소스 컨트리뷰션 아카데미 소개와 발대식 참여 후기에 대해 작성했습니다.'
-thumbnail: './images/2023-ossca-introduction/thumbnail.jpeg'
+thumbnail: './images/2023-ossca-introduction/thumbnail.png'
 ---
 
 ## 들어가며
