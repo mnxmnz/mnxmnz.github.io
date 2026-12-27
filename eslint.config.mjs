@@ -253,6 +253,13 @@ export default defineConfig(
     rules: { 'astro/no-set-html-directive': 'off' },
   },
   {
+    files: [
+      'src/components/layout/BaseHead.astro',
+      'src/layouts/BaseLayout.astro',
+    ],
+    rules: { 'astro/no-unsafe-inline-scripts': 'off' },
+  },
+  {
     files: ['src/**/*.{astro,ts}'],
     ignores: ['src/content.config.ts', 'src/queries/**'],
     rules: { 'no-restricted-imports': ['error', 'astro:content'] },

@@ -1,5 +1,6 @@
 ---
 import booksCover from '@/assets/covers/books.png';
+import CategoryFilter from '@/components/CategoryFilter.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { SECTIONS } from '@/constants/site';
 import BookList from '@/domains/book/BookList.astro';
@@ -21,5 +22,6 @@ const categories = await getBookCategories();
     <h1>Books</h1>
   </SectionHeading>
 
-  <BookList books={books} categories={categories} />
+  <CategoryFilter allHref={SECTIONS.books.href} categories={categories} />
+  <BookList books={books} showCategory />
 </BaseLayout>

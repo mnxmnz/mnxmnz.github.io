@@ -1,0 +1,53 @@
+---
+import { slug } from 'github-slugger';
+
+import booksCover from '@/assets/covers/books.png';
+import CategoryFilter from '@/components/CategoryFilter.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { SECTIONS } from '@/constants/site';
+import BookList from '@/domains/book/BookList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getBookCategories, getBookSummaries } from '@/queries/books';
+import type { PageLink } from '@/types';
+import { createBreadcrumbSchema } from '@/utils/structuredData';
+import { joinTitles } from '@/utils/title';
+
+type Props = { category: PageLink };
+
+type Path = { params: { category: string }; props: Props };
+
+export async function getStaticPaths(): Promise<Path[]> {
+  const categories = await getBookCategories();
+
+  return categories.map(category => ({
+    params: { category: slug(category.title) },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+
+const categories = await getBookCategories();
+const summaries = await getBookSummaries();
+const books = summaries.filter(book => book.category === category.title);
+---
+
+<BaseLayout
+  description={`${category.title} 카테고리의 책 ${books.length}권입니다. ${joinTitles(books)}`}
+  image={booksCover}
+  schemas={[createBreadcrumbSchema([SECTIONS.books, category])]}
+  section={SECTIONS.books}
+  title={`${category.title} 서적 정리`}
+>
+  <SectionHeading>
+    <h1>Books</h1>
+  </SectionHeading>
+
+  <CategoryFilter
+    allHref={SECTIONS.books.href}
+    categories={categories}
+    current={category.title}
+  />
+
+  <BookList books={books} />
+</BaseLayout>
