@@ -1,0 +1,8 @@
+---
+title: '아이템 45 devDependencies에 TypeScript와 @types 추가하기'
+order: 45
+---
+
+## 요약
+
+- 타입스크립트를 시스템 레벨로 설치하면 안 된다. 타입스크립트를 프로젝트의 devDependencies 에 포함시키고 팀원 모두가 동일한 버전을 사용하도록 해야 한다.
