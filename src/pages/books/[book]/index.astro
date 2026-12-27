@@ -2,6 +2,7 @@
 import Meta from '@/components/Meta.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { SECTIONS } from '@/constants/site';
+import BookSource from '@/domains/book/BookSource.astro';
 import ChapterList from '@/domains/book/ChapterList.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Book } from '@/queries/books';
@@ -40,6 +41,8 @@ const chapterLinks = chapters.map(chapter => toBookLink(chapter));
   >
     <Meta>{chapters.length}편</Meta>
   </PageHeader>
+
+  <BookSource {...book.data} />
 
   <ChapterList chapters={chapterLinks} />
 </BaseLayout>

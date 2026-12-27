@@ -1,5 +1,6 @@
 ---
 import { SECTIONS } from '@/constants/site';
+import BookSource from '@/domains/book/BookSource.astro';
 import ArticleLayout from '@/layouts/ArticleLayout.astro';
 import type { Book, Chapter } from '@/queries/books';
 import { getBooks, getChapters, toBookLink } from '@/queries/books';
@@ -65,5 +66,7 @@ const {
   seoTitle={`${title} - ${bookTitle}`}
   title={title}
 >
+  <BookSource {...book.data} slot="source" />
+
   <Content />
 </ArticleLayout>

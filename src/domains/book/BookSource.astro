@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+
+import type { ImageMetadata } from 'astro';
+
+import ExternalLink from '@/components/ExternalLink.astro';
+import Meta from '@/components/Meta.astro';
+
+type Props = {
+  title: string;
+  author: string;
+  translator?: string | undefined;
+  publisher: string;
+  source: string;
+  cover: ImageMetadata;
+};
+
+const {
+  title,
+  author,
+  translator = '',
+  publisher,
+  source,
+  cover,
+} = Astro.props;
+---
+
+<div class="source">
+  <Image
+    alt=""
+    fit="cover"
+    height={60}
+    layout="fixed"
+    priority
+    src={cover}
+    width={48}
+  />
+
+  <div>
+    <p>
+      {publisher}의&nbsp;
+      <ExternalLink href={source} label={`<${title}>`} />를 정리했습니다.
+    </p>
+
+    <Meta>
+      <span>{author} 지음</span>
+      {translator && <span>{translator} 옮김</span>}
+    </Meta>
+  </div>
+</div>
+
+<style>
+  .source {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    margin-bottom: var(--space-40);
+
+    :global(img) {
+      flex: none;
+      border: 0.1rem solid var(--color-border-subtle);
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  p {
+    margin-bottom: var(--space-4);
+  }
+</style>

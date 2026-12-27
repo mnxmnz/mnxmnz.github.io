@@ -19,11 +19,15 @@ const books = defineCollection({
   loader: glob({ base: './src/content/books', pattern: '*/index.md' }),
   schema: ({ image }) =>
     z.strictObject({
+      author: z.string(),
       category: z.string(),
       cover: image(),
       date: z.coerce.date(),
+      publisher: z.string(),
+      source: z.url(),
       thumbnail: image(),
       title: z.string(),
+      translator: z.string().optional(),
     }),
 });
 
