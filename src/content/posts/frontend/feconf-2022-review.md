@@ -1,7 +1,7 @@
 ---
 title: 'FEConf 2022 후기'
 date: '2022-10-29'
-category: 'Personal'
+category: 'Frontend'
 summary: '프론트엔드 개발 컨퍼런스인 FEConf 2022 참석 후기입니다. 운이 좋게 티켓팅에 성공하여 평소 가보고 싶었던 컨퍼런스에 오프라인으로 참석할 수 있었습니다.'
 thumbnail: './images/feconf-2022-review/thumbnail.png'
 ---
