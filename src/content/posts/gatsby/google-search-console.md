@@ -3,7 +3,7 @@ title: 'Gatsby 블로그 검색엔진 최적화 방법'
 date: '2021-12-31'
 category: 'Gatsby'
 summary: 'Gatsby 프로젝트의 Sitemap.xml, Robots.txt를 생성하고 Google Search Console에 등록하는 과정입니다.'
-thumbnail: './images/google-search-console/thumbnail.jpeg'
+thumbnail: './images/google-search-console/thumbnail.png'
 ---
 
 ## 들어가며
